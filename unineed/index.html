@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unineed & XTOPUS: e-commerce and enterprise product design | Abdul Afsal</title>
+<meta name="description" content="Three years designing unineed.com, a 450+ brand beauty store, and XTOPUS, its 10+ module operations platform on web and Android handhelds. Case studies on checkout, shipments, handhelds, filters and navigation.">
+<meta property="og:title" content="Unineed & XTOPUS: e-commerce and enterprise product design | Abdul Afsal">
+<meta property="og:description" content="Three years designing unineed.com, a 450+ brand beauty store, and XTOPUS, its 10+ module operations platform on web and Android handhelds. Case studies on checkout, shipments, handhelds, filters and navigation.">
+<link rel="canonical" href="https://www.abdulafsal.com/unineed/">
+<script>try{var s=JSON.parse(localStorage.getItem('aa-a11y')||'{}'),c=document.documentElement.classList;if(s.text==='lg')c.add('a11y-text-lg');if(s.text==='xl')c.add('a11y-text-xl');['contrast','motion','font','links','spacing'].forEach(function(k){if(s[k])c.add('a11y-'+k)})}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+
+*{box-sizing:border-box}
+main{font-family:"Work Sans",Helvetica,Arial,sans-serif;color:#fff}
+.page{max-width:1100px;margin:0 auto}
+:root{--panel:#222;--line:#3a3a3a;--muted:#b5b5b5;--lime:#CDEB5A;--blue:#9DC1FF;--coral:#FF9D7A;--amber:#F2C66D}
+.v{padding:44px 40px}
+.v.tight{padding-top:10px;padding-bottom:10px}
+.lab{font-weight:500;font-size:15px;letter-spacing:.6px;text-transform:uppercase;color:var(--lime)}
+.sec{font-weight:400;font-size:30px;line-height:1.2;text-transform:uppercase;margin:8px 0 0}
+.hero-t{font-weight:200;font-size:46px;line-height:1.12;margin:10px 0 0}
+.tag{font-family:Poppins,"Work Sans",sans-serif;font-weight:200;font-size:15px;letter-spacing:.8px;text-transform:uppercase}
+.sub{color:var(--muted);font-weight:300;font-size:17px;margin:10px 0 0;line-height:1.55}
+.p{font-weight:300;font-size:17px;line-height:1.6;margin:14px 0 0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.box.hl{border-color:var(--lime)}
+.mini{font-weight:500;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+.lime{color:var(--lime)}.blue{color:var(--blue)}.coral{color:var(--coral)}.amber{color:var(--amber)}.muted{color:var(--muted)}
+ul.l{list-style:none;margin:10px 0 0;padding:0}
+ul.l li{font-weight:300;font-size:15.5px;line-height:1.45;padding:5px 0 5px 18px;position:relative}
+ul.l li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:1px;background:#fff}
+ul.m{list-style:none;margin:10px 0 0;padding:0}
+ul.m li{font-weight:300;font-size:15.5px;line-height:1.45;padding:5px 0 5px 24px;position:relative}
+ul.m li .k{position:absolute;left:0;top:5px;font-weight:500}
+ol.q{margin:12px 0 0;padding-left:20px;font-weight:300;font-size:15px;line-height:1.55}
+.grid{display:grid;gap:18px;margin-top:24px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.big{font-weight:200;font-size:50px;line-height:1}
+.statl{font-weight:300;font-size:15.5px;margin-top:12px;line-height:1.45}
+.checks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-weight:300;font-size:15.5px;color:var(--muted)}
+.quote{margin-top:26px;border-left:2px solid var(--lime);padding:4px 0 4px 22px;font-weight:200;font-size:28px;line-height:1.3}
+.steps{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.steps .box{flex:1 1 140px;text-align:center;padding:16px 10px}
+.steps .n{font-weight:500;font-size:12px;letter-spacing:.6px;color:var(--lime)}
+.steps .t{font-weight:300;font-size:18px;margin-top:6px}
+.row{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+table.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-weight:300;font-size:16px}
+table.cmp th{font-weight:500;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.cmp td{padding:14px 12px;border-bottom:1px solid #2c2c2c;vertical-align:top}
+table.cmp td.after{color:var(--lime);font-weight:400}
+.tw{overflow-x:auto}
+.chip{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.4px;border-radius:999px;padding:5px 11px;margin:0 6px 6px 0}
+.qt{font-weight:300;font-size:15.5px;line-height:1.5;font-style:italic}
+figure{margin:0}
+figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#111}
+figcaption,.cap{color:var(--muted);font-weight:300;font-size:14.5px;line-height:1.5;margin:10px 0 0}
+.narrow{max-width:640px}.narrow2{max-width:440px}
+.rot{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#111}
+.rot img{position:absolute;top:50%;left:50%;border:0;border-radius:0}
+.iter{border-left:2px solid var(--line);padding-left:24px;margin-top:8px}
+.badge{display:inline-block;font-weight:500;font-size:12px;letter-spacing:.6px;text-transform:uppercase;border:1px solid var(--lime);color:var(--lime);border-radius:999px;padding:4px 10px}
+.tree-out{max-width:640px;margin:22px auto 0;text-align:center}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center}
+.mod.flip{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.mod.flip>.txt{order:2}
+.mod.phone{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.mod.phone figure{max-width:300px;justify-self:center}
+.mod.map{grid-template-columns:auto minmax(0,1fr);align-items:start}
+.link{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){
+  .v{padding:32px 20px}.v.tight{padding-top:8px;padding-bottom:8px}
+  .sec{font-size:24px}.hero-t{font-size:34px}
+  .c3,.c2{grid-template-columns:minmax(0,1fr)}
+  .c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mod,.mod.flip,.mod.phone,.mod.map{grid-template-columns:minmax(0,1fr)}
+  .mod.flip>.txt{order:0}
+  .quote{font-size:22px}.big{font-size:42px}
+}
+@media (max-width:520px){.c4{grid-template-columns:minmax(0,1fr)}
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
+  table.cmp tr:first-child{display:none}
+  table.cmp tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:8px 0}
+  table.cmp td{border:0;padding:4px 14px}
+  table.cmp td:first-child{font-weight:500}
+  table.cmp td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--muted);font-size:13px}
+  ol.q{columns:1!important}}
+
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.fc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:#fff;text-decoration:none}
+.fc:hover{border-color:var(--lime)}
+.fc .im{aspect-ratio:16/10;background:#111;overflow:hidden}
+.fc .im img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.fc .tx{padding:16px 18px 20px}
+.fc .k{font-weight:500;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--lime)}
+.fc .h{font-weight:400;font-size:18px;line-height:1.35;margin-top:8px}
+.fc .go{margin-top:10px;font-size:14px;color:var(--muted)}
+.fc.big{grid-column:span 2}
+@media (max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}.fc.big{grid-column:auto}}
+
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h"><div class="in">
+ <a class="brand" href="/">A Portfolio by <b>Abdul Afsal</b></a>
+ <nav class="site-nav" aria-label="Contact">
+  <a href="mailto:abdulaflal10@gmail.com?subject=Hi!">Email</a>
+  <a href="tel:+447810777562">Phone</a>
+  <a href="https://www.linkedin.com/in/abdulafsal/" rel="noopener">LinkedIn</a>
+ </nav>
+ <div class="tools"><button class="tbtn" id="a11y-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-dlg" aria-label="Accessibility options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.8 4.6 1.2 7 1.2s4.7-.4 7-1.2M12 9.7V15m0 0-3 6m3-6 3 6"/></svg><span class="lbl">Accessibility</span></button></div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page"><section class="v" style="padding-bottom:0">
+ <div class="tag lime">E-commerce · Enterprise · Sept 2023 – Dec 2026</div>
+ <h1 class="hero-t">Unineed &amp; XTOPUS: a beauty store and the platform that runs it</h1>
+ <p class="p" style="max-width:820px;color:#d6d6d6">For three years I was the designer for both: unineed.com, a UK store selling 450+ beauty and fashion brands, and XTOPUS, the in-house platform its warehouse, marketing and buying teams use to run the business on web and Android handhelds.</p>
+</section></div><div class="page">
+<section class="v"><div class="lab">Overview</div><h2 class="sec">Two products, one designer, 12 projects</h2><p class="p">Unineed is a UK online fashion and beauty retailer selling products from more than 450 brands, from skincare to make-up accessories. I design both its customer-facing website and XTOPUS, the in-house e-commerce platform that runs the business.</p><div class="grid c4"><div class="box hl"><div class="big lime">450+</div><div class="statl">brands sold on Unineed</div></div><div class="box"><div class="big">12</div><div class="statl">projects across XTOPUS and the websites</div></div><div class="box"><div class="big">2</div><div class="statl">products: the XTOPUS platform and the Unineed website</div></div><div class="box"><div class="big">2023–</div><div class="statl">Sept 2023 to present</div></div></div></section>
+<section class="v tight"><div class="grid" style="gap:12px"><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">My role</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">UI/UX Designer</div></div><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Team</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Product Manager · Website/PPC Analyst · Front-end and back-end developers</div></div><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">What I did</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Identified user needs, pain points and opportunities · Brainstormed solutions with the team · Led wireframing and prototyping · Documented developer handoffs</div></div><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Timeline</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Sept 2023 – present</div></div><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Tools</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Figma · FigJam · Jira</div></div></div></section>
+<section class="v"><div class="lab">How I work</div><h2 class="sec">Discover, then deliver</h2><div class="grid c2"><div class="box"><div class="mini lime">01 · Discover</div><ul class="l"><li>Product goals</li><li>User needs, pain points and frustrations</li><li>User journey maps: existing</li><li>User journey maps: proposed</li></ul></div><div class="box"><div class="mini lime">02 · Deliver</div><ul class="l"><li>High-fidelity mockups</li><li>FigJam docs for developer handoff</li></ul></div></div><div class="box" style="margin-top:18px"><div class="mini lime">The 12 projects</div><div style='margin-top:6px'><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">B2B, supplier &amp; inbound shipments</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Products, publishing &amp; bundles</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Analytics dashboard</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Carriers &amp; rates</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Selling price calculator</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Patch notes</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Orders</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Returns management</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Packers management</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Unineed website</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">XTOPUS landing page</span><span class="chip" style="background:#2c2c2c;color:#fff;border:1px solid #3a3a3a">Handhelds</span></div></div></section>
+</div>
+<div class="page"><section class="v"><div class="lab">Featured case studies</div><h2 class="sec">Start with these</h2>
+<div class="feat">
+ <a class="fc big" href="/unineed/website/"><div class="im"><img src="/assets/img/unineed-card.jpg" alt="" loading="lazy"></div><div class="tx"><div class="k">unineed.com · Website &amp; checkout</div><div class="h">Redesigning a luxury store's journey from landing to checkout: sessions ending in a purchase went from 0.59% to 2.86%</div><div class="go">Read the case study →</div></div></a>
+ <a class="fc" href="/shipments-module/"><div class="im"><img src="/assets/img/shipments-card.jpg" alt="" loading="lazy"></div><div class="tx"><div class="k">XTOPUS · Shipments</div><div class="h">Replacing Trello with one system for two teams that think differently</div><div class="go">Read the case study →</div></div></a>
+ <a class="fc" href="/handhelds/"><div class="im"><img src="/assets/img/handhelds-card.jpg" alt="" loading="lazy"></div><div class="tx"><div class="k">XTOPUS · Handhelds</div><div class="h">3,000 orders a day was the ceiling</div><div class="go">Read the case study →</div></div></a>
+ <a class="fc" href="/filters/"><div class="im"><img src="/assets/img/filters-card.jpg" alt="" loading="lazy"></div><div class="tx"><div class="k">XTOPUS · Orders filters</div><div class="h">1 table. 5 teams. Completely different ways of finding what matters</div><div class="go">Read the case study →</div></div></a>
+ <a class="fc" href="/sidebar/"><div class="im"><img src="/assets/img/sidebar-card.jpg" alt="" loading="lazy"></div><div class="tx"><div class="k">XTOPUS · Navigation</div><div class="h">Making 50+ pages feel effortless to navigate through a sidebar</div><div class="go">Read the case study →</div></div></a>
+</div></section></div><div class="page">
+<section class="v"><div class="lab">XTOPUS · Service &amp; operations</div><h2 class="sec">Shipments, products and analytics</h2><div class="mod " style="margin-top:34px"><div class="txt"><div class="mini lime">B2B, supplier &amp; inbound shipments</div><div class="mini muted" style="margin-top:6px">3 iterations</div><p class="p" style="margin-top:10px">1:1 conversations with the warehouse, marketing and buying teams mapped how shipments moved between our own warehouses and marketplace warehouses (Amazon, TikTok and others). Three iterations later, a shipments system replaced the old way of working.<p class="p" style="margin-top:10px"><a class="link" href="/shipments-module/">Read the full case study →</a></p></p></div><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_14f475988a624635900b03b800d2bb4e~mv2.png" width="932" height="971" alt="Overview of the shipments project" loading="lazy"></figure></div><div class="grid c2" style="align-items:start"><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_91179c4ef3044fd4aca53da9c2999a42f000.jpg" width="804" height="419" aria-label="Existing shipment user flow"><source src="https://video.wixstatic.com/video/d62c3e_91179c4ef3044fd4aca53da9c2999a42/720p/mp4/file.mp4" type="video/mp4"></video><figcaption>Existing user flow</figcaption></figure><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_16010d29a60e437c8da2385e8f262af8f000.jpg" width="804" height="419" aria-label="Proposed shipment user flow"><source src="https://video.wixstatic.com/video/d62c3e_16010d29a60e437c8da2385e8f262af8/480p/mp4/file.mp4" type="video/mp4"></video><figcaption>Proposed user flow</figcaption></figure><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_9afa408b9b78429bbb74906fc2fde2a2f000.jpg" width="804" height="538" aria-label="Final B2B shipments design"><source src="https://video.wixstatic.com/video/d62c3e_9afa408b9b78429bbb74906fc2fde2a2/720p/mp4/file.mp4" type="video/mp4"></video><figcaption>Final output: B2B shipments</figcaption></figure><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_9afa408b9b78429bbb74906fc2fde2a2f000.jpg" width="804" height="600" aria-label="Supplier shipments design"><source src="https://video.wixstatic.com/video/d62c3e_9afa408b9b78429bbb74906fc2fde2a2/720p/mp4/file.mp4" type="video/mp4"></video><figcaption>Supplier shipments</figcaption></figure></div><div class="mod flip" style="margin-top:34px"><div class="txt"><div class="mini lime">Products, publishing &amp; bundles</div><p class="p" style="margin-top:10px">One product ID had many SKUs linked with no structure. I introduced a parent–child hierarchy between SKUs, publishing a SKU to different marketplaces, and a new feature for creating, editing and managing product bundles.</p></div><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_18cdb08065b04a7089f4f3a5e02aa42cf000.jpg" width="804" height="651" aria-label="Product SKU hierarchy and bundles"><source src="https://video.wixstatic.com/video/d62c3e_18cdb08065b04a7089f4f3a5e02aa42c/720p/mp4/file.mp4" type="video/mp4"></video></figure></div><div class="mod " style="margin-top:34px"><div class="txt"><div class="mini lime">Analytics dashboard</div><div class="mini muted" style="margin-top:6px">3 iterations</div><p class="p" style="margin-top:10px">Redesigned for faster, more precise decisions: customisable widgets, a minimal UI and better micro-interactions.</p></div><div class="grid c2" style="align-items:start"><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_066963f5bf2d481d9e00219abb262439~mv2.png" width="345" height="600" alt="The old analytics dashboard" loading="lazy"><figcaption>Old</figcaption></figure><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_dc14d3136760456190433b89393a6953f000.jpg" width="807" height="609" aria-label="The redesigned analytics dashboard"><source src="https://video.wixstatic.com/video/d62c3e_dc14d3136760456190433b89393a6953/720p/mp4/file.mp4" type="video/mp4"></video><figcaption>Redesigned</figcaption></figure></div></div></section>
+</div>
+<div class="page">
+<section class="v"><div class="lab">XTOPUS · Service &amp; operations</div><h2 class="sec">Pricing, orders, returns and people</h2><div class="mod " style="margin-top:34px"><div class="txt"><div class="mini lime">Carriers &amp; rates</div><p class="p" style="margin-top:10px">Every carrier updates its prices seasonally, and we had to enter them into XTOPUS to calculate the best shipping cost. I designed a way to manage all carriers and their rates in one place.</p></div><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_038b3b7274324027942448a07595a56bf000.jpg" width="818" height="657" aria-label="Carriers and rates management"><source src="https://video.wixstatic.com/video/d62c3e_038b3b7274324027942448a07595a56b/720p/mp4/file.mp4" type="video/mp4"></video></figure></div><div class="mod flip" style="margin-top:34px"><div class="txt"><div class="mini lime">Selling price calculator</div><p class="p" style="margin-top:10px">Works out the best selling price for each marketplace from a target profit margin and other variables. Designed and ready to build.</p></div><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_567b7f4539a541799d8df3cdb3fd283af000.jpg" width="812" height="614" aria-label="Selling price calculator"><source src="https://video.wixstatic.com/video/d62c3e_567b7f4539a541799d8df3cdb3fd283a/720p/mp4/file.mp4" type="video/mp4"></video></figure></div><div class="mod " style="margin-top:34px"><div class="txt"><div class="mini lime">Patch notes</div><p class="p" style="margin-top:10px">A space in the Overview tab where developers log every feature and bug being worked on, past and present, so releases are easy to track.</p></div><div class="grid c2" style="align-items:start"><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_5dbcbfc3b1f74456a0c46805299fb9dc~mv2.png" width="397" height="600" alt="Patch notes in the Overview tab" loading="lazy"></figure><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_3002a168b8d24a69bb8ad28b13acb1c1~mv2.png" width="600" height="403" alt="Patch notes detail" loading="lazy"></figure></div></div><div class="mod flip" style="margin-top:34px"><div class="txt"><div class="mini lime">Orders</div><p class="p" style="margin-top:10px">Redesigned the Orders table with the buying team, including filtering by HS code, brand name and more.<p class="p" style="margin-top:10px"><a class="link" href="/filters/">See how the Orders filters were redesigned →</a></p></p></div><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_8bf0c02edb364829aca3d3fdb5fe5276~mv2.png" width="825" height="358" alt="The redesigned Orders table" loading="lazy"></figure></div><div class="mod " style="margin-top:34px"><div class="txt"><div class="mini lime">Returns management</div><p class="p" style="margin-top:10px">Every day the warehouse receives B2B and B2C returns, each touching the warehouse, customer support and the customer. I studied and mapped the whole process, then redesigned returns management around each group's needs.</p></div><div class="grid c2" style="align-items:start"><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_aaa45751368e46c7998f7b15e502da2df000.jpg" width="818" height="763" aria-label="Returns user journey map"><source src="https://video.wixstatic.com/video/d62c3e_aaa45751368e46c7998f7b15e502da2d/1080p/mp4/file.mp4" type="video/mp4"></video><figcaption>Mapped journey</figcaption></figure><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_27899d1ff63d4fc4b6be503e0621dbf1f000.jpg" width="811" height="470" aria-label="Redesigned returns management"><source src="https://video.wixstatic.com/video/d62c3e_27899d1ff63d4fc4b6be503e0621dbf1/720p/mp4/file.mp4" type="video/mp4"></video><figcaption>Redesign</figcaption></figure></div></div><div class="mod flip" style="margin-top:34px"><div class="txt"><div class="mini lime">Packers management</div><p class="p" style="margin-top:10px">A simple start/stop timer for packers' working time in each warehouse, with the option to edit times when needed.</p></div><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_f93950af8d984f8d80844494c72dc5dcf000.jpg" width="811" height="606" aria-label="Packers management timer"><source src="https://video.wixstatic.com/video/d62c3e_f93950af8d984f8d80844494c72dc5dc/720p/mp4/file.mp4" type="video/mp4"></video></figure></div></section>
+</div>
+<div class="page">
+<section class="v"><div class="lab">Websites &amp; devices</div><h2 class="sec">Where customers and warehouse staff meet the product</h2><div class="mod " style="margin-top:34px"><div class="txt"><div class="mini lime">Unineed website</div><div class="mini muted" style="margin-top:6px">4 iterations</div><p class="p" style="margin-top:10px">Four iterations to the new Unineed website, on web and mobile.</p></div><div class="grid c2" style="align-items:start"><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_0d96b004a2884182b6a9c02318b25a37f000.jpg" width="793" height="833" aria-label="Unineed website, web version"><source src="https://video.wixstatic.com/video/d62c3e_0d96b004a2884182b6a9c02318b25a37/1080p/mp4/file.mp4" type="video/mp4"></video><figcaption>Web</figcaption></figure><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_7cf28e9eb58c4842a0bb35bd4e1ada8ff000.jpg" width="313" height="640" aria-label="Unineed website, mobile version"><source src="https://video.wixstatic.com/video/d62c3e_7cf28e9eb58c4842a0bb35bd4e1ada8f/720p/mp4/file.mp4" type="video/mp4"></video><figcaption>Mobile</figcaption></figure></div></div><div class="mod flip" style="margin-top:34px"><div class="txt"><div class="mini lime">XTOPUS landing page</div><p class="p" style="margin-top:10px">The new landing page for XTOPUS, the one-stop solution for e-commerce operations.</p></div><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_9c6651adce8f41829263ad6b5316712ef000.jpg" width="818" height="600" aria-label="XTOPUS landing page"><source src="https://video.wixstatic.com/video/d62c3e_9c6651adce8f41829263ad6b5316712e/720p/mp4/file.mp4" type="video/mp4"></video></figure></div><div class="mod phone" style="margin-top:34px"><div class="txt"><div class="mini lime">Handhelds</div><p class="p" style="margin-top:10px">A quick, simple system on handheld scanners for picking, packing and stock management in the warehouse.<p class="p" style="margin-top:10px"><a class="link" href="/handhelds/">Read the full case study →</a></p></p></div><figure class=""><video controls muted playsinline preload="none" poster="https://static.wixstatic.com/media/d62c3e_b987c3fac1ff4ffca4cce7da5c5750fcf000.jpg" width="320" height="640" aria-label="Handheld scanner app"><source src="https://video.wixstatic.com/video/d62c3e_b987c3fac1ff4ffca4cce7da5c5750fc/480p/mp4/file.mp4" type="video/mp4"></video></figure></div></section>
+</div>
+
+</main>
+<footer class="site-f"><div class="in">
+ <span class="sp">© Abdul Afsal · Product Designer · Glasgow</span>
+ <a href="/">All projects</a><a href="/accessibility/">Accessibility</a><a href="mailto:abdulaflal10@gmail.com">abdulaflal10@gmail.com</a>
+</div></footer>
+<script src="/assets/a11y.js" defer></script>
+
+</body>
+</html>

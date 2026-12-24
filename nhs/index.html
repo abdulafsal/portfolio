@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHS Digital Maternity Exemption service | Abdul Afsal, Interaction Designer</title>
+<meta name="description" content="Interaction design for the NHS Digital Maternity Exemption service used by health professionals across the UK: user interviews, CSAT analysis, six MVP iterations and usability testing.">
+<meta property="og:title" content="NHS Digital Maternity Exemption service | Abdul Afsal, Interaction Designer">
+<meta property="og:description" content="Interaction design for the NHS Digital Maternity Exemption service used by health professionals across the UK: user interviews, CSAT analysis, six MVP iterations and usability testing.">
+<link rel="canonical" href="https://www.abdulafsal.com/nhs/">
+<script>try{var s=JSON.parse(localStorage.getItem('aa-a11y')||'{}'),c=document.documentElement.classList;if(s.text==='lg')c.add('a11y-text-lg');if(s.text==='xl')c.add('a11y-text-xl');['contrast','motion','font','links','spacing'].forEach(function(k){if(s[k])c.add('a11y-'+k)})}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+
+*{box-sizing:border-box}
+main{font-family:"Work Sans",Helvetica,Arial,sans-serif;color:#fff}
+.page{max-width:1100px;margin:0 auto}
+:root{--panel:#222;--line:#3a3a3a;--muted:#b5b5b5;--lime:#CDEB5A;--blue:#9DC1FF;--coral:#FF9D7A;--amber:#F2C66D}
+.v{padding:44px 40px}
+.v.tight{padding-top:10px;padding-bottom:10px}
+.lab{font-weight:500;font-size:15px;letter-spacing:.6px;text-transform:uppercase;color:var(--lime)}
+.sec{font-weight:400;font-size:30px;line-height:1.2;text-transform:uppercase;margin:8px 0 0}
+.hero-t{font-weight:200;font-size:46px;line-height:1.12;margin:10px 0 0}
+.tag{font-family:Poppins,"Work Sans",sans-serif;font-weight:200;font-size:15px;letter-spacing:.8px;text-transform:uppercase}
+.sub{color:var(--muted);font-weight:300;font-size:17px;margin:10px 0 0;line-height:1.55}
+.p{font-weight:300;font-size:17px;line-height:1.6;margin:14px 0 0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.box.hl{border-color:var(--lime)}
+.mini{font-weight:500;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+.lime{color:var(--lime)}.blue{color:var(--blue)}.coral{color:var(--coral)}.amber{color:var(--amber)}.muted{color:var(--muted)}
+ul.l{list-style:none;margin:10px 0 0;padding:0}
+ul.l li{font-weight:300;font-size:15.5px;line-height:1.45;padding:5px 0 5px 18px;position:relative}
+ul.l li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:1px;background:#fff}
+ul.m{list-style:none;margin:10px 0 0;padding:0}
+ul.m li{font-weight:300;font-size:15.5px;line-height:1.45;padding:5px 0 5px 24px;position:relative}
+ul.m li .k{position:absolute;left:0;top:5px;font-weight:500}
+ol.q{margin:12px 0 0;padding-left:20px;font-weight:300;font-size:15px;line-height:1.55}
+.grid{display:grid;gap:18px;margin-top:24px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.big{font-weight:200;font-size:50px;line-height:1}
+.statl{font-weight:300;font-size:15.5px;margin-top:12px;line-height:1.45}
+.checks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-weight:300;font-size:15.5px;color:var(--muted)}
+.quote{margin-top:26px;border-left:2px solid var(--lime);padding:4px 0 4px 22px;font-weight:200;font-size:28px;line-height:1.3}
+.steps{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.steps .box{flex:1 1 140px;text-align:center;padding:16px 10px}
+.steps .n{font-weight:500;font-size:12px;letter-spacing:.6px;color:var(--lime)}
+.steps .t{font-weight:300;font-size:18px;margin-top:6px}
+.row{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+table.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-weight:300;font-size:16px}
+table.cmp th{font-weight:500;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.cmp td{padding:14px 12px;border-bottom:1px solid #2c2c2c;vertical-align:top}
+table.cmp td.after{color:var(--lime);font-weight:400}
+.tw{overflow-x:auto}
+.chip{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.4px;border-radius:999px;padding:5px 11px;margin:0 6px 6px 0}
+.qt{font-weight:300;font-size:15.5px;line-height:1.5;font-style:italic}
+figure{margin:0}
+figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#111}
+figcaption,.cap{color:var(--muted);font-weight:300;font-size:14.5px;line-height:1.5;margin:10px 0 0}
+.narrow{max-width:640px}.narrow2{max-width:440px}
+.rot{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#111}
+.rot img{position:absolute;top:50%;left:50%;border:0;border-radius:0}
+.iter{border-left:2px solid var(--line);padding-left:24px;margin-top:8px}
+.badge{display:inline-block;font-weight:500;font-size:12px;letter-spacing:.6px;text-transform:uppercase;border:1px solid var(--lime);color:var(--lime);border-radius:999px;padding:4px 10px}
+.tree-out{max-width:640px;margin:22px auto 0;text-align:center}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center}
+.mod.flip{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.mod.flip>.txt{order:2}
+.mod.phone{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.mod.phone figure{max-width:300px;justify-self:center}
+.mod.map{grid-template-columns:auto minmax(0,1fr);align-items:start}
+.link{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){
+  .v{padding:32px 20px}.v.tight{padding-top:8px;padding-bottom:8px}
+  .sec{font-size:24px}.hero-t{font-size:34px}
+  .c3,.c2{grid-template-columns:minmax(0,1fr)}
+  .c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mod,.mod.flip,.mod.phone,.mod.map{grid-template-columns:minmax(0,1fr)}
+  .mod.flip>.txt{order:0}
+  .quote{font-size:22px}.big{font-size:42px}
+}
+@media (max-width:520px){.c4{grid-template-columns:minmax(0,1fr)}
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
+  table.cmp tr:first-child{display:none}
+  table.cmp tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:8px 0}
+  table.cmp td{border:0;padding:4px 14px}
+  table.cmp td:first-child{font-weight:500}
+  table.cmp td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--muted);font-size:13px}
+  ol.q{columns:1!important}}
+
+.pend{border:1px dashed #444;border-radius:14px;padding:22px;text-align:center;color:#cfcfcf;font-weight:300}
+.frame{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#111}
+.dl{display:inline-block;margin:8px 12px 0 0;border:1px solid var(--lime);color:var(--lime);border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:500}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Improving the NHS Digital Maternity Exemption service", "url": "https://www.abdulafsal.com/nhs/", "author": {"@type": "Person", "name": "Abdul Afsal", "jobTitle": "Product Designer", "url": "https://www.abdulafsal.com/"}, "abstract": "Interaction design for a national NHS service: 10+ user interviews observed, six MVP iterations, eight usability testing sessions."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h"><div class="in">
+ <a class="brand" href="/">A Portfolio by <b>Abdul Afsal</b></a>
+ <nav class="site-nav" aria-label="Contact">
+  <a href="mailto:abdulaflal10@gmail.com?subject=Hi!">Email</a>
+  <a href="tel:+447810777562">Phone</a>
+  <a href="https://www.linkedin.com/in/abdulafsal/" rel="noopener">LinkedIn</a>
+ </nav>
+ <div class="tools"><button class="tbtn" id="a11y-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-dlg" aria-label="Accessibility options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.8 4.6 1.2 7 1.2s4.7-.4 7-1.2M12 9.7V15m0 0-3 6m3-6 3 6"/></svg><span class="lbl">Accessibility</span></button></div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page"><section class="v" style="padding-bottom:0"><div class="tag lime">NHS Business Services Authority · Public sector · Mar – Sept 2023</div><h1 class="hero-t">Improving the NHS Digital Maternity Exemption service</h1><p class="p" style="max-width:820px;color:#d6d6d6">A national service health professionals use to apply for maternity exemption certificates on behalf of expectant mothers, designed with the NHS design system and taken through GDS assessments.</p></section></div><div class="page">
+<section class="v"><div class="lab">At a glance</div><h2 class="sec">Improving a national NHS service for health professionals</h2><p class="p">I improved the user experience of the Digital Maternity Exemption service, which health professionals across the UK use to apply for maternity exemption certificates on behalf of expectant mothers.</p><div class="grid c4"><div class="box hl"><div class="big lime" style="font-size:clamp(28px,3.4vw,36px)">150,000</div><div class="statl">health professionals across the UK use the service</div></div><div class="box"><div class="big">10+</div><div class="statl">user interviews observed</div></div><div class="box"><div class="big">6</div><div class="statl">MVP iterations, designed as a team</div></div><div class="box"><div class="big">8</div><div class="statl">usability testing sessions observed</div></div></div><p class="p"><a class="link" href="https://services.nhsbsa.nhs.uk/apply-for-maternity-exemption/start" target="_blank" rel="noopener">See the live service →</a></p></section>
+<section class="v tight"><div class="grid" style="gap:12px"><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">My role</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Interaction Designer</div></div><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Team</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Junior Interaction Designer · User Researcher · Service Designer · Content Designer</div></div><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Timeline</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Mar 2023 – Sept 2023</div></div><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">What I did</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Observed user interviews · Documented qualitative insights · Analysed quantitative data · Identified needs, pain points and opportunities · Brainstormed solutions with the team · Led wireframing and prototyping · Validated hypotheses through user testing</div></div><div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Tools</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Miro · Jira · Confluence · Google Docs · Android Visual Studio · Heroku</div></div></div></section>
+<section class="v"><div class="lab">The service</div><h2 class="sec">Free prescriptions for expectant mothers</h2><p class="p">Midwives, GPs and other health professionals apply online for a Maternity Exemption Certificate on a mother's behalf. It lets her claim free NHS prescriptions during pregnancy and for up to a year after the birth. Once an application is received, NHSBSA sends the certificate to the mother by email or post, whichever she prefers.</p><p class="p"><span class="muted">Designs aren't shown because of an NDA. This is an overview of the process.</span></p><div class="grid c4"><div class="box"><div class="mini lime">01 · Research</div><ul class="l"><li>User interviews</li><li>CSAT surveys</li><li>Article repositories</li></ul></div><div class="box"><div class="mini lime">02 · Ideate</div><ul class="l"><li>User needs</li><li>Pain points</li><li>Key touchpoints</li><li>Opportunity maps</li><li>User journey maps</li></ul></div><div class="box"><div class="mini lime">03 · Prototype</div><ul class="l"><li>Sketches</li><li>Wireframes</li><li>High-fidelity mockups</li></ul></div><div class="box"><div class="mini lime">04 · Validate</div><ul class="l"><li>Usability testing</li><li>Iteration</li><li>Product demos</li></ul></div></div></section>
+</div>
+<div class="page">
+<section class="v"><div class="lab">01 · Research</div><h2 class="sec">Three sources of evidence</h2><div class="grid c3"><div class="box"><div class="mini lime">User interviews</div><p class="p">I observed more than 10 user interviews with the user researcher and built an “audience inventory”: each participant's evolving needs, pain points and frustration triggers, to support continuous discovery.</p></div><div class="box"><div class="mini lime">CSAT surveys</div><p class="p">CSAT results come out every month. With the user researcher, I documented, analysed and categorised recurring feedback.</p></div><div class="box"><div class="mini lime">Article repository</div><p class="p">I collected news articles about fines and penalty charges pregnant mothers received despite having applied, or having told their midwives, about their exemption certificates.</p></div></div><div style="margin-top:24px"><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_23cec0e08147420a920d62d1f5bb5368~mv2.png" width="880" height="465" alt="Research synthesis board, zoomed out" loading="lazy"><figcaption>Research synthesis, zoomed out intentionally because of the NDA.</figcaption></figure></div></section>
+<section class="v"><div class="lab">02 · Ideate</div><h2 class="sec">From problems to opportunities</h2><div class="grid c2"><div class="box"><div class="mini lime">Needs, pain points and touchpoints</div><p class="p">From the qualitative and quantitative data, I pulled together key pain points, needs, wants, triggers and touchpoints, online and offline, to compare how different users behave.</p></div><div class="box"><div class="mini lime">Opportunity and journey maps</div><p class="p">Problems became first-, second- and third-level opportunities on an opportunity solution tree, to drive the desired long-term outcome. Several user journey maps covered both happy and unhappy paths.</p></div></div></section>
+<section class="v"><div class="lab">03 · Prototype</div><h2 class="sec">Six MVP iterations, then code</h2><p class="p">Working closely with the junior interaction designer, service designer, user researcher and content designer, I created 6 iterations of the MVP as a team, based on discussion and analysis of user behaviour.</p><div class="grid c3" style="align-items:start"><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_fd857f41ed2e4288b8a504c7dde5ff15~mv2.png" width="290" height="320" alt="Wireframe, zoomed out" loading="lazy"></figure><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_c3b9b1ae7580481aaea16d412f57199c~mv2.png" width="290" height="320" alt="Wireframe, zoomed out" loading="lazy"></figure><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_112254cac5da4bd7b29c01f983d57a10~mv2.png" width="241" height="320" alt="Wireframe, zoomed out" loading="lazy"></figure></div><p class="cap">Wireframes, zoomed out intentionally because of the NDA.</p><div class="mod" style="margin-top:30px"><div class="txt"><div class="mini lime">High-fidelity prototypes</div><p class="p">I rebuilt the wireframes as high-fidelity prototypes with the NHS design kit, then coded and pushed the changes to GitHub so we could test them.</p></div><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_9c04d87d42254f9996ea97ce22b04736~mv2.png" width="518" height="476" alt="High-fidelity prototype" loading="lazy"></figure></div></section>
+<section class="v"><div class="lab">04 · Validate</div><h2 class="sec">Test, learn, iterate</h2><div class="mod flip" style="margin-top:20px"><div class="txt"><p class="p">I observed 8 usability testing sessions to see how the updates worked, documented the insights, then went back to the board and iterated on the MVP.</p></div><figure class=""><img src="https://static.wixstatic.com/media/d62c3e_54c382bdff7742cfbde14d26f0e0e582~mv2.jpg" width="552" height="346" alt="Usability testing session, blurred" loading="lazy"><figcaption>Images blurred because of the NDA.</figcaption></figure></div></section>
+<section class="v"><div class="lab">What I learned</div><div class="grid c3"><div class="box"><div class="mini lime">Show, don't just tell</div><p class="p">Sharing low-fidelity explorations and visual references early helped me talk feasibility and timelines with engineers, product managers and researchers.</p></div><div class="box"><div class="mini lime">Prioritise now vs later</div><p class="p">We came up with many features in ideation. Weighing users, stakeholders and developer feasibility taught me to narrow down for this release and plan for future ones.</p></div><div class="box"><div class="mini lime">Navigate conflicting feedback</div><p class="p">Everyone's perspective matters, but they can conflict. I learned to make more informed decisions backed by stronger rationale.</p></div></div></section>
+</div>
+
+</main>
+<footer class="site-f"><div class="in">
+ <span class="sp">© Abdul Afsal · Product Designer · Glasgow</span>
+ <a href="/">All projects</a><a href="/accessibility/">Accessibility</a><a href="mailto:abdulaflal10@gmail.com">abdulaflal10@gmail.com</a>
+</div></footer>
+<script src="/assets/a11y.js" defer></script>
+
+</body>
+</html>

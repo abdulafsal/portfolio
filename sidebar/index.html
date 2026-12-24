@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making 50+ pages effortless to navigate: XTOPUS sidebar redesign | Abdul Afsal</title>
+<meta name="description" content="Redesigning the XTOPUS sidebar around how people actually work: ordered by use, favourites, search and a time viewer. Familiar pages in under 1.2s (from under 2s); unfamiliar-page task completion from 90% to 100%.">
+<meta property="og:title" content="Making 50+ pages effortless to navigate: XTOPUS sidebar redesign | Abdul Afsal">
+<meta property="og:description" content="Redesigning the XTOPUS sidebar around how people actually work: ordered by use, favourites, search and a time viewer. Familiar pages in under 1.2s (from under 2s); unfamiliar-page task completion from 90% to 100%.">
+<link rel="canonical" href="https://www.abdulafsal.com/sidebar/">
+<script>try{var s=JSON.parse(localStorage.getItem('aa-a11y')||'{}'),c=document.documentElement.classList;if(s.text==='lg')c.add('a11y-text-lg');if(s.text==='xl')c.add('a11y-text-xl');['contrast','motion','font','links','spacing'].forEach(function(k){if(s[k])c.add('a11y-'+k)})}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+
+*{box-sizing:border-box}
+main{font-family:"Work Sans",Helvetica,Arial,sans-serif;color:#fff}
+.page{max-width:1100px;margin:0 auto}
+:root{--panel:#222;--line:#3a3a3a;--muted:#b5b5b5;--lime:#CDEB5A;--blue:#9DC1FF;--coral:#FF9D7A;--amber:#F2C66D}
+.v{padding:44px 40px}
+.v.tight{padding-top:10px;padding-bottom:10px}
+.lab{font-weight:500;font-size:15px;letter-spacing:.6px;text-transform:uppercase;color:var(--lime)}
+.sec{font-weight:400;font-size:30px;line-height:1.2;text-transform:uppercase;margin:8px 0 0}
+.hero-t{font-weight:200;font-size:46px;line-height:1.12;margin:10px 0 0}
+.tag{font-family:Poppins,"Work Sans",sans-serif;font-weight:200;font-size:15px;letter-spacing:.8px;text-transform:uppercase}
+.sub{color:var(--muted);font-weight:300;font-size:17px;margin:10px 0 0;line-height:1.55}
+.p{font-weight:300;font-size:17px;line-height:1.6;margin:14px 0 0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.box.hl{border-color:var(--lime)}
+.mini{font-weight:500;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+.lime{color:var(--lime)}.blue{color:var(--blue)}.coral{color:var(--coral)}.amber{color:var(--amber)}.muted{color:var(--muted)}
+ul.l{list-style:none;margin:10px 0 0;padding:0}
+ul.l li{font-weight:300;font-size:15.5px;line-height:1.45;padding:5px 0 5px 18px;position:relative}
+ul.l li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:1px;background:#fff}
+ul.m{list-style:none;margin:10px 0 0;padding:0}
+ul.m li{font-weight:300;font-size:15.5px;line-height:1.45;padding:5px 0 5px 24px;position:relative}
+ul.m li .k{position:absolute;left:0;top:5px;font-weight:500}
+ol.q{margin:12px 0 0;padding-left:20px;font-weight:300;font-size:15px;line-height:1.55}
+.grid{display:grid;gap:18px;margin-top:24px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.big{font-weight:200;font-size:50px;line-height:1}
+.statl{font-weight:300;font-size:15.5px;margin-top:12px;line-height:1.45}
+.checks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-weight:300;font-size:15.5px;color:var(--muted)}
+.quote{margin-top:26px;border-left:2px solid var(--lime);padding:4px 0 4px 22px;font-weight:200;font-size:28px;line-height:1.3}
+.steps{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.steps .box{flex:1 1 140px;text-align:center;padding:16px 10px}
+.steps .n{font-weight:500;font-size:12px;letter-spacing:.6px;color:var(--lime)}
+.steps .t{font-weight:300;font-size:18px;margin-top:6px}
+.row{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+table.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-weight:300;font-size:16px}
+table.cmp th{font-weight:500;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.cmp td{padding:14px 12px;border-bottom:1px solid #2c2c2c;vertical-align:top}
+table.cmp td.after{color:var(--lime);font-weight:400}
+.tw{overflow-x:auto}
+.chip{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.4px;border-radius:999px;padding:5px 11px;margin:0 6px 6px 0}
+.qt{font-weight:300;font-size:15.5px;line-height:1.5;font-style:italic}
+figure{margin:0}
+figure img,figure video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#111}
+figcaption,.cap{color:var(--muted);font-weight:300;font-size:14.5px;line-height:1.5;margin:10px 0 0}
+.narrow{max-width:640px}.narrow2{max-width:440px}
+.rot{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#111}
+.rot img{position:absolute;top:50%;left:50%;border:0;border-radius:0}
+.iter{border-left:2px solid var(--line);padding-left:24px;margin-top:8px}
+.badge{display:inline-block;font-weight:500;font-size:12px;letter-spacing:.6px;text-transform:uppercase;border:1px solid var(--lime);color:var(--lime);border-radius:999px;padding:4px 10px}
+.tree-out{max-width:640px;margin:22px auto 0;text-align:center}
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center}
+.mod.flip{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.mod.flip>.txt{order:2}
+.mod.phone{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.mod.phone figure{max-width:300px;justify-self:center}
+.mod.map{grid-template-columns:auto minmax(0,1fr);align-items:start}
+.link{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){
+  .v{padding:32px 20px}.v.tight{padding-top:8px;padding-bottom:8px}
+  .sec{font-size:24px}.hero-t{font-size:34px}
+  .c3,.c2{grid-template-columns:minmax(0,1fr)}
+  .c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mod,.mod.flip,.mod.phone,.mod.map{grid-template-columns:minmax(0,1fr)}
+  .mod.flip>.txt{order:0}
+  .quote{font-size:22px}.big{font-size:42px}
+}
+@media (max-width:520px){.c4{grid-template-columns:minmax(0,1fr)}
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
+  table.cmp tr:first-child{display:none}
+  table.cmp tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:8px 0}
+  table.cmp td{border:0;padding:4px 14px}
+  table.cmp td:first-child{font-weight:500}
+  table.cmp td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--muted);font-size:13px}
+  ol.q{columns:1!important}}
+
+.pend{border:1px dashed #444;border-radius:14px;padding:22px;text-align:center;color:#cfcfcf;font-weight:300}
+.frame{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#111}
+.dl{display:inline-block;margin:8px 12px 0 0;border:1px solid var(--lime);color:var(--lime);border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:500}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Making 50+ pages feel effortless to navigate", "url": "https://www.abdulafsal.com/sidebar/", "author": {"@type": "Person", "name": "Abdul Afsal", "jobTitle": "Product Designer", "url": "https://www.abdulafsal.com/"}, "abstract": "XTOPUS navigation redesign in 2 weeks: favourites, search, use-ordered pages and a multi-time-zone viewer."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-h"><div class="in">
+ <a class="brand" href="/">A Portfolio by <b>Abdul Afsal</b></a>
+ <nav class="site-nav" aria-label="Contact">
+  <a href="mailto:abdulaflal10@gmail.com?subject=Hi!">Email</a>
+  <a href="tel:+447810777562">Phone</a>
+  <a href="https://www.linkedin.com/in/abdulafsal/" rel="noopener">LinkedIn</a>
+ </nav>
+ <div class="tools"><button class="tbtn" id="a11y-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-dlg" aria-label="Accessibility options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.8 4.6 1.2 7 1.2s4.7-.4 7-1.2M12 9.7V15m0 0-3 6m3-6 3 6"/></svg><span class="lbl">Accessibility</span></button></div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page"><section class="v" style="padding-bottom:0;padding-top:24px"><a class="link" href="/unineed/">← Unineed &amp; XTOPUS</a></section></div><div class="page">
+<section class="v"><div class="lab">XTOPUS</div><h1 class="hero-t">Making 50+ pages feel effortless to navigate</h1><div class="tag" style="margin-top:14px">Enterprise design / Navigation · 2 weeks</div><div class="mod phone" style="margin-top:20px"><div class="txt"><p class="p">The sidebar had 50+ destinations. The problem wasn't finding a page. It was having to think about finding it.</p><p class="p">I redesigned XTOPUS navigation around how people actually work: frequently used pages surfaced, favourites and search added, plus small personal tools that made the product feel faster and more familiar.</p></div><figure class="" style="max-width:240px"><img src="https://static.wixstatic.com/media/d62c3e_e684bc1e2b5a4a3c9bde678118bc9089~mv2.png" width="185" height="541" alt="The redesigned XTOPUS sidebar with search, favourites and a time viewer" loading="lazy"></figure></div><div class="grid c4"><div class="box hl"><div class="big lime">&lt;1.2s</div><div class="statl">to reach a familiar page, down from &lt;2s</div></div><div class="box"><div class="big">100%</div><div class="statl">task completion for unfamiliar pages, up from 90%</div></div><div class="box"><div class="big">&lt;3s</div><div class="statl">to reach an unfamiliar page, down from &gt;4s</div></div><div class="box"><div class="big">50+</div><div class="statl">pages, now easy to navigate</div></div></div></section>
+<section class="v"><div class="lab">The context</div><h2 class="sec">Functional, but dense and tiring</h2><p class="p">XTOPUS is the internal tool that warehouse, marketing, buying and customer support teams use every day. As the product grew, the sidebar became dense, cognitively heavy and slow. Users could find what they needed, but it was far from their favourite part of the app.</p><div class="box" style="margin-top:22px"><div class="mini coral">Known user problems</div><ul class="l"><li>No way to search for a page</li><li>Expanding and collapsing chevrons for every visit</li><li>Remembering which category each sub-page lives in</li><li>A messy sidebar with several categories open at once</li><li>Sub-pages placed in the wrong categories</li></ul></div></section>
+</div>
+<div class="page">
+<section class="v"><div class="lab">Research</div><h2 class="sec">From usable to desirable</h2><p class="p">I spoke with users from all four teams (buying, marketing, customer support and warehouse) about the pages they use regularly, then mapped each team's most-used pages.</p><div class="mod map" style="margin-top:22px"><figure class="" style="max-width:180px"><img src="https://static.wixstatic.com/media/d62c3e_16a37e3e118847a8aa8adfed5dd8454c~mv2.png" width="146" height="916" alt="Usage map: each sidebar page tagged with the teams that use it" loading="lazy"></figure><div><div style="margin-top:4px"><span class="chip" style="background:#E05AA8;color:#191919">Warehouse</span><span class="chip" style="background:#E2574C;color:#191919">Marketing</span><span class="chip" style="background:#A6E05A;color:#191919">Buying</span><span class="chip" style="background:#4C7BE2;color:#191919">Customer support</span></div><div class="box" style="margin-top:18px"><div class="mini lime">What I saw while observing</div><ul class="l"><li>A small set of pages made up most daily use</li><li>Asked to visit a rarely used page, users opened and closed categories hunting for it</li><li>Some users were visibly frustrated</li><li>Navigation slowed further when combined with other tasks</li></ul></div></div></div><p class="cap">The usage map: each page tagged with the teams that use it.</p></section>
+<section class="v"><div class="lab">Before the redesign</div><h2 class="sec">Baseline and insights</h2><div class="grid c4"><div class="box"><div class="big">&lt;2s</div><div class="statl">to reach a well-known page</div></div><div class="box"><div class="big">&gt;4s</div><div class="statl">to reach an unknown page</div></div><div class="box"><div class="big">100%</div><div class="statl">task completion, well-known page + other tasks</div></div><div class="box"><div class="big">90%</div><div class="statl">task completion, unknown page + other tasks</div></div></div><div class="box" style="margin-top:22px"><div class="mini lime">Insights</div><ul class="l"><li>Users have a set mental model: fixed spots and cursor paths</li><li>They retrieve rather than browse, except in their early days</li><li>Reordering can cause friction</li><li>Shortcuts help</li><li>Reducing what the brain has to ignore reduces fatigue</li></ul></div></section>
+<section class="v"><div class="lab">Design decisions</div><h2 class="sec">Five changes, one familiar layout</h2><div class="grid c3"><div class="box"><div class="mini lime">01 · Ordered by use</div><p class="p" style="margin-top:8px;font-size:15.5px">Frequently used pages moved higher, instead of a purely logical grouping, to cut scanning time.</p></div><div class="box"><div class="mini lime">02 · Favourites</div><p class="p" style="margin-top:8px;font-size:15.5px">Users pin the pages they use daily: a personal fast lane without restructuring the whole IA.</p></div><div class="box"><div class="mini lime">03 · Collapsible sidebar</div><p class="p" style="margin-top:8px;font-size:15.5px">Control over visual density, especially for experienced users navigating by muscle memory.</p></div><div class="box"><div class="mini lime">04 · Search as backup</div><p class="p" style="margin-top:8px;font-size:15.5px">Search for any page, saving time and frustration.</p></div><div class="box"><div class="mini lime">05 · Multiple time zones</div><p class="p" style="margin-top:8px;font-size:15.5px">See the time in every Unineed office at a glance.</p></div><div class="box"><div class="mini blue">IA changes</div><ul class="l"><li>Analytics and reports combined into a new Insights category</li><li>New search</li><li>Pin favourite pages</li><li>Media Gallery, Tickets, API Management, Account and Tools moved to System</li><li>Inventory moved up: all four teams use it often</li></ul></div></div><div class="grid c2" style="align-items:start"><figure class="" style="max-width:180px"><img src="https://static.wixstatic.com/media/d62c3e_d00228000a7b4e3cb7f500d88321c618~mv2.png" width="141" height="600" alt="The XTOPUS sidebar before the redesign" loading="lazy"><figcaption>Before</figcaption></figure><figure class="" style="max-width:180px"><img src="https://static.wixstatic.com/media/d62c3e_cc0becacc827400a8c2452ee32a8ec6c~mv2.png" width="138" height="600" alt="The XTOPUS sidebar after the redesign" loading="lazy"><figcaption>After</figcaption></figure></div></section>
+</div>
+<div class="page">
+<section class="v"><div class="lab">My favourite bit</div><h2 class="sec">The Time Viewer</h2><p class="p">Unineed staff work across 4 countries and time zones, coordinating with each other and tracking marketplace times. Many had added extra clocks to their phones and computers. Having seen that, I tested a built-in time viewer.</p><p class="p">Developers were sceptical: it was new, unusual, and not something they'd seen in an ERP. With the Product Manager and a few users backing it, we launched it, and it got some of the best feedback of the project.</p><div class="grid c2"><div class="box"><div class="qt">“Very useful to be able to hide this thing”</div></div><div class="box"><div class="qt">“The timezones is a brilliant feature”</div></div><div class="box"><div class="qt">“Loving the new sidebar. One thing that would be nice to have is to reorder the pinned items”</div></div><div class="box"><div class="qt">“The favourites panel is super handy!”</div></div><div class="box"><div class="qt">“New XTOPUS looking class”</div></div></div></section>
+<section class="v"><div class="lab">Outcomes</div><h2 class="sec">Small seconds, compounding trust</h2><div class="tw"><table class="cmp"><tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr><tr><td data-l="Metric">Time to reach a well-known page</td><td data-l="Before">&lt;2s</td><td data-l="After" class=after>&lt;1.2s</td><td data-l="Change">−0.8s</td></tr><tr><td data-l="Metric">Time to reach an unknown page</td><td data-l="Before">&gt;4s</td><td data-l="After" class=after>&lt;3s</td><td data-l="Change">Faster</td></tr><tr><td data-l="Metric">Task completion: well-known page + other tasks</td><td data-l="Before">100%</td><td data-l="After" class=after>100%</td><td data-l="Change">Held</td></tr><tr><td data-l="Metric">Task completion: unknown page + other tasks</td><td data-l="Before">90%</td><td data-l="After" class=after>100%</td><td data-l="Change">+10 pts</td></tr></table></div></section>
+<section class="v"><div class="lab">What I learned</div><div class="quote">Users don't want change until they use something better.</div><p class="sub">Better can look insignificant, like the 0.8 seconds saved here, but it compounds into trust. I learned to value small wins, as long as they make users and the business happy.</p></section>
+</div>
+
+</main>
+<footer class="site-f"><div class="in">
+ <span class="sp">© Abdul Afsal · Product Designer · Glasgow</span>
+ <a href="/">All projects</a><a href="/accessibility/">Accessibility</a><a href="mailto:abdulaflal10@gmail.com">abdulaflal10@gmail.com</a>
+</div></footer>
+<script src="/assets/a11y.js" defer></script>
+
+</body>
+</html>
