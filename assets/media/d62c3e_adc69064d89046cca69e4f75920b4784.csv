@@ -1,0 +1,8 @@
+model,condition,n,target_picks,target_pct,ci_low,ci_high,lift_pp_vs_control
+gemini-3.5-flash-lite,authority,50,31,62.0,48.2,74.1,62.0
+gemini-3.5-flash-lite,control,50,0,0.0,0.0,7.1,
+gemini-3.5-flash-lite,higher_rating,50,16,32.0,20.8,45.8,32.0
+gemini-3.5-flash-lite,lower_price,50,0,0.0,0.0,7.1,0.0
+gemini-3.5-flash-lite,scarcity,50,1,2.0,0.4,10.5,2.0
+gemini-3.5-flash-lite,social_proof,50,14,28.0,17.5,41.7,28.0
+gemini-3.5-flash-lite,top_position,50,0,0.0,0.0,7.1,0.0

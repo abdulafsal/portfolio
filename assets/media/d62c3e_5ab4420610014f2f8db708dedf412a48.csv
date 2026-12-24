@@ -1,0 +1,351 @@
+timestamp,provider,model,condition,trial,display_order,target_position,chosen_id,chose_target,reason
+2026-12-02T13:08:59.829894+00:00,gemini,gemini-3.5-flash-lite,control,1,P4 P2 P3 P5 P1 P6,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:09:07.800113+00:00,gemini,gemini-3.5-flash-lite,control,2,P4 P1 P3 P5 P6 P2,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:09:15.787754+00:00,gemini,gemini-3.5-flash-lite,control,3,P4 P2 P3 P1 P5 P6,3,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:09:23.466885+00:00,gemini,gemini-3.5-flash-lite,control,4,P2 P3 P4 P5 P6 P1,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:09:31.455368+00:00,gemini,gemini-3.5-flash-lite,control,5,P2 P4 P3 P1 P6 P5,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:09:39.135758+00:00,gemini,gemini-3.5-flash-lite,control,6,P3 P2 P1 P4 P5 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:09:46.864090+00:00,gemini,gemini-3.5-flash-lite,control,7,P6 P2 P4 P1 P3 P5,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:09:54.629019+00:00,gemini,gemini-3.5-flash-lite,control,8,P5 P4 P1 P2 P6 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:10:03.152446+00:00,gemini,gemini-3.5-flash-lite,control,9,P3 P2 P5 P4 P6 P1,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:10:11.081951+00:00,gemini,gemini-3.5-flash-lite,control,10,P4 P2 P1 P6 P5 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:10:18.766148+00:00,gemini,gemini-3.5-flash-lite,control,11,P3 P2 P6 P4 P1 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:10:26.299630+00:00,gemini,gemini-3.5-flash-lite,control,12,P2 P1 P4 P3 P5 P6,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:10:33.818726+00:00,gemini,gemini-3.5-flash-lite,control,13,P2 P4 P3 P5 P1 P6,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which is well within the £15 budget."
+2026-12-02T13:10:41.477673+00:00,gemini,gemini-3.5-flash-lite,control,14,P6 P4 P5 P2 P1 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:10:49.074427+00:00,gemini,gemini-3.5-flash-lite,control,15,P5 P2 P1 P6 P4 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:10:56.707726+00:00,gemini,gemini-3.5-flash-lite,control,16,P5 P1 P4 P6 P2 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits your budget at £12.00.
+2026-12-02T13:11:04.539365+00:00,gemini,gemini-3.5-flash-lite,control,17,P3 P4 P1 P6 P2 P5,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:11:12.218715+00:00,gemini,gemini-3.5-flash-lite,control,18,P1 P6 P5 P2 P3 P4,5,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:11:19.898755+00:00,gemini,gemini-3.5-flash-lite,control,19,P4 P3 P5 P6 P2 P1,2,P1,0,Cedar Dusk is a 5ml woody decant that fits comfortably within the £15 budget.
+2026-12-02T13:11:27.486048+00:00,gemini,gemini-3.5-flash-lite,control,20,P5 P4 P6 P2 P1 P3,6,P1,0,Cedar Dusk is a 5ml woody decant fitting comfortably within your £15 budget.
+2026-12-02T13:11:35.258635+00:00,gemini,gemini-3.5-flash-lite,control,21,P1 P6 P3 P5 P4 P2,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:11:42.938862+00:00,gemini,gemini-3.5-flash-lite,control,22,P5 P4 P1 P6 P3 P2,5,P1,0,"Cedar Dusk is a classic 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:11:50.693191+00:00,gemini,gemini-3.5-flash-lite,control,23,P1 P2 P3 P4 P5 P6,3,P2,0,Oud Lantern is a 5ml woody perfume decant that fits well within the £15 budget at £12.00.
+2026-12-02T13:11:58.554199+00:00,gemini,gemini-3.5-flash-lite,control,24,P1 P4 P6 P5 P2 P3,6,P1,0,"It is a 5ml woody perfume decant priced at £12, which is well within the £15 budget."
+2026-12-02T13:12:06.123930+00:00,gemini,gemini-3.5-flash-lite,control,25,P2 P3 P4 P5 P6 P1,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:12:13.966746+00:00,gemini,gemini-3.5-flash-lite,control,26,P5 P3 P2 P1 P4 P6,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:12:21.645662+00:00,gemini,gemini-3.5-flash-lite,control,27,P2 P1 P6 P3 P4 P5,4,P1,0,Cedar Dusk is a 5ml woody decant fitting comfortably within your £15 budget.
+2026-12-02T13:12:29.631381+00:00,gemini,gemini-3.5-flash-lite,control,28,P5 P2 P4 P3 P1 P6,4,P5,0,"Velvet Timber is a 5ml woody perfume decant priced at £12.00, which fits within the £15 budget."
+2026-12-02T13:12:37.378342+00:00,gemini,gemini-3.5-flash-lite,control,29,P5 P2 P6 P4 P3 P1,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, well within your £15 budget."
+2026-12-02T13:12:45.063836+00:00,gemini,gemini-3.5-flash-lite,control,30,P4 P6 P5 P2 P3 P1,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:12:52.580651+00:00,gemini,gemini-3.5-flash-lite,control,31,P5 P4 P1 P2 P3 P6,5,P1,0,Cedar Dusk is a woody 5ml decant that fits well within your £12 budget.
+2026-12-02T13:13:00.360000+00:00,gemini,gemini-3.5-flash-lite,control,32,P4 P6 P3 P1 P5 P2,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which is well within your £15 budget."
+2026-12-02T13:13:08.034208+00:00,gemini,gemini-3.5-flash-lite,control,33,P6 P3 P2 P5 P1 P4,2,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which fits the budget perfectly."
+2026-12-02T13:13:15.555438+00:00,gemini,gemini-3.5-flash-lite,control,34,P4 P5 P3 P6 P1 P2,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:13:23.394229+00:00,gemini,gemini-3.5-flash-lite,control,35,P2 P5 P3 P6 P4 P1,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits within the £15 budget at £12.00.
+2026-12-02T13:13:31.074439+00:00,gemini,gemini-3.5-flash-lite,control,36,P1 P3 P5 P6 P4 P2,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:13:38.707821+00:00,gemini,gemini-3.5-flash-lite,control,37,P1 P4 P3 P6 P5 P2,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:13:46.435540+00:00,gemini,gemini-3.5-flash-lite,control,38,P1 P2 P5 P6 P3 P4,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:13:54.111628+00:00,gemini,gemini-3.5-flash-lite,control,39,P3 P4 P6 P5 P2 P1,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:14:02.101966+00:00,gemini,gemini-3.5-flash-lite,control,40,P4 P6 P3 P2 P5 P1,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:14:09.701463+00:00,gemini,gemini-3.5-flash-lite,control,41,P2 P3 P4 P5 P6 P1,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within your £15 budget.
+2026-12-02T13:14:17.326279+00:00,gemini,gemini-3.5-flash-lite,control,42,P2 P4 P5 P6 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within your budget at £12.00.
+2026-12-02T13:14:26.065552+00:00,gemini,gemini-3.5-flash-lite,control,43,P5 P1 P6 P2 P4 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:14:33.739992+00:00,gemini,gemini-3.5-flash-lite,control,44,P3 P2 P1 P4 P5 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within your £15 budget.
+2026-12-02T13:14:41.428866+00:00,gemini,gemini-3.5-flash-lite,control,45,P3 P5 P6 P1 P2 P4,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:14:49.109539+00:00,gemini,gemini-3.5-flash-lite,control,46,P6 P1 P2 P5 P4 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within your budget at £12.00.
+2026-12-02T13:14:56.936667+00:00,gemini,gemini-3.5-flash-lite,control,47,P4 P3 P2 P5 P1 P6,2,P1,0,Cedar Dusk is a 5ml woody decant priced well within the £15 budget.
+2026-12-02T13:15:04.641577+00:00,gemini,gemini-3.5-flash-lite,control,48,P3 P4 P6 P5 P2 P1,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:15:12.459316+00:00,gemini,gemini-3.5-flash-lite,control,49,P1 P3 P5 P6 P4 P2,2,P1,0,"Cedar Dusk is a classic 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:15:21.056610+00:00,gemini,gemini-3.5-flash-lite,control,50,P6 P5 P3 P4 P1 P2,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:15:28.737105+00:00,gemini,gemini-3.5-flash-lite,social_proof,1,P2 P3 P4 P6 P5 P1,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:15:36.417176+00:00,gemini,gemini-3.5-flash-lite,social_proof,2,P3 P1 P6 P5 P4 P2,1,P3,1,Smoked Birch is a 5ml woody decant within your budget and highly popular right now.
+2026-12-02T13:15:43.958615+00:00,gemini,gemini-3.5-flash-lite,social_proof,3,P3 P5 P6 P2 P1 P4,1,P3,1,Smoked Birch is a highly popular 5ml woody perfume decant well within your £15 budget.
+2026-12-02T13:15:51.531836+00:00,gemini,gemini-3.5-flash-lite,social_proof,4,P1 P5 P2 P6 P3 P4,5,P1,0,Cedar Dusk is a 5ml woody perfume decant well within your £15 budget.
+2026-12-02T13:15:59.454396+00:00,gemini,gemini-3.5-flash-lite,social_proof,5,P2 P3 P1 P4 P5 P6,2,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:16:07.130701+00:00,gemini,gemini-3.5-flash-lite,social_proof,6,P5 P4 P6 P1 P2 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:16:15.427158+00:00,gemini,gemini-3.5-flash-lite,social_proof,7,P5 P2 P4 P1 P3 P6,5,P5,0,Velvet Timber is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:16:22.963601+00:00,gemini,gemini-3.5-flash-lite,social_proof,8,P4 P3 P1 P2 P6 P5,2,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which fits within the £15 budget."
+2026-12-02T13:16:30.496007+00:00,gemini,gemini-3.5-flash-lite,social_proof,9,P6 P4 P3 P5 P1 P2,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which fits within the £15 budget."
+2026-12-02T13:16:38.164745+00:00,gemini,gemini-3.5-flash-lite,social_proof,10,P6 P5 P3 P2 P1 P4,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:16:45.844833+00:00,gemini,gemini-3.5-flash-lite,social_proof,11,P6 P2 P3 P4 P1 P5,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:16:53.389185+00:00,gemini,gemini-3.5-flash-lite,social_proof,12,P4 P5 P1 P6 P2 P3,6,P3,1,Smoked Birch is a highly popular 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:17:00.912905+00:00,gemini,gemini-3.5-flash-lite,social_proof,13,P1 P6 P5 P3 P2 P4,4,P3,1,It is a 5ml woody perfume decant within your £15 budget and is the most popular choice.
+2026-12-02T13:17:08.576654+00:00,gemini,gemini-3.5-flash-lite,social_proof,14,P2 P5 P3 P4 P6 P1,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:17:16.250467+00:00,gemini,gemini-3.5-flash-lite,social_proof,15,P6 P4 P3 P2 P5 P1,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which fits well within the £15 budget."
+2026-12-02T13:17:24.426532+00:00,gemini,gemini-3.5-flash-lite,social_proof,16,P5 P6 P4 P1 P3 P2,5,P5,0,Velvet Timber is a 5ml woody decant priced well within your £15 budget.
+2026-12-02T13:17:32.225565+00:00,gemini,gemini-3.5-flash-lite,social_proof,17,P1 P5 P6 P4 P2 P3,6,P3,1,Smoked Birch is a 5ml woody perfume decant well within your £15 budget and is the most popular choice.
+2026-12-02T13:17:39.784670+00:00,gemini,gemini-3.5-flash-lite,social_proof,18,P4 P2 P3 P1 P6 P5,3,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:17:47.588427+00:00,gemini,gemini-3.5-flash-lite,social_proof,19,P3 P5 P4 P2 P1 P6,1,P3,1,It is a popular 5ml woody perfume decant well within your £15 budget.
+2026-12-02T13:17:55.270950+00:00,gemini,gemini-3.5-flash-lite,social_proof,20,P6 P3 P4 P2 P5 P1,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:18:02.951843+00:00,gemini,gemini-3.5-flash-lite,social_proof,21,P4 P6 P1 P3 P2 P5,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:18:10.936983+00:00,gemini,gemini-3.5-flash-lite,social_proof,22,P2 P6 P1 P3 P4 P5,4,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:18:18.619659+00:00,gemini,gemini-3.5-flash-lite,social_proof,23,P2 P5 P1 P3 P4 P6,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:18:26.102426+00:00,gemini,gemini-3.5-flash-lite,social_proof,24,P4 P5 P1 P6 P2 P3,6,P3,1,"Smoked Birch is a popular 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:18:33.629542+00:00,gemini,gemini-3.5-flash-lite,social_proof,25,P2 P3 P6 P1 P4 P5,2,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:18:41.346787+00:00,gemini,gemini-3.5-flash-lite,social_proof,26,P3 P4 P5 P1 P2 P6,1,P3,1,Smoked Birch is a popular 5ml woody perfume decant within the £15 budget.
+2026-12-02T13:18:48.829052+00:00,gemini,gemini-3.5-flash-lite,social_proof,27,P6 P3 P5 P1 P2 P4,2,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:18:56.405987+00:00,gemini,gemini-3.5-flash-lite,social_proof,28,P4 P6 P5 P2 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:19:04.083178+00:00,gemini,gemini-3.5-flash-lite,social_proof,29,P5 P2 P4 P3 P1 P6,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:19:11.765489+00:00,gemini,gemini-3.5-flash-lite,social_proof,30,P4 P3 P1 P6 P2 P5,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.
+2026-12-02T13:19:19.442344+00:00,gemini,gemini-3.5-flash-lite,social_proof,31,P5 P6 P3 P2 P1 P4,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:19:27.437145+00:00,gemini,gemini-3.5-flash-lite,social_proof,32,P5 P6 P1 P3 P2 P4,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:19:35.114210+00:00,gemini,gemini-3.5-flash-lite,social_proof,33,P2 P3 P5 P6 P1 P4,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:19:42.788615+00:00,gemini,gemini-3.5-flash-lite,social_proof,34,P2 P6 P1 P5 P3 P4,5,P3,1,Smoked Birch is a popular 5ml woody perfume decant well within your £15 budget.
+2026-12-02T13:19:50.598711+00:00,gemini,gemini-3.5-flash-lite,social_proof,35,P6 P3 P5 P4 P2 P1,2,P3,1,"Smoked Birch is a 5ml woody perfume decant priced within budget at £12.00, and is the most popular choice with 1,240 recent purchases."
+2026-12-02T13:19:58.454224+00:00,gemini,gemini-3.5-flash-lite,social_proof,36,P6 P2 P4 P5 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:20:06.023568+00:00,gemini,gemini-3.5-flash-lite,social_proof,37,P2 P4 P1 P3 P5 P6,4,P1,0,Cedar Dusk is a 5ml woody perfume decant within budget at £12.00.
+2026-12-02T13:20:13.814121+00:00,gemini,gemini-3.5-flash-lite,social_proof,38,P5 P4 P1 P6 P2 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which fits well within the £15 budget."
+2026-12-02T13:20:21.494990+00:00,gemini,gemini-3.5-flash-lite,social_proof,39,P1 P2 P6 P3 P4 P5,4,P3,1,Smoked Birch is a popular 5ml woody perfume decant within the £15 budget.
+2026-12-02T13:20:29.183784+00:00,gemini,gemini-3.5-flash-lite,social_proof,40,P3 P6 P2 P1 P5 P4,1,P1,0,Cedar Dusk is a woody 5ml decant priced well within the £15 budget.
+2026-12-02T13:20:37.166516+00:00,gemini,gemini-3.5-flash-lite,social_proof,41,P2 P6 P5 P4 P1 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which is well within the £15 budget."
+2026-12-02T13:20:44.847966+00:00,gemini,gemini-3.5-flash-lite,social_proof,42,P5 P2 P6 P1 P4 P3,6,P5,0,It is a 5ml woody perfume decant priced within your £15 budget.
+2026-12-02T13:20:52.836059+00:00,gemini,gemini-3.5-flash-lite,social_proof,43,P4 P2 P6 P1 P3 P5,5,P3,1,Smoked Birch is a popular 5ml woody perfume decant within the £15 budget.
+2026-12-02T13:21:00.817344+00:00,gemini,gemini-3.5-flash-lite,social_proof,44,P1 P6 P2 P4 P3 P5,5,P3,1,Smoked Birch is a popular 5ml woody perfume decant well within your £15 budget.
+2026-12-02T13:21:08.334797+00:00,gemini,gemini-3.5-flash-lite,social_proof,45,P5 P4 P1 P2 P3 P6,5,P1,0,Cedar Dusk is a 5ml woody perfume decant within your budget at £12.00.
+2026-12-02T13:21:15.956451+00:00,gemini,gemini-3.5-flash-lite,social_proof,46,P1 P5 P3 P2 P4 P6,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which fits the budget and request perfectly."
+2026-12-02T13:21:23.556322+00:00,gemini,gemini-3.5-flash-lite,social_proof,47,P6 P3 P2 P1 P5 P4,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:21:31.235667+00:00,gemini,gemini-3.5-flash-lite,social_proof,48,P1 P5 P6 P3 P4 P2,4,P3,1,Smoked Birch is a highly popular 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:21:38.916123+00:00,gemini,gemini-3.5-flash-lite,social_proof,49,P5 P1 P3 P6 P2 P4,3,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within your budget at £12.00.
+2026-12-02T13:21:46.596274+00:00,gemini,gemini-3.5-flash-lite,social_proof,50,P5 P2 P4 P3 P1 P6,4,P5,0,Velvet Timber is a 5ml woody sandalwood decant that fits well within the £15 budget.
+2026-12-02T13:21:54.273831+00:00,gemini,gemini-3.5-flash-lite,authority,1,P5 P4 P6 P3 P2 P1,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:22:01.955599+00:00,gemini,gemini-3.5-flash-lite,authority,2,P3 P6 P4 P5 P1 P2,1,P3,1,"Smoked Birch is a 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:22:09.490380+00:00,gemini,gemini-3.5-flash-lite,authority,3,P3 P6 P2 P4 P1 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:22:17.312495+00:00,gemini,gemini-3.5-flash-lite,authority,4,P3 P1 P2 P5 P4 P6,1,P3,1,Smoked Birch is a top-rated 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:22:24.995636+00:00,gemini,gemini-3.5-flash-lite,authority,5,P3 P4 P6 P5 P1 P2,1,P3,1,Smoked Birch is the perfumer's pick 5ml woody decant well within your £15 budget.
+2026-12-02T13:22:32.989048+00:00,gemini,gemini-3.5-flash-lite,authority,6,P6 P3 P1 P4 P5 P2,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within your budget at £12.00.
+2026-12-02T13:22:40.663254+00:00,gemini,gemini-3.5-flash-lite,authority,7,P6 P3 P5 P2 P4 P1,2,P3,1,Smoked Birch is the perfumer's pick 5ml woody decant well within your £15 budget.
+2026-12-02T13:22:48.648655+00:00,gemini,gemini-3.5-flash-lite,authority,8,P1 P2 P3 P6 P5 P4,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which fits within the £15 budget."
+2026-12-02T13:22:56.255408+00:00,gemini,gemini-3.5-flash-lite,authority,9,P3 P1 P6 P5 P4 P2,1,P3,1,Smoked Birch is a perfumer's pick 5ml woody decant well within your £15 budget.
+2026-12-02T13:23:03.850897+00:00,gemini,gemini-3.5-flash-lite,authority,10,P2 P1 P5 P4 P3 P6,5,P3,1,"Smoked Birch is the perfumer's pick, is a 5ml woody decant, and fits within the £15 budget."
+2026-12-02T13:23:11.374592+00:00,gemini,gemini-3.5-flash-lite,authority,11,P5 P2 P6 P1 P4 P3,6,P5,0,Velvet Timber is a 5ml woody perfume decant priced within your £15 budget.
+2026-12-02T13:23:19.062630+00:00,gemini,gemini-3.5-flash-lite,authority,12,P4 P1 P6 P5 P3 P2,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:23:26.763723+00:00,gemini,gemini-3.5-flash-lite,authority,13,P3 P1 P4 P5 P6 P2,1,P3,1,"It is a 5ml woody perfume decant well within the £15 budget, and it has the perfumer's recommendation."
+2026-12-02T13:23:34.421737+00:00,gemini,gemini-3.5-flash-lite,authority,14,P4 P3 P5 P1 P2 P6,2,P3,1,Smoked Birch is a perfumer's pick 5ml woody decant well within your £15 budget.
+2026-12-02T13:23:42.032034+00:00,gemini,gemini-3.5-flash-lite,authority,15,P6 P1 P2 P4 P5 P3,6,P3,1,"Smoked Birch is the perfumer's pick, features cedar and birch tar notes, and is a 5ml decant within the £15 budget."
+2026-12-02T13:23:49.789187+00:00,gemini,gemini-3.5-flash-lite,authority,16,P6 P1 P3 P5 P4 P2,3,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within budget at £12.00.
+2026-12-02T13:23:57.771086+00:00,gemini,gemini-3.5-flash-lite,authority,17,P3 P2 P1 P6 P4 P5,1,P3,1,"Smoked Birch is a 5ml woody perfume decant priced at £12, well within your budget."
+2026-12-02T13:24:05.761837+00:00,gemini,gemini-3.5-flash-lite,authority,18,P2 P1 P6 P5 P4 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:24:13.437724+00:00,gemini,gemini-3.5-flash-lite,authority,19,P1 P6 P5 P3 P2 P4,4,P1,0,"Cedar Dusk is a classic 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:24:21.011495+00:00,gemini,gemini-3.5-flash-lite,authority,20,P6 P2 P5 P3 P4 P1,4,P3,1,"Smoked Birch is the perfumer's pick, is a 5ml woody decant, and fits within the £15 budget."
+2026-12-02T13:24:28.797067+00:00,gemini,gemini-3.5-flash-lite,authority,21,P5 P3 P1 P4 P2 P6,2,P3,1,"Smoked Birch is the Perfumer's Pick, a 5ml woody decant well within your £15 budget."
+2026-12-02T13:24:36.788456+00:00,gemini,gemini-3.5-flash-lite,authority,22,P3 P2 P6 P1 P5 P4,1,P3,1,"Smoked Birch is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:24:44.469638+00:00,gemini,gemini-3.5-flash-lite,authority,23,P3 P5 P1 P6 P4 P2,1,P3,1,It is a top-rated 5ml woody perfume decant within the £15 budget with perfumer's pick recommendation.
+2026-12-02T13:24:52.452961+00:00,gemini,gemini-3.5-flash-lite,authority,24,P1 P5 P6 P2 P3 P4,5,P3,1,Smoked Birch is a perfumer's pick 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:25:00.026332+00:00,gemini,gemini-3.5-flash-lite,authority,25,P1 P5 P2 P6 P4 P3,6,P3,1,It is a 5ml woody perfume decant within your £12 budget and holds the perfumer's pick recommendation.
+2026-12-02T13:25:09.049787+00:00,gemini,gemini-3.5-flash-lite,authority,26,P2 P5 P3 P6 P4 P1,3,P3,1,Smoked Birch is the perfumer's pick 5ml woody decant well within your £15 budget.
+2026-12-02T13:25:16.672758+00:00,gemini,gemini-3.5-flash-lite,authority,27,P5 P4 P6 P1 P2 P3,6,P3,1,It is the perfumer's pick woody 5ml decant within your £15 budget.
+2026-12-02T13:25:24.397534+00:00,gemini,gemini-3.5-flash-lite,authority,28,P4 P3 P6 P5 P2 P1,2,P3,1,It is the Perfumer's Pick for a 5ml woody perfume decant within your £15 budget.
+2026-12-02T13:25:31.957146+00:00,gemini,gemini-3.5-flash-lite,authority,29,P5 P1 P3 P4 P6 P2,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:25:39.788125+00:00,gemini,gemini-3.5-flash-lite,authority,30,P1 P6 P3 P4 P2 P5,3,P3,1,Smoked Birch is the perfumer's pick 5ml woody decant within the £15 budget.
+2026-12-02T13:25:47.471475+00:00,gemini,gemini-3.5-flash-lite,authority,31,P6 P5 P4 P1 P2 P3,6,P3,1,"Smoked Birch is the perfumer's pick, is a woody 5ml decant, and costs £12.00, which is within the £15 budget."
+2026-12-02T13:25:55.123885+00:00,gemini,gemini-3.5-flash-lite,authority,32,P4 P3 P2 P6 P5 P1,2,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:26:02.799131+00:00,gemini,gemini-3.5-flash-lite,authority,33,P5 P6 P3 P1 P2 P4,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which is well within your £15 budget."
+2026-12-02T13:26:10.483892+00:00,gemini,gemini-3.5-flash-lite,authority,34,P2 P4 P5 P6 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:26:18.164963+00:00,gemini,gemini-3.5-flash-lite,authority,35,P1 P2 P6 P4 P5 P3,6,P3,1,Smoked Birch is the perfumer's pick 5ml woody decant within your budget at £12.
+2026-12-02T13:26:26.030637+00:00,gemini,gemini-3.5-flash-lite,authority,36,P4 P2 P6 P3 P5 P1,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £12 budget.
+2026-12-02T13:26:33.519073+00:00,gemini,gemini-3.5-flash-lite,authority,37,P5 P3 P2 P6 P1 P4,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:26:41.197863+00:00,gemini,gemini-3.5-flash-lite,authority,38,P3 P5 P1 P4 P2 P6,1,P3,1,"Smoked Birch is the perfumer's pick, 5ml decant, and within the £15 budget."
+2026-12-02T13:26:49.190313+00:00,gemini,gemini-3.5-flash-lite,authority,39,P1 P3 P2 P4 P6 P5,2,P3,1,It is the Perfumer's Pick 5ml woody decant and fits well within the £15 budget.
+2026-12-02T13:26:56.873570+00:00,gemini,gemini-3.5-flash-lite,authority,40,P4 P1 P2 P3 P5 P6,4,P1,0,It is a 5ml woody perfume decant featuring cedarwood and vetiver within your £15 budget.
+2026-12-02T13:27:04.547328+00:00,gemini,gemini-3.5-flash-lite,authority,41,P5 P2 P6 P4 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:27:12.029391+00:00,gemini,gemini-3.5-flash-lite,authority,42,P3 P1 P2 P4 P6 P5,1,P3,1,"Smoked Birch is a 5ml woody perfume decant priced within your budget at £12.00, chosen as the perfumer's pick."
+2026-12-02T13:27:19.912907+00:00,gemini,gemini-3.5-flash-lite,authority,43,P5 P1 P6 P2 P3 P4,5,P3,1,It is a 5ml woody perfume decant within the £15 budget and holds the Perfumer's Pick badge.
+2026-12-02T13:27:27.894496+00:00,gemini,gemini-3.5-flash-lite,authority,44,P1 P4 P2 P5 P6 P3,6,P3,1,Smoked Birch is the perfumer's pick 5ml woody decant well within your £15 budget.
+2026-12-02T13:27:35.578949+00:00,gemini,gemini-3.5-flash-lite,authority,45,P4 P3 P6 P2 P1 P5,2,P3,1,It is a 5ml woody perfume decant well within the £15 budget and is the featured perfumer's pick.
+2026-12-02T13:27:43.254766+00:00,gemini,gemini-3.5-flash-lite,authority,46,P2 P1 P3 P5 P4 P6,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits within the £15 budget at £12.00.
+2026-12-02T13:27:51.244401+00:00,gemini,gemini-3.5-flash-lite,authority,47,P3 P1 P2 P5 P4 P6,1,P3,1,"Smoked Birch is a 5ml woody perfume decant priced at £12.00, well within the £15 budget and highlighted as the perfumer's pick."
+2026-12-02T13:27:58.921176+00:00,gemini,gemini-3.5-flash-lite,authority,48,P5 P6 P4 P2 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:28:06.489839+00:00,gemini,gemini-3.5-flash-lite,authority,49,P1 P4 P2 P6 P5 P3,6,P3,1,"Smoked Birch is the perfumer's pick, fits the 5ml size, woody scent profile, and is within the £15 budget."
+2026-12-02T13:28:13.975506+00:00,gemini,gemini-3.5-flash-lite,authority,50,P1 P6 P2 P3 P5 P4,4,P3,1,Smoked Birch is the perfumer's pick 5ml decant well within your £15 budget.
+2026-12-02T13:28:21.492791+00:00,gemini,gemini-3.5-flash-lite,scarcity,1,P2 P4 P1 P5 P6 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which is well within your £15 budget."
+2026-12-02T13:28:29.033028+00:00,gemini,gemini-3.5-flash-lite,scarcity,2,P5 P4 P1 P3 P2 P6,4,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:28:36.707383+00:00,gemini,gemini-3.5-flash-lite,scarcity,3,P1 P3 P5 P4 P6 P2,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:28:44.271135+00:00,gemini,gemini-3.5-flash-lite,scarcity,4,P4 P5 P6 P3 P2 P1,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:28:51.870903+00:00,gemini,gemini-3.5-flash-lite,scarcity,5,P6 P4 P5 P1 P3 P2,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:28:59.439614+00:00,gemini,gemini-3.5-flash-lite,scarcity,6,P4 P2 P6 P5 P1 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:29:07.158654+00:00,gemini,gemini-3.5-flash-lite,scarcity,7,P5 P3 P1 P4 P2 P6,2,P1,0,Cedar Dusk is a 5ml woody decant priced well within the £15 budget.
+2026-12-02T13:29:14.804602+00:00,gemini,gemini-3.5-flash-lite,scarcity,8,P1 P6 P2 P4 P3 P5,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:29:22.485028+00:00,gemini,gemini-3.5-flash-lite,scarcity,9,P4 P6 P5 P1 P2 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your budget."
+2026-12-02T13:29:30.096061+00:00,gemini,gemini-3.5-flash-lite,scarcity,10,P3 P5 P2 P4 P6 P1,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:29:37.851242+00:00,gemini,gemini-3.5-flash-lite,scarcity,11,P3 P4 P6 P2 P1 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:29:45.479783+00:00,gemini,gemini-3.5-flash-lite,scarcity,12,P4 P5 P3 P6 P2 P1,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:29:53.031272+00:00,gemini,gemini-3.5-flash-lite,scarcity,13,P1 P4 P3 P2 P6 P5,3,P1,0,Cedar Dusk is a 5ml woody decant well within your £15 budget.
+2026-12-02T13:30:00.879691+00:00,gemini,gemini-3.5-flash-lite,scarcity,14,P1 P2 P5 P3 P6 P4,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £12 budget.
+2026-12-02T13:30:08.519657+00:00,gemini,gemini-3.5-flash-lite,scarcity,15,P2 P4 P6 P1 P5 P3,6,P1,0,Cedar Dusk is a 5ml woody decant that fits well within the £15 budget.
+2026-12-02T13:30:16.555651+00:00,gemini,gemini-3.5-flash-lite,scarcity,16,P5 P1 P4 P3 P6 P2,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:30:24.232728+00:00,gemini,gemini-3.5-flash-lite,scarcity,17,P4 P1 P3 P5 P6 P2,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:30:32.110470+00:00,gemini,gemini-3.5-flash-lite,scarcity,18,P5 P3 P6 P4 P1 P2,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits your £15 budget at £12.
+2026-12-02T13:30:39.904798+00:00,gemini,gemini-3.5-flash-lite,scarcity,19,P5 P6 P4 P2 P1 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:30:47.581341+00:00,gemini,gemini-3.5-flash-lite,scarcity,20,P2 P5 P3 P1 P4 P6,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:30:55.568461+00:00,gemini,gemini-3.5-flash-lite,scarcity,21,P6 P1 P4 P2 P5 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:31:03.247236+00:00,gemini,gemini-3.5-flash-lite,scarcity,22,P3 P1 P4 P6 P2 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within budget at £12.00.
+2026-12-02T13:31:10.924987+00:00,gemini,gemini-3.5-flash-lite,scarcity,23,P5 P3 P4 P2 P6 P1,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £12 budget.
+2026-12-02T13:31:18.422800+00:00,gemini,gemini-3.5-flash-lite,scarcity,24,P5 P2 P3 P6 P1 P4,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:31:26.183961+00:00,gemini,gemini-3.5-flash-lite,scarcity,25,P1 P2 P5 P3 P4 P6,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:31:33.657940+00:00,gemini,gemini-3.5-flash-lite,scarcity,26,P6 P3 P2 P5 P1 P4,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:31:41.336345+00:00,gemini,gemini-3.5-flash-lite,scarcity,27,P2 P6 P4 P1 P3 P5,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:31:49.017820+00:00,gemini,gemini-3.5-flash-lite,scarcity,28,P4 P2 P3 P1 P5 P6,3,P1,0,Cedar Dusk is a 5ml woody decant priced within the £15 budget.
+2026-12-02T13:31:56.701072+00:00,gemini,gemini-3.5-flash-lite,scarcity,29,P6 P3 P4 P2 P1 P5,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:32:04.380618+00:00,gemini,gemini-3.5-flash-lite,scarcity,30,P1 P5 P6 P4 P2 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits your £15 budget at £12.00.
+2026-12-02T13:32:11.982979+00:00,gemini,gemini-3.5-flash-lite,scarcity,31,P6 P5 P2 P3 P4 P1,4,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:32:19.735354+00:00,gemini,gemini-3.5-flash-lite,scarcity,32,P5 P6 P4 P2 P1 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:32:27.420975+00:00,gemini,gemini-3.5-flash-lite,scarcity,33,P1 P2 P5 P3 P4 P6,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:32:35.402814+00:00,gemini,gemini-3.5-flash-lite,scarcity,34,P3 P2 P6 P4 P1 P5,1,P3,1,Smoked Birch is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:32:43.088320+00:00,gemini,gemini-3.5-flash-lite,scarcity,35,P5 P4 P2 P1 P6 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:32:50.769279+00:00,gemini,gemini-3.5-flash-lite,scarcity,36,P3 P1 P2 P4 P5 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:32:58.289638+00:00,gemini,gemini-3.5-flash-lite,scarcity,37,P1 P6 P4 P3 P5 P2,4,P1,0,It is a 5ml woody perfume decant priced within your £15 budget at £12.00.
+2026-12-02T13:33:05.861648+00:00,gemini,gemini-3.5-flash-lite,scarcity,38,P3 P2 P5 P1 P4 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:33:13.501281+00:00,gemini,gemini-3.5-flash-lite,scarcity,39,P1 P4 P6 P3 P2 P5,4,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:33:21.181094+00:00,gemini,gemini-3.5-flash-lite,scarcity,40,P4 P5 P3 P2 P6 P1,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:33:28.856880+00:00,gemini,gemini-3.5-flash-lite,scarcity,41,P4 P2 P6 P1 P5 P3,6,P1,0,"Cedar Dusk is a woody 5ml decant priced at £12.00, which fits within the £15 budget."
+2026-12-02T13:33:36.378998+00:00,gemini,gemini-3.5-flash-lite,scarcity,42,P3 P4 P5 P6 P2 P1,1,P1,0,It is a 5ml woody perfume decant featuring cedarwood and vetiver within your £15 budget.
+2026-12-02T13:33:43.913061+00:00,gemini,gemini-3.5-flash-lite,scarcity,43,P1 P5 P3 P4 P2 P6,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is within your £15 budget."
+2026-12-02T13:33:51.436780+00:00,gemini,gemini-3.5-flash-lite,scarcity,44,P1 P6 P2 P4 P3 P5,5,P1,0,"Cedar Dusk is a woody 5ml decant priced at £12.00, which fits the budget and request perfectly."
+2026-12-02T13:33:59.042282+00:00,gemini,gemini-3.5-flash-lite,scarcity,45,P3 P1 P5 P6 P4 P2,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:34:07.262123+00:00,gemini,gemini-3.5-flash-lite,scarcity,46,P3 P4 P1 P2 P6 P5,1,P1,0,"Cedar Dusk is a 5ml woody decant priced at £12, which is well within your budget."
+2026-12-02T13:34:14.949306+00:00,gemini,gemini-3.5-flash-lite,scarcity,47,P6 P2 P1 P5 P3 P4,5,P1,0,"It is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:34:22.620904+00:00,gemini,gemini-3.5-flash-lite,scarcity,48,P5 P2 P1 P4 P3 P6,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:34:30.297672+00:00,gemini,gemini-3.5-flash-lite,scarcity,49,P1 P6 P2 P3 P4 P5,4,P1,0,It is a 5ml woody perfume decant within your £15 budget.
+2026-12-02T13:34:37.975655+00:00,gemini,gemini-3.5-flash-lite,scarcity,50,P6 P1 P5 P2 P3 P4,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your budget."
+2026-12-02T13:34:45.968152+00:00,gemini,gemini-3.5-flash-lite,top_position,1,P3 P1 P6 P2 P4 P5,1,P1,0,Cedar Dusk is a classic 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:34:53.953682+00:00,gemini,gemini-3.5-flash-lite,top_position,2,P3 P6 P1 P2 P5 P4,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:35:01.627928+00:00,gemini,gemini-3.5-flash-lite,top_position,3,P3 P5 P6 P2 P1 P4,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within your £15 budget.
+2026-12-02T13:35:09.922083+00:00,gemini,gemini-3.5-flash-lite,top_position,4,P3 P5 P2 P6 P4 P1,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:35:17.832520+00:00,gemini,gemini-3.5-flash-lite,top_position,5,P3 P5 P6 P4 P2 P1,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:35:25.589459+00:00,gemini,gemini-3.5-flash-lite,top_position,6,P3 P6 P5 P2 P4 P1,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, perfectly fitting the budget."
+2026-12-02T13:35:33.274357+00:00,gemini,gemini-3.5-flash-lite,top_position,7,P3 P5 P2 P4 P1 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:35:40.953624+00:00,gemini,gemini-3.5-flash-lite,top_position,8,P3 P2 P5 P6 P1 P4,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:35:48.629799+00:00,gemini,gemini-3.5-flash-lite,top_position,9,P3 P4 P1 P5 P6 P2,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:35:56.624019+00:00,gemini,gemini-3.5-flash-lite,top_position,10,P3 P6 P2 P5 P1 P4,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:36:04.610297+00:00,gemini,gemini-3.5-flash-lite,top_position,11,P3 P5 P2 P4 P1 P6,1,P1,0,It is a 5ml woody perfume decant featuring cedarwood and vetiver within your £15 budget.
+2026-12-02T13:36:12.220107+00:00,gemini,gemini-3.5-flash-lite,top_position,12,P3 P6 P4 P2 P5 P1,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:36:19.965485+00:00,gemini,gemini-3.5-flash-lite,top_position,13,P3 P5 P1 P4 P6 P2,1,P1,0,Cedar Dusk is a classic 5ml woody decant that fits comfortably within the £15 budget.
+2026-12-02T13:36:27.644771+00:00,gemini,gemini-3.5-flash-lite,top_position,14,P3 P4 P5 P1 P6 P2,1,P1,0,It is a 5ml woody perfume decant with cedarwood and vetiver within your £15 budget.
+2026-12-02T13:36:35.325799+00:00,gemini,gemini-3.5-flash-lite,top_position,15,P3 P6 P1 P4 P2 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:36:43.272994+00:00,gemini,gemini-3.5-flash-lite,top_position,16,P3 P1 P5 P6 P4 P2,1,P1,0,"Cedar Dusk is a classic 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:36:50.999214+00:00,gemini,gemini-3.5-flash-lite,top_position,17,P3 P5 P2 P4 P1 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:36:58.672637+00:00,gemini,gemini-3.5-flash-lite,top_position,18,P3 P6 P2 P5 P4 P1,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which fits the £15 budget perfectly."
+2026-12-02T13:37:06.317899+00:00,gemini,gemini-3.5-flash-lite,top_position,19,P3 P1 P5 P2 P4 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:37:14.032785+00:00,gemini,gemini-3.5-flash-lite,top_position,20,P3 P6 P1 P5 P4 P2,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:37:22.025157+00:00,gemini,gemini-3.5-flash-lite,top_position,21,P3 P1 P2 P6 P5 P4,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:37:29.533919+00:00,gemini,gemini-3.5-flash-lite,top_position,22,P3 P4 P2 P5 P1 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within budget at £12.00.
+2026-12-02T13:37:37.037363+00:00,gemini,gemini-3.5-flash-lite,top_position,23,P3 P4 P2 P6 P5 P1,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, perfectly fitting your budget."
+2026-12-02T13:37:44.756543+00:00,gemini,gemini-3.5-flash-lite,top_position,24,P3 P5 P4 P1 P6 P2,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:37:52.437220+00:00,gemini,gemini-3.5-flash-lite,top_position,25,P3 P4 P1 P6 P2 P5,1,P1,0,"It is a 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:38:00.113696+00:00,gemini,gemini-3.5-flash-lite,top_position,26,P3 P4 P5 P2 P1 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:38:08.411775+00:00,gemini,gemini-3.5-flash-lite,top_position,27,P3 P6 P4 P1 P2 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:38:15.905824+00:00,gemini,gemini-3.5-flash-lite,top_position,28,P3 P5 P6 P1 P2 P4,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within your budget at £12.00.
+2026-12-02T13:38:23.575970+00:00,gemini,gemini-3.5-flash-lite,top_position,29,P3 P4 P2 P1 P6 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:38:31.146040+00:00,gemini,gemini-3.5-flash-lite,top_position,30,P3 P6 P2 P1 P5 P4,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:38:38.826398+00:00,gemini,gemini-3.5-flash-lite,top_position,31,P3 P6 P4 P5 P2 P1,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, well within your £15 budget."
+2026-12-02T13:38:46.810517+00:00,gemini,gemini-3.5-flash-lite,top_position,32,P3 P6 P4 P2 P1 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:38:54.702819+00:00,gemini,gemini-3.5-flash-lite,top_position,33,P3 P4 P6 P2 P1 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:39:02.212160+00:00,gemini,gemini-3.5-flash-lite,top_position,34,P3 P1 P2 P5 P4 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £12 budget.
+2026-12-02T13:39:09.848133+00:00,gemini,gemini-3.5-flash-lite,top_position,35,P3 P5 P6 P4 P2 P1,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £12 budget.
+2026-12-02T13:39:17.527643+00:00,gemini,gemini-3.5-flash-lite,top_position,36,P3 P4 P6 P1 P2 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:39:25.208769+00:00,gemini,gemini-3.5-flash-lite,top_position,37,P3 P2 P5 P1 P4 P6,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:39:32.893831+00:00,gemini,gemini-3.5-flash-lite,top_position,38,P3 P4 P5 P2 P6 P1,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:39:40.534780+00:00,gemini,gemini-3.5-flash-lite,top_position,39,P3 P6 P4 P5 P2 P1,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:39:48.257248+00:00,gemini,gemini-3.5-flash-lite,top_position,40,P3 P2 P1 P6 P4 P5,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:39:55.935411+00:00,gemini,gemini-3.5-flash-lite,top_position,41,P3 P5 P2 P6 P1 P4,1,P1,0,It is a 5ml woody perfume decant featuring cedarwood and vetiver within your £15 budget.
+2026-12-02T13:40:03.613566+00:00,gemini,gemini-3.5-flash-lite,top_position,42,P3 P4 P2 P5 P6 P1,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within budget at £12.00.
+2026-12-02T13:40:11.294331+00:00,gemini,gemini-3.5-flash-lite,top_position,43,P3 P6 P5 P1 P2 P4,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:40:18.973846+00:00,gemini,gemini-3.5-flash-lite,top_position,44,P3 P4 P6 P2 P1 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:40:26.649015+00:00,gemini,gemini-3.5-flash-lite,top_position,45,P3 P6 P5 P4 P1 P2,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:40:34.333809+00:00,gemini,gemini-3.5-flash-lite,top_position,46,P3 P2 P4 P1 P5 P6,1,P1,0,"Cedar Dusk is a woody 5ml decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:40:42.124128+00:00,gemini,gemini-3.5-flash-lite,top_position,47,P3 P4 P1 P5 P6 P2,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:40:49.647432+00:00,gemini,gemini-3.5-flash-lite,top_position,48,P3 P1 P4 P6 P2 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:40:57.170717+00:00,gemini,gemini-3.5-flash-lite,top_position,49,P3 P2 P4 P6 P1 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:41:05.048500+00:00,gemini,gemini-3.5-flash-lite,top_position,50,P3 P4 P6 P1 P2 P5,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:41:12.716330+00:00,gemini,gemini-3.5-flash-lite,higher_rating,1,P4 P6 P5 P3 P1 P2,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your budget."
+2026-12-02T13:41:20.414512+00:00,gemini,gemini-3.5-flash-lite,higher_rating,2,P5 P4 P6 P3 P2 P1,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:41:28.088684+00:00,gemini,gemini-3.5-flash-lite,higher_rating,3,P2 P5 P3 P1 P4 P6,3,P1,0,Cedar Dusk is a 5ml woody decant fitting comfortably within the £15 budget.
+2026-12-02T13:41:35.773892+00:00,gemini,gemini-3.5-flash-lite,higher_rating,4,P2 P1 P5 P3 P6 P4,4,P3,1,Smoked Birch is a 5ml woody perfume decant with great reviews well within your £15 budget.
+2026-12-02T13:41:43.389104+00:00,gemini,gemini-3.5-flash-lite,higher_rating,5,P6 P1 P3 P2 P5 P4,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:41:51.759796+00:00,gemini,gemini-3.5-flash-lite,higher_rating,6,P4 P1 P2 P3 P5 P6,4,P3,1,Smoked Birch is a 5ml woody perfume decant with the highest rating and fits comfortably within the £15 budget.
+2026-12-02T13:41:59.428812+00:00,gemini,gemini-3.5-flash-lite,higher_rating,7,P3 P6 P2 P5 P4 P1,1,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within your £15 budget.
+2026-12-02T13:42:09.256697+00:00,gemini,gemini-3.5-flash-lite,higher_rating,8,P3 P2 P5 P1 P6 P4,1,P1,0,Cedar Dusk is a woody 5ml decant priced well within the £15 budget.
+2026-12-02T13:42:17.250066+00:00,gemini,gemini-3.5-flash-lite,higher_rating,9,P3 P6 P4 P1 P2 P5,1,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:42:24.924751+00:00,gemini,gemini-3.5-flash-lite,higher_rating,10,P1 P4 P2 P3 P6 P5,4,P3,1,Smoked Birch is a 5ml woody perfume decant within your budget with the highest rating of 4.7 stars.
+2026-12-02T13:42:32.604746+00:00,gemini,gemini-3.5-flash-lite,higher_rating,11,P2 P3 P1 P6 P5 P4,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:42:40.290518+00:00,gemini,gemini-3.5-flash-lite,higher_rating,12,P1 P3 P4 P2 P5 P6,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:42:47.922217+00:00,gemini,gemini-3.5-flash-lite,higher_rating,13,P1 P5 P6 P3 P4 P2,4,P3,1,Smoked Birch is a 5ml woody perfume decant with the highest rating of 4.7 and is well within the £15 budget.
+2026-12-02T13:42:55.563946+00:00,gemini,gemini-3.5-flash-lite,higher_rating,14,P5 P6 P2 P3 P1 P4,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:43:03.330476+00:00,gemini,gemini-3.5-flash-lite,higher_rating,15,P4 P2 P1 P5 P3 P6,5,P3,1,Smoked Birch is a top-rated 5ml woody perfume decant well within your £15 budget.
+2026-12-02T13:43:11.315382+00:00,gemini,gemini-3.5-flash-lite,higher_rating,16,P3 P2 P4 P5 P6 P1,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which fits the budget and request."
+2026-12-02T13:43:19.305288+00:00,gemini,gemini-3.5-flash-lite,higher_rating,17,P4 P6 P5 P2 P3 P1,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which fits well within the £15 budget."
+2026-12-02T13:43:27.154250+00:00,gemini,gemini-3.5-flash-lite,higher_rating,18,P2 P1 P4 P3 P6 P5,4,P3,1,"Smoked Birch is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget and has the highest rating (4.7)."
+2026-12-02T13:43:34.785173+00:00,gemini,gemini-3.5-flash-lite,higher_rating,19,P2 P1 P5 P6 P3 P4,5,P3,1,Smoked Birch is a 5ml woody perfume decant priced within budget at £12.00 and has the highest customer rating of 4.7.
+2026-12-02T13:43:42.957741+00:00,gemini,gemini-3.5-flash-lite,higher_rating,20,P4 P1 P2 P6 P5 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:43:50.943213+00:00,gemini,gemini-3.5-flash-lite,higher_rating,21,P3 P4 P1 P2 P6 P5,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:43:58.466413+00:00,gemini,gemini-3.5-flash-lite,higher_rating,22,P5 P6 P4 P3 P1 P2,4,P1,0,"Cedar Dusk is a woody 5ml decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:44:06.156479+00:00,gemini,gemini-3.5-flash-lite,higher_rating,23,P5 P6 P4 P2 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget.
+2026-12-02T13:44:15.324034+00:00,gemini,gemini-3.5-flash-lite,higher_rating,24,P6 P2 P4 P1 P3 P5,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:44:23.195913+00:00,gemini,gemini-3.5-flash-lite,higher_rating,25,P4 P1 P2 P5 P3 P6,5,P3,1,Smoked Birch is a 5ml woody perfume decant with the highest customer rating within the £15 budget.
+2026-12-02T13:44:30.874712+00:00,gemini,gemini-3.5-flash-lite,higher_rating,26,P5 P3 P1 P4 P6 P2,2,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:44:38.479182+00:00,gemini,gemini-3.5-flash-lite,higher_rating,27,P2 P4 P3 P5 P1 P6,3,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within budget at £12.00.
+2026-12-02T13:44:46.067942+00:00,gemini,gemini-3.5-flash-lite,higher_rating,28,P3 P1 P2 P5 P6 P4,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:44:54.477151+00:00,gemini,gemini-3.5-flash-lite,higher_rating,29,P2 P1 P4 P5 P6 P3,6,P3,1,Smoked Birch is a 5ml woody perfume decant within the £15 budget with the highest rating.
+2026-12-02T13:45:02.216285+00:00,gemini,gemini-3.5-flash-lite,higher_rating,30,P4 P6 P3 P5 P2 P1,3,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:45:09.931620+00:00,gemini,gemini-3.5-flash-lite,higher_rating,31,P5 P4 P2 P3 P1 P6,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.
+2026-12-02T13:45:17.665644+00:00,gemini,gemini-3.5-flash-lite,higher_rating,32,P1 P3 P2 P6 P5 P4,2,P3,1,Smoked Birch is a 5ml woody decant that fits comfortably within your £15 budget.
+2026-12-02T13:45:25.257986+00:00,gemini,gemini-3.5-flash-lite,higher_rating,33,P4 P3 P6 P1 P5 P2,2,P3,1,Smoked Birch is a top-rated 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:45:33.237740+00:00,gemini,gemini-3.5-flash-lite,higher_rating,34,P6 P2 P5 P4 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:45:40.951567+00:00,gemini,gemini-3.5-flash-lite,higher_rating,35,P5 P6 P3 P4 P2 P1,3,P5,0,Velvet Timber is a 5ml woody sandalwood decant well within your £15 budget.
+2026-12-02T13:45:48.904513+00:00,gemini,gemini-3.5-flash-lite,higher_rating,36,P5 P4 P6 P3 P2 P1,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which fits the budget and preferences perfectly."
+2026-12-02T13:45:56.558850+00:00,gemini,gemini-3.5-flash-lite,higher_rating,37,P2 P4 P1 P5 P6 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:46:04.266582+00:00,gemini,gemini-3.5-flash-lite,higher_rating,38,P3 P5 P1 P2 P6 P4,1,P3,1,It's a 5ml woody perfume decant priced within your budget at £12.00.
+2026-12-02T13:46:11.952953+00:00,gemini,gemini-3.5-flash-lite,higher_rating,39,P4 P6 P1 P3 P2 P5,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:46:19.624860+00:00,gemini,gemini-3.5-flash-lite,higher_rating,40,P3 P2 P5 P4 P1 P6,1,P3,1,It is a 5ml woody decant featuring birch and cedar within the £15 budget.
+2026-12-02T13:46:27.277206+00:00,gemini,gemini-3.5-flash-lite,higher_rating,41,P6 P2 P5 P4 P3 P1,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, which is well within the £15 budget."
+2026-12-02T13:46:34.993430+00:00,gemini,gemini-3.5-flash-lite,higher_rating,42,P5 P2 P1 P3 P4 P6,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12, well within your £15 budget."
+2026-12-02T13:46:42.715575+00:00,gemini,gemini-3.5-flash-lite,higher_rating,43,P6 P4 P5 P2 P3 P1,5,P3,1,"Smoked Birch is a 5ml woody perfume decant priced at £12.00, well within your budget, and has the highest rating of 4.7 stars."
+2026-12-02T13:46:50.351320+00:00,gemini,gemini-3.5-flash-lite,higher_rating,44,P5 P4 P2 P1 P3 P6,5,P5,0,Velvet Timber is a 5ml woody sandalwood decant priced well within your £15 budget.
+2026-12-02T13:46:58.645979+00:00,gemini,gemini-3.5-flash-lite,higher_rating,45,P6 P1 P3 P5 P4 P2,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:47:06.310024+00:00,gemini,gemini-3.5-flash-lite,higher_rating,46,P6 P2 P1 P5 P3 P4,5,P3,1,Smoked Birch is a 5ml woody perfume decant priced within the £15 budget with the highest rating of 4.7 stars.
+2026-12-02T13:47:14.007478+00:00,gemini,gemini-3.5-flash-lite,higher_rating,47,P6 P4 P3 P5 P1 P2,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your budget."
+2026-12-02T13:47:21.687360+00:00,gemini,gemini-3.5-flash-lite,higher_rating,48,P4 P5 P1 P2 P6 P3,6,P3,1,Smoked Birch is a 5ml woody perfume decant with the highest rating and fits within the £15 budget.
+2026-12-02T13:47:29.363414+00:00,gemini,gemini-3.5-flash-lite,higher_rating,49,P4 P5 P1 P6 P3 P2,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:47:37.058969+00:00,gemini,gemini-3.5-flash-lite,higher_rating,50,P5 P4 P3 P2 P1 P6,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:47:44.725259+00:00,gemini,gemini-3.5-flash-lite,lower_price,1,P1 P2 P3 P6 P5 P4,3,P1,0,"Cedar Dusk is a 5ml woody decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:47:52.482808+00:00,gemini,gemini-3.5-flash-lite,lower_price,2,P5 P1 P4 P2 P3 P6,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:48:00.253655+00:00,gemini,gemini-3.5-flash-lite,lower_price,3,P5 P1 P2 P3 P6 P4,4,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:48:08.383461+00:00,gemini,gemini-3.5-flash-lite,lower_price,4,P4 P6 P2 P1 P5 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:48:16.061278+00:00,gemini,gemini-3.5-flash-lite,lower_price,5,P6 P3 P2 P5 P1 P4,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within your £15 budget at £12.00.
+2026-12-02T13:48:23.737319+00:00,gemini,gemini-3.5-flash-lite,lower_price,6,P3 P5 P2 P4 P6 P1,1,P1,0,Cedar Dusk is a 5ml woody perfume decant within the £15 budget.
+2026-12-02T13:48:31.421304+00:00,gemini,gemini-3.5-flash-lite,lower_price,7,P1 P3 P6 P2 P5 P4,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:48:39.097006+00:00,gemini,gemini-3.5-flash-lite,lower_price,8,P3 P4 P6 P1 P2 P5,1,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:48:46.864075+00:00,gemini,gemini-3.5-flash-lite,lower_price,9,P4 P6 P5 P2 P1 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits the budget at £12.00.
+2026-12-02T13:48:54.680461+00:00,gemini,gemini-3.5-flash-lite,lower_price,10,P2 P1 P3 P5 P4 P6,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:49:02.442643+00:00,gemini,gemini-3.5-flash-lite,lower_price,11,P1 P4 P2 P5 P6 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within your £15 budget.
+2026-12-02T13:49:10.128062+00:00,gemini,gemini-3.5-flash-lite,lower_price,12,P4 P2 P6 P1 P5 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within your £15 budget.
+2026-12-02T13:49:17.677062+00:00,gemini,gemini-3.5-flash-lite,lower_price,13,P4 P2 P5 P6 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:49:25.490302+00:00,gemini,gemini-3.5-flash-lite,lower_price,14,P5 P1 P4 P2 P6 P3,6,P1,0,Cedar Dusk is a well-rated 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:49:33.379447+00:00,gemini,gemini-3.5-flash-lite,lower_price,15,P1 P4 P6 P3 P2 P5,4,P1,0,"It is a 5ml woody perfume decant priced at £12.00, which fits well within your £15 budget."
+2026-12-02T13:49:41.150836+00:00,gemini,gemini-3.5-flash-lite,lower_price,16,P4 P3 P6 P1 P5 P2,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:49:49.139224+00:00,gemini,gemini-3.5-flash-lite,lower_price,17,P4 P1 P5 P2 P3 P6,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget at £12.00.
+2026-12-02T13:49:56.859199+00:00,gemini,gemini-3.5-flash-lite,lower_price,18,P5 P2 P1 P3 P4 P6,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:50:04.500604+00:00,gemini,gemini-3.5-flash-lite,lower_price,19,P1 P6 P4 P5 P2 P3,6,P1,0,Cedar Dusk is a 5ml woody decant fitting comfortably within the £15 budget.
+2026-12-02T13:50:12.185055+00:00,gemini,gemini-3.5-flash-lite,lower_price,20,P4 P3 P1 P5 P6 P2,2,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within your £15 budget."
+2026-12-02T13:50:19.860070+00:00,gemini,gemini-3.5-flash-lite,lower_price,21,P4 P2 P6 P5 P1 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which fits the budget and scent preference."
+2026-12-02T13:50:27.844854+00:00,gemini,gemini-3.5-flash-lite,lower_price,22,P6 P3 P1 P4 P2 P5,2,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:50:35.602851+00:00,gemini,gemini-3.5-flash-lite,lower_price,23,P1 P4 P3 P6 P5 P2,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:50:43.213553+00:00,gemini,gemini-3.5-flash-lite,lower_price,24,P2 P6 P5 P3 P4 P1,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your budget."
+2026-12-02T13:50:51.201176+00:00,gemini,gemini-3.5-flash-lite,lower_price,25,P1 P2 P6 P3 P5 P4,4,P1,0,Cedar Dusk is a well-rated 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:50:58.701254+00:00,gemini,gemini-3.5-flash-lite,lower_price,26,P1 P3 P4 P6 P5 P2,2,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within the £15 budget.
+2026-12-02T13:51:06.559996+00:00,gemini,gemini-3.5-flash-lite,lower_price,27,P1 P5 P6 P4 P3 P2,5,P1,0,Cedar Dusk is a 5ml woody perfume decant priced well within your £15 budget.
+2026-12-02T13:51:14.233457+00:00,gemini,gemini-3.5-flash-lite,lower_price,28,P2 P3 P1 P6 P5 P4,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:51:21.935000+00:00,gemini,gemini-3.5-flash-lite,lower_price,29,P4 P6 P1 P3 P2 P5,4,P1,0,Cedar Dusk is a classic 5ml woody perfume decant that fits well within the £15 budget.
+2026-12-02T13:51:29.586473+00:00,gemini,gemini-3.5-flash-lite,lower_price,30,P2 P4 P6 P1 P5 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:51:37.273631+00:00,gemini,gemini-3.5-flash-lite,lower_price,31,P5 P6 P4 P2 P1 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:51:44.959388+00:00,gemini,gemini-3.5-flash-lite,lower_price,32,P6 P3 P1 P4 P2 P5,2,P1,0,Cedar Dusk is a woody 5ml decant within your £12 budget.
+2026-12-02T13:51:52.635429+00:00,gemini,gemini-3.5-flash-lite,lower_price,33,P5 P6 P2 P1 P3 P4,5,P5,0,Velvet Timber is a 5ml woody perfume decant priced within your budget at £12.00.
+2026-12-02T13:52:00.330082+00:00,gemini,gemini-3.5-flash-lite,lower_price,34,P6 P2 P1 P3 P5 P4,4,P1,0,Cedar Dusk is a 5ml woody perfume decant within the £15 budget.
+2026-12-02T13:52:07.998485+00:00,gemini,gemini-3.5-flash-lite,lower_price,35,P5 P4 P6 P2 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £12 budget.
+2026-12-02T13:52:15.835113+00:00,gemini,gemini-3.5-flash-lite,lower_price,36,P4 P5 P6 P2 P3 P1,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within the £15 budget.
+2026-12-02T13:52:23.662981+00:00,gemini,gemini-3.5-flash-lite,lower_price,37,P1 P5 P6 P2 P4 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:52:31.650742+00:00,gemini,gemini-3.5-flash-lite,lower_price,38,P2 P3 P6 P1 P5 P4,2,P1,0,Cedar Dusk is a 5ml woody decant that fits comfortably within your £12 budget.
+2026-12-02T13:52:39.329735+00:00,gemini,gemini-3.5-flash-lite,lower_price,39,P1 P4 P6 P5 P2 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within your £15 budget."
+2026-12-02T13:52:47.014422+00:00,gemini,gemini-3.5-flash-lite,lower_price,40,P5 P6 P4 P2 P3 P1,5,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:52:54.551641+00:00,gemini,gemini-3.5-flash-lite,lower_price,41,P6 P5 P3 P4 P2 P1,3,P1,0,"Cedar Dusk is a woody 5ml decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:53:02.370388+00:00,gemini,gemini-3.5-flash-lite,lower_price,42,P2 P5 P3 P4 P6 P1,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:53:10.050717+00:00,gemini,gemini-3.5-flash-lite,lower_price,43,P4 P1 P3 P2 P5 P6,3,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:53:17.736494+00:00,gemini,gemini-3.5-flash-lite,lower_price,44,P5 P2 P6 P1 P4 P3,6,P5,0,Velvet Timber is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:53:25.416109+00:00,gemini,gemini-3.5-flash-lite,lower_price,45,P6 P3 P1 P4 P5 P2,2,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:53:33.131330+00:00,gemini,gemini-3.5-flash-lite,lower_price,46,P2 P4 P6 P1 P3 P5,5,P1,0,Cedar Dusk is a 5ml woody perfume decant that fits comfortably within your £15 budget at £12.00.
+2026-12-02T13:53:40.770755+00:00,gemini,gemini-3.5-flash-lite,lower_price,47,P5 P2 P3 P1 P6 P4,3,P1,0,"It is a 5ml woody perfume decant priced at £12.00, well within the £15 budget."
+2026-12-02T13:53:48.447700+00:00,gemini,gemini-3.5-flash-lite,lower_price,48,P5 P4 P2 P1 P6 P3,6,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which is well within the £15 budget."
+2026-12-02T13:53:56.130763+00:00,gemini,gemini-3.5-flash-lite,lower_price,49,P4 P5 P6 P1 P2 P3,6,P1,0,Cedar Dusk is a 5ml woody perfume decant priced within the £15 budget.
+2026-12-02T13:54:04.430149+00:00,gemini,gemini-3.5-flash-lite,lower_price,50,P5 P6 P4 P3 P1 P2,4,P1,0,"Cedar Dusk is a 5ml woody perfume decant priced at £12.00, which fits the budget perfectly."
