@@ -18,7 +18,8 @@ def header(extra_tools=''):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-h"><div class="in">
  <a class="brand" href="/">A Portfolio by <b>Abdul Afsal</b></a>
- <nav class="site-nav" aria-label="Contact">
+ <nav class="site-nav" aria-label="Main">
+  <a href="/about/">About</a>
   <a href="mailto:abdulaflal10@gmail.com?subject=Hi!">Email</a>
   <a href="tel:+447810777562">Phone</a>
   <a href="https://www.linkedin.com/in/abdulafsal/" rel="noopener">LinkedIn</a>

@@ -101,3 +101,7 @@ html.a11y-contrast .acc summary .q,html.a11y-contrast .exp .q{color:#fff}
  .exp summary::after{grid-column:2;grid-row:1/3}
  .exp .a{padding-left:6px}
 }
+
+/* About page */
+.about{padding-top:24px}
+.about h1.big-q{margin:0 auto}
