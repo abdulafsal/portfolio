@@ -46,7 +46,7 @@
       const toList = btn.getAttribute('aria-pressed') !== 'true';
       setView(toList ? 'list' : 'feed', true);
       window.scrollTo(0, 0);
-      (toList ? listWrap.querySelector('h2') : feed.querySelector('.reel')).focus({ preventScroll: true });
+      (toList ? listWrap.querySelector('h2') : feed.querySelector('.reel:not([inert])')).focus({ preventScroll: true });
     });
     return;
   }

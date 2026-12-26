@@ -68,37 +68,85 @@
     if (p && p.catch) p.catch(() => { st.v.muted = true; soundOn = false; st.v.play().catch(() => {}); reels.forEach(r => state.get(r).sync()); });
   }
 
-  /* play the reel that is mostly on screen */
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      const st = state.get(e.target);
-      if (e.isIntersecting && e.intersectionRatio >= 0.6) {
-        current = e.target;
-        if (!st.v.getAttribute('preload') || st.v.preload === 'none') st.v.preload = 'auto';
-        play(e.target, false);
-        const next = reels[reels.indexOf(e.target) + 1];
-        if (next) next.querySelector('video').preload = 'auto';
-      } else if (!st.v.paused) st.v.pause();
-    });
-  }, { threshold: [0, 0.6] });
-  reels.forEach(r => io.observe(r));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) reels.forEach(r => state.get(r).v.pause()); else if (current && !feed.hidden) play(current, false); });
-  document.addEventListener('a11ychange', () => { if (reduced()) reels.forEach(r => state.get(r).v.pause()); });
-  document.addEventListener('feedview', e => { if (e.detail.list) reels.forEach(r => state.get(r).v.pause()); });
+  /* Shorts-style paging: one gesture moves the whole screen to the next reel */
+  const track = document.getElementById('track');
+  const prevB = document.getElementById('r-prev'), nextB = document.getElementById('r-next');
+  const n = reels.length;
+  let idx = 0, lockUntil = 0, lastWheel = 0, inView = true;
+  const H = () => feed.clientHeight;
+  const place = () => { track.style.transform = `translate3d(0, ${-idx * H()}px, 0)`; };
+  function go(i, instant) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === idx && !instant) return;
+    idx = i; current = reels[idx];
+    if (instant) { track.classList.add('drag'); place(); track.offsetHeight; track.classList.remove('drag'); } else place();
+    lockUntil = performance.now() + (reduced() ? 250 : 700);
+    reels.forEach((r, j) => { r.inert = j !== idx; r.setAttribute('aria-hidden', String(j !== idx)); if (j !== idx) state.get(r).v.pause(); });
+    const nx = reels[idx + 1]; if (nx) nx.querySelector('video').preload = 'auto';
+    prevB.disabled = idx === 0; nextB.disabled = idx === n - 1;
+    if (inView && !feed.hidden) play(current, false);
+  }
+  const atTop = () => window.scrollY <= 2;
 
-  /* keyboard: up and down arrows move between reels */
-  document.addEventListener('keydown', e => {
-    if (feed.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
-    const t = e.target;
-    if (t.closest && (t.closest('input,textarea,select,[contenteditable],.cp,details') || (t.tagName === 'VIDEO'))) return;
-    const idx = current ? reels.indexOf(current) : -1;
-    if ((e.key === 'ArrowDown' || e.key === 'j') && idx < reels.length - 1) {
-      if (idx === -1 && window.scrollY > feed.offsetTop + feed.offsetHeight - 100) return;
-      e.preventDefault(); reels[idx + 1].scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
-    } else if ((e.key === 'ArrowUp' || e.key === 'k') && idx > 0) {
-      e.preventDefault(); reels[idx - 1].scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+  feed.addEventListener('wheel', e => {
+    if (!atTop() || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const dir = Math.sign(e.deltaY); if (!dir) return;
+    if ((dir > 0 && idx === n - 1) || (dir < 0 && idx === 0)) return;   // let the page scroll on past the feed
+    e.preventDefault();
+    const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+    if (now < lockUntil) { if (gap < 90) lockUntil = Math.max(lockUntil, now + 140); return; }  // swallow trackpad momentum
+    if (Math.abs(e.deltaY) < 3) return;
+    go(idx + dir);
+  }, { passive: false });
+
+  let ty0 = null, tt0 = 0, dragging = false;
+  feed.addEventListener('touchstart', e => {
+    if (!atTop() || e.touches.length > 1 || e.target.closest('.cp')) { ty0 = null; return; }
+    ty0 = e.touches[0].clientY; tt0 = performance.now(); dragging = false;
+  }, { passive: true });
+  feed.addEventListener('touchmove', e => {
+    if (ty0 === null) return;
+    const dy = ty0 - e.touches[0].clientY;
+    if (!dragging) {
+      if (Math.abs(dy) < 6) return;
+      if ((dy > 0 && idx === n - 1) || (dy < 0 && idx === 0)) { ty0 = null; return; }
+      dragging = true; track.classList.add('drag');
     }
+    e.preventDefault();
+    track.style.transform = `translate3d(0, ${-idx * H() - dy}px, 0)`;
+  }, { passive: false });
+  feed.addEventListener('touchend', e => {
+    if (ty0 === null) return;
+    const dy = ty0 - (e.changedTouches[0] ? e.changedTouches[0].clientY : ty0), dt = performance.now() - tt0;
+    track.classList.remove('drag'); ty0 = null;
+    if (!dragging) return;
+    dragging = false;
+    const flick = Math.abs(dy) > 30 && dt < 300;
+    if (Math.abs(dy) > H() * 0.18 || flick) go(idx + (dy > 0 ? 1 : -1)); else place();
   });
+
+  prevB.addEventListener('click', () => go(idx - 1));
+  nextB.addEventListener('click', () => go(idx + 1));
+  document.addEventListener('keydown', e => {
+    if (feed.hidden || e.altKey || e.ctrlKey || e.metaKey || !atTop()) return;
+    const t = e.target;
+    if (t.closest && t.closest('input,textarea,select,[contenteditable],.cp,details,button,a')) { if (!(e.key === 'ArrowDown' || e.key === 'ArrowUp')) return; if (t.closest('input,textarea,.cp')) return; }
+    if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'j') && idx < n - 1) { e.preventDefault(); go(idx + 1); }
+    else if ((e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'k') && idx > 0) { e.preventDefault(); go(idx - 1); }
+  });
+  window.addEventListener('resize', () => { track.classList.add('drag'); place(); requestAnimationFrame(() => track.classList.remove('drag')); });
+
+  /* pause when the feed is scrolled out of view or the tab is hidden */
+  new IntersectionObserver(es => {
+    inView = es[0].intersectionRatio >= 0.5;
+    if (inView && !feed.hidden) play(current, false); else reels.forEach(r => state.get(r).v.pause());
+  }, { threshold: [0, 0.5, 1] }).observe(feed);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) reels.forEach(r => state.get(r).v.pause()); else if (inView && !feed.hidden) play(current, false); });
+  document.addEventListener('a11ychange', () => { if (reduced()) reels.forEach(r => state.get(r).v.pause()); });
+  document.addEventListener('feedview', e => { if (e.detail.list) reels.forEach(r => state.get(r).v.pause()); else requestAnimationFrame(() => go(idx, true)); });
+
+  const start = location.hash ? reels.findIndex(r => '#' + r.id === location.hash) : -1;
+  current = reels[0]; go(start > 0 ? start : 0, true);
 
   /* likes: kept on this device for now */
   const likes = store.get('aa-likes', {});
@@ -169,8 +217,4 @@
     }
   });
 
-  /* deep link to a reel */
-  if (location.hash && document.querySelector(location.hash + '.reel')) {
-    requestAnimationFrame(() => document.querySelector(location.hash).scrollIntoView());
-  }
 })();
