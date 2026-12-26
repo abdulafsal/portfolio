@@ -27,6 +27,30 @@
       ${p.sub ? `<div class="pl-sub"><span class="pl-sub-l" id="sub${i}">Case studies inside</span><ul aria-labelledby="sub${i}">${p.sub.map(s => `<li><a href="${esc(s.href)}">${esc(s.title)}</a></li>`).join('')}</ul></div>` : ''}
     </li>`).join('');
 
+  /* ---------- reels feed mode (no carousel on the page) ---------- */
+  if (!document.getElementById('stage')) {
+    const btn = document.getElementById('view-btn'), lbl = btn.querySelector('.lbl'), listWrap = document.getElementById('listview'), feed = document.getElementById('feed');
+    const KEY = 'aa-view-feed';
+    const setView = (v, save) => {
+      const isList = v === 'list';
+      feed.hidden = isList; listWrap.hidden = !isList;
+      btn.setAttribute('aria-pressed', String(isList));
+      lbl.textContent = isList ? 'Video view' : 'List view';
+      btn.setAttribute('aria-label', isList ? 'Show projects as videos' : 'Show projects as a list');
+      if (save) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      document.dispatchEvent(new CustomEvent('feedview', { detail: { list: isList } }));
+    };
+    let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+    setView(saved || 'feed', false);
+    btn.addEventListener('click', () => {
+      const toList = btn.getAttribute('aria-pressed') !== 'true';
+      setView(toList ? 'list' : 'feed', true);
+      window.scrollTo(0, 0);
+      (toList ? listWrap.querySelector('h2') : feed.querySelector('.reel')).focus({ preventScroll: true });
+    });
+    return;
+  }
+
   /* ---------- carousel ---------- */
   const stage = document.getElementById('stage'), ring = document.getElementById('ring');
   const ROWS = 3, PER = PROJECTS.length;
