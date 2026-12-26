@@ -86,3 +86,13 @@ html.a11y-spacing main p,html.a11y-spacing main li,html.a11y-spacing main figcap
  .tbtn .lbl{display:none}
  .tbtn{padding:9px}
 }
+
+/* fancy cursor (assets/cursor.js) */
+html.fancy-cursor,html.fancy-cursor *{cursor:none!important}
+html.fancy-cursor input:not([type=range]),html.fancy-cursor textarea,html.fancy-cursor select,html.fancy-cursor [contenteditable]{cursor:text!important}
+.cur-glow{position:fixed;left:0;top:0;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle,color-mix(in srgb,var(--g2) 34%,transparent) 0%,color-mix(in srgb,var(--g1) 16%,transparent) 36%,transparent 68%);will-change:transform}
+.home-feed .cur-glow{z-index:0}
+.cur-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;pointer-events:none;z-index:10000;box-shadow:0 0 10px var(--g2);will-change:transform}
+.cur-ring{position:fixed;left:0;top:0;border:1.5px solid rgba(255,255,255,.7);pointer-events:none;z-index:9999;will-change:transform,width,height;transition:border-color .2s,background .2s}
+.cur-ring.snap{border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.06)}

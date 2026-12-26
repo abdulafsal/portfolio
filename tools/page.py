@@ -61,6 +61,7 @@ def page(title, description, body, css='', head_extra='', extra_tools='', script
 </main>
 {FOOTER}
 <script src="/assets/a11y.js?v=7" defer></script>
+<script src="/assets/cursor.js?v=18" defer></script>
 {scripts}
 </body>
 </html>
