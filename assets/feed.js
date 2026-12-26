@@ -30,7 +30,7 @@
 
   reels.forEach((reel, i) => {
     const v = reel.querySelector('video');
-    const pp = reel.querySelector('.r-pp'), snd = reel.querySelector('.r-snd'), big = reel.querySelector('.r-big'), bar = reel.querySelector('.r-prog i');
+    const pp = reel.querySelector('.r-pp'), snd = reel.querySelector('.r-snd'), big = reel.querySelector('.r-big');
     const st = { v, userPaused: false };
     state.set(reel, st);
     const sync = () => {
@@ -44,7 +44,25 @@
     };
     st.sync = sync;
     v.addEventListener('play', sync); v.addEventListener('pause', sync);
-    v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
+    const seek = reel.querySelector('.r-seek'), wrap = reel.querySelector('.r-seekwrap'), tlab = reel.querySelector('.r-time');
+    const fmt = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    let scrubbing = false, wasPlaying = false;
+    const showPos = (frac) => {
+      seek.style.setProperty('--p', (frac * 100).toFixed(2) + '%');
+      const t = frac * (v.duration || 0);
+      tlab.textContent = fmt(t) + ' / ' + fmt(v.duration);
+      seek.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(v.duration));
+    };
+    v.addEventListener('timeupdate', () => { if (v.duration && !scrubbing) { const f = v.currentTime / v.duration; seek.value = Math.round(f * 1000); showPos(f); } });
+    v.addEventListener('loadedmetadata', () => showPos(0));
+    const startScrub = () => { if (scrubbing) return; scrubbing = true; wasPlaying = !v.paused; v.pause(); wrap.classList.add('drag'); };
+    const endScrub = () => { if (!scrubbing) return; scrubbing = false; wrap.classList.remove('drag'); if (wasPlaying) { st.userPaused = false; play(reel, true); } };
+    seek.addEventListener('pointerdown', startScrub);
+    seek.addEventListener('input', () => { startScrub(); const f = seek.value / 1000; if (v.duration) v.currentTime = f * v.duration; showPos(f); });
+    seek.addEventListener('change', endScrub);
+    seek.addEventListener('pointerup', endScrub);
+    seek.addEventListener('pointercancel', endScrub);
+    seek.addEventListener('keyup', endScrub);
     const toggle = () => {
       if (v.paused) { st.userPaused = false; play(reel, true); } else { st.userPaused = true; v.pause(); }
     };
@@ -106,7 +124,7 @@
 
   let ty0 = null, tt0 = 0, dragging = false;
   feed.addEventListener('touchstart', e => {
-    if (!atTop() || e.touches.length > 1 || e.target.closest('.cp')) { ty0 = null; return; }
+    if (!atTop() || e.touches.length > 1 || e.target.closest('.cp,.r-seek')) { ty0 = null; return; }
     ty0 = e.touches[0].clientY; tt0 = performance.now(); dragging = false;
   }, { passive: true });
   feed.addEventListener('touchmove', e => {
