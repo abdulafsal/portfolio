@@ -158,3 +158,30 @@ html.a11y-motion .bg-l{animation:none}
 .home-feed .site-f{padding-bottom:84px}
 @media (max-width:899px){.r-float{bottom:14px;min-height:50px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.r-float{transition:none}}
+
+/* thank-you screen after the last video */
+.ty{height:100%;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;padding:24px}
+.ty-in{position:relative;z-index:1;max-width:1000px}
+.ty-t{margin:0;font:800 clamp(44px,8vw,118px)/1 "Manrope",sans-serif;letter-spacing:-.045em;color:#fff}
+.ty-w{display:inline-block;white-space:nowrap}
+.ty-t span[aria-hidden] span span{display:inline-block;background:linear-gradient(90deg,#7bd23a,#b9b4ff,#ffd36e,#2fbf86,#ffc6a6);background-size:600% 100%;background-position:calc(var(--i) * 4%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(.6em) scale(.6)}
+.ty.on .ty-t span[aria-hidden] span span{animation:tyPop .7s cubic-bezier(.3,1.6,.5,1) forwards,tyBob 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * 45ms + 150ms),calc(var(--i) * 90ms + 1.4s)}
+@keyframes tyPop{to{opacity:1;transform:none}}
+@keyframes tyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.08em)}}
+.ty-hand{display:inline-block;font-size:clamp(44px,6vw,76px);margin-bottom:10px;transform-origin:70% 80%;opacity:0}
+.ty.on .ty-hand{animation:tyIn .5s ease forwards,tyWave 1.8s ease-in-out .6s 3}
+@keyframes tyIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes tyWave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.ty-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:34px 0 0;opacity:0}
+.ty.on .ty-links,.ty.on .ty-c{animation:tyIn .6s ease 1.3s forwards}
+.ty-links a{color:#fff;text-decoration:none;font:600 15px "Manrope",sans-serif;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+.ty-links a:hover{background:rgba(255,255,255,.12)}
+.ty-c{margin:18px 0 0;font-size:13px;color:var(--mut);opacity:0}
+.ty-bits{position:absolute;inset:0;pointer-events:none}
+.ty-bits i{position:absolute;left:var(--x);bottom:-40px;font-style:normal;font-size:calc(18px * var(--s));opacity:0}
+.ty.on .ty-bits i{animation:tyFloat var(--t) linear var(--d) infinite}
+@keyframes tyFloat{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(calc(-100vh - 80px)) rotate(200deg);opacity:0}}
+html.a11y-motion .ty *,html.a11y-motion .ty{animation:none!important}
+html.a11y-motion .ty-t span[aria-hidden] span span,html.a11y-motion .ty-hand,html.a11y-motion .ty-links,html.a11y-motion .ty-c{opacity:1;transform:none}
+html.a11y-motion .ty-bits{display:none}
+@media (prefers-reduced-motion:reduce){.ty *{animation:none!important}.ty-t span[aria-hidden] span span,.ty-hand,.ty-links,.ty-c{opacity:1!important;transform:none!important}.ty-bits{display:none}}

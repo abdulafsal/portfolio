@@ -89,26 +89,28 @@
   /* Shorts-style paging: one gesture moves the whole screen to the next reel */
   const track = document.getElementById('track');
   const prevB = document.getElementById('r-prev'), nextB = document.getElementById('r-next');
-  const n = reels.length;
+  const slides = [...track.children];   // the video reels, then the thank-you screen
+  const n = slides.length;
   let idx = 0, lockUntil = 0, lastWheel = 0, inView = true;
   const H = () => feed.clientHeight;
   const place = () => { track.style.transform = `translate3d(0, ${-idx * H()}px, 0)`; };
   function go(i, instant) {
     i = Math.max(0, Math.min(n - 1, i));
     if (i === idx && !instant) return;
-    idx = i; current = reels[idx];
+    idx = i; current = reels[idx] || null;
     if (instant) { track.classList.add('drag'); place(); track.offsetHeight; track.classList.remove('drag'); } else place();
     lockUntil = performance.now() + (reduced() ? 250 : 560);
     reels.forEach((r, j) => { if (j !== idx) state.get(r).v.pause(); });
     clearTimeout(go.a);
-    const settle = () => reels.forEach((r, j) => { const off = j !== idx; if (r.inert !== off) { r.inert = off; r.setAttribute('aria-hidden', String(off)); } });
+    const settle = () => slides.forEach((r, j) => { const off = j !== idx; if (r.inert !== off) { r.inert = off; r.setAttribute('aria-hidden', String(off)); } });
+    slides.forEach((r, j) => r.classList.toggle('on', j === idx));
     if (instant) settle(); else go.a = setTimeout(settle, 460);
     const nx = reels[idx + 1]; if (nx) nx.querySelector('video').preload = 'auto';
     setBg();
     prevB.disabled = idx === 0; nextB.disabled = idx === n - 1;
     clearTimeout(go.t);
     const target = current;
-    if (inView && !feed.hidden) go.t = setTimeout(() => { if (current === target) play(target, false); }, instant || reduced() ? 0 : 440);
+    if (target && inView && !feed.hidden) go.t = setTimeout(() => { if (current === target) play(target, false); }, instant || reduced() ? 0 : 440);
   }
   const atTop = () => window.scrollY <= 2;
 
@@ -163,9 +165,9 @@
   /* pause when the feed is scrolled out of view or the tab is hidden */
   new IntersectionObserver(es => {
     inView = es[0].intersectionRatio >= 0.5; setBg();
-    if (inView && !feed.hidden) play(current, false); else reels.forEach(r => state.get(r).v.pause());
+    if (current && inView && !feed.hidden) play(current, false); else reels.forEach(r => state.get(r).v.pause());
   }, { threshold: [0, 0.5, 1] }).observe(feed);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) reels.forEach(r => state.get(r).v.pause()); else if (inView && !feed.hidden) play(current, false); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) reels.forEach(r => state.get(r).v.pause()); else if (current && inView && !feed.hidden) play(current, false); });
   document.addEventListener('a11ychange', () => { if (reduced()) reels.forEach(r => state.get(r).v.pause()); });
   document.addEventListener('feedview', e => { if (bgfx) bgfx.classList.toggle('list', e.detail.list); requestAnimationFrame(setBg); if (e.detail.list) reels.forEach(r => state.get(r).v.pause()); else requestAnimationFrame(() => go(idx, true)); });
 
@@ -173,23 +175,21 @@
   const bgfx = document.getElementById('bgfx');
   const bgL = bgfx ? [...bgfx.querySelectorAll('.bg-l')] : [];
   const fl = document.getElementById('r-float');
-  let footVis = false;
-  const foot = document.querySelector('.site-f');
   const setBg = () => {
-    bgL.forEach((l, j) => l.classList.toggle('on', j === idx));
+    bgL.forEach((l, j) => l.classList.toggle('on', j === Math.min(idx, bgL.length - 1)));
     if (bgfx) { bgfx.classList.toggle('list', feed.hidden); bgfx.classList.toggle('idle', !inView); }
     if (fl) {
-      const r = reels[idx], cs = getComputedStyle(r);
+      const r = reels[Math.min(idx, reels.length - 1)], cs = getComputedStyle(r);
       fl.href = r.dataset.case || fl.href;
       fl.setAttribute('aria-describedby', r.id + '-t');
       ['--g1', '--g2', '--glow'].forEach(k => fl.style.setProperty(k, cs.getPropertyValue(k).trim()));
-      const off = feed.hidden;
+      const off = feed.hidden || idx >= reels.length;
       fl.classList.toggle('off', off);
       if (off) fl.setAttribute('tabindex', '-1'); else fl.removeAttribute('tabindex');
     }
   };
 
-  const start = location.hash ? reels.findIndex(r => '#' + r.id === location.hash) : -1;
+  const start = location.hash ? slides.findIndex(r => '#' + r.id === location.hash) : -1;
   current = reels[0]; go(start > 0 ? start : 0, true);
 
 })();

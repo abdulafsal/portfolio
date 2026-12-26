@@ -29,7 +29,7 @@ def header(extra_tools=''):
 
 
 FOOTER = '''<footer class="site-f"><div class="in">
- <span class="sp">© Abdul Afsal · Product Designer · Glasgow</span>
+ <span class="sp">Thank you for your time</span>
  <a href="/">All projects</a><a href="/accessibility/">Accessibility</a><a href="mailto:abdulaflal10@gmail.com">abdulaflal10@gmail.com</a>
 </div></footer>'''
 
