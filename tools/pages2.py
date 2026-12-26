@@ -8,7 +8,7 @@ def write(path, html):
 
 p1 = open(UP + '9c3ea092-unineed-part1-overview.html').read()
 CSS = p1[p1.find('<style>') + 7:p1.find('</style>')]
-CSS = CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif}', 'main{font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif;color:#fff}')
+CSS = CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Manrope",Helvetica,Arial,sans-serif}', 'main{font-family:"Manrope",Helvetica,Arial,sans-serif;color:#fff}')
 CSS += '\n.pend{border:1px dashed #444;border-radius:14px;padding:22px;text-align:center;color:#cfcfcf;font-weight:400}\n.frame{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#111}\n.dl{display:inline-block;margin:8px 12px 0 0;border:1px solid var(--lime);color:var(--lime);border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:500}\n'
 
 def inner(fn):

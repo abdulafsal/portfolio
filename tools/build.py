@@ -93,7 +93,7 @@ parts = ['9c3ea092-unineed-part1-overview.html', '2223f0a9-unineed-part2-shipmen
          'fe7d4f40-unineed-part3-pricing-orders-returns.html', 'ce0a80c1-unineed-part4-websites-and-devices.html']
 p1 = open(UP + parts[0]).read()
 HUB_CSS = p1[p1.find('<style>') + 7:p1.find('</style>')]
-HUB_CSS = HUB_CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif}', 'main{font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif;color:#fff}')
+HUB_CSS = HUB_CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Manrope",Helvetica,Arial,sans-serif}', 'main{font-family:"Manrope",Helvetica,Arial,sans-serif;color:#fff}')
 HUB_CSS += '''
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .fc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:#fff;text-decoration:none}
