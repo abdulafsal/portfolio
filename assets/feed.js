@@ -104,6 +104,7 @@
     const settle = () => reels.forEach((r, j) => { const off = j !== idx; if (r.inert !== off) { r.inert = off; r.setAttribute('aria-hidden', String(off)); } });
     if (instant) settle(); else go.a = setTimeout(settle, 460);
     const nx = reels[idx + 1]; if (nx) nx.querySelector('video').preload = 'auto';
+    setBg();
     prevB.disabled = idx === 0; nextB.disabled = idx === n - 1;
     clearTimeout(go.t);
     const target = current;
@@ -161,83 +162,19 @@
 
   /* pause when the feed is scrolled out of view or the tab is hidden */
   new IntersectionObserver(es => {
-    inView = es[0].intersectionRatio >= 0.5;
+    inView = es[0].intersectionRatio >= 0.5; setBg();
     if (inView && !feed.hidden) play(current, false); else reels.forEach(r => state.get(r).v.pause());
   }, { threshold: [0, 0.5, 1] }).observe(feed);
   document.addEventListener('visibilitychange', () => { if (document.hidden) reels.forEach(r => state.get(r).v.pause()); else if (inView && !feed.hidden) play(current, false); });
   document.addEventListener('a11ychange', () => { if (reduced()) reels.forEach(r => state.get(r).v.pause()); });
-  document.addEventListener('feedview', e => { if (e.detail.list) reels.forEach(r => state.get(r).v.pause()); else requestAnimationFrame(() => go(idx, true)); });
+  document.addEventListener('feedview', e => { if (bgfx) bgfx.hidden = e.detail.list; if (e.detail.list) reels.forEach(r => state.get(r).v.pause()); else requestAnimationFrame(() => go(idx, true)); });
+
+  /* per-reel edge gradient behind the feed */
+  const bgfx = document.getElementById('bgfx');
+  const bgL = bgfx ? [...bgfx.querySelectorAll('.bg-l')] : [];
+  const setBg = () => { bgL.forEach((l, j) => l.classList.toggle('on', j === idx)); if (bgfx) { bgfx.hidden = feed.hidden; bgfx.classList.toggle('idle', !inView); } };
 
   const start = location.hash ? reels.findIndex(r => '#' + r.id === location.hash) : -1;
   current = reels[0]; go(start > 0 ? start : 0, true);
-
-  /* likes: kept on this device for now */
-  const likes = store.get('aa-likes', {});
-  reels.forEach(reel => {
-    const b = reel.querySelector('.r-like'), id = reel.id, lbl = b.querySelector('.lb');
-    const set = on => { b.setAttribute('aria-pressed', String(on)); lbl.textContent = on ? 'Liked' : 'Like'; };
-    set(!!likes[id]);
-    b.addEventListener('click', () => { likes[id] = !likes[id]; store.set('aa-likes', likes); set(likes[id]); });
-  });
-
-  /* share */
-  const toast = document.getElementById('toast');
-  let tt;
-  const say = msg => { toast.textContent = msg; toast.hidden = false; clearTimeout(tt); tt = setTimeout(() => { toast.hidden = true; }, 2200); };
-  reels.forEach(reel => {
-    reel.querySelector('.r-share').addEventListener('click', async () => {
-      const url = location.origin + location.pathname + '#' + reel.id;
-      const title = reel.querySelector('.r-t').textContent;
-      if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-      try { await navigator.clipboard.writeText(url); say('Link copied'); } catch (e) { say(url); }
-    });
-  });
-
-  /* anonymous names, Reddit style */
-  const ADJ = ['amber', 'brisk', 'calm', 'copper', 'dewy', 'gentle', 'golden', 'lunar', 'misty', 'quiet', 'rapid', 'silver', 'sunny', 'velvet', 'wild', 'witty'];
-  const NOUN = ['heron', 'otter', 'maple', 'pixel', 'falcon', 'fern', 'comet', 'harbour', 'lynx', 'meadow', 'orchid', 'pebble', 'robin', 'thistle', 'willow', 'wren'];
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  const newName = () => `u/${pick(ADJ)}-${pick(NOUN)}-${String(Math.floor(Math.random() * 90) + 10)}`;
-  let me = store.get('aa-anon', null); if (!me) { me = newName(); store.set('aa-anon', me); }
-
-  /* comments preview panel */
-  const cp = document.getElementById('cp'), back = document.getElementById('cp-back');
-  const cpTitle = document.getElementById('cp-for'), cpList = document.getElementById('cp-list'), cpMe = document.getElementById('cp-me-name');
-  const cpLbl = document.getElementById('cp-lbl'), cpIn = document.getElementById('cp-in'), cpForm = document.getElementById('cp-f');
-  const comments = store.get('aa-comments', {});
-  let openFor = null, opener = null;
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  function renderComments() {
-    const list = comments[openFor] || [];
-    cpMe.textContent = me; cpLbl.textContent = 'Comment as ' + me;
-    cpList.innerHTML = list.length ? list.map(c => `<li><span class="who">${esc(c.n)}</span><span class="when">only visible to you</span><br>${esc(c.t)}</li>`).join('')
-      : '<li class="cp-empty">No comments yet. Comments are in preview: yours stay on this device until they go live.</li>';
-  }
-  function openCp(reel, btn) {
-    openFor = reel.id; opener = btn;
-    cpTitle.textContent = reel.querySelector('.r-t').textContent;
-    renderComments(); cp.hidden = false; back.hidden = false;
-    document.getElementById('cp-x').focus();
-  }
-  function closeCp() { cp.hidden = true; back.hidden = true; if (opener) opener.focus(); }
-  reels.forEach(reel => { const b = reel.querySelector('.r-com'); b.addEventListener('click', () => openCp(reel, b)); });
-  document.getElementById('cp-x').addEventListener('click', closeCp);
-  back.addEventListener('click', closeCp);
-  document.getElementById('cp-new').addEventListener('click', () => { me = newName(); store.set('aa-anon', me); renderComments(); });
-  cpForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const t = cpIn.value.trim(); if (!t) return;
-    (comments[openFor] = comments[openFor] || []).push({ n: me, t: t.slice(0, 500) });
-    store.set('aa-comments', comments); cpIn.value = ''; renderComments();
-  });
-  cp.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { e.preventDefault(); closeCp(); }
-    if (e.key === 'Tab') {
-      const f = [...cp.querySelectorAll('button,input')].filter(x => !x.disabled);
-      if (!f.length) return;
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-    }
-  });
 
 })();
