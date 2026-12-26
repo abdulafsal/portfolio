@@ -150,10 +150,11 @@ html.a11y-motion .bg-l{animation:none}
 .r-float{position:fixed;left:50%;bottom:18px;z-index:60;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;white-space:nowrap;text-decoration:none;
   background:linear-gradient(90deg,var(--g1),var(--g2));color:#0b0b0f;font:700 16px "Manrope",sans-serif;border:1px solid rgba(255,255,255,.6);
   box-shadow:0 18px 40px rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.45),0 10px 36px var(--glow),inset 0 1px 0 rgba(255,255,255,.65);
-  transition:--g1 .6s ease,--g2 .6s ease,box-shadow .6s ease,opacity .25s ease,visibility 0s linear 0s}
+  transition:--g1 .5s ease,--g2 .5s ease,box-shadow .5s ease}
 .r-float .r-arr{width:18px;height:18px;color:#0b0b0f}
 .r-float:hover{filter:brightness(1.07);color:#0b0b0f}
 .r-float:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.r-float.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s}
+.r-float.off{display:none}
+.home-feed .site-f{padding-bottom:84px}
 @media (max-width:899px){.r-float{bottom:14px;min-height:50px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.r-float{transition:none}}

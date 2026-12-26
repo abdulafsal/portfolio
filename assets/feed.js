@@ -175,7 +175,6 @@
   const fl = document.getElementById('r-float');
   let footVis = false;
   const foot = document.querySelector('.site-f');
-  if (foot && 'IntersectionObserver' in window) new IntersectionObserver(es => { footVis = es[0].isIntersecting; setBg(); }).observe(foot);
   const setBg = () => {
     bgL.forEach((l, j) => l.classList.toggle('on', j === idx));
     if (bgfx) { bgfx.classList.toggle('list', feed.hidden); bgfx.classList.toggle('idle', !inView); }
@@ -184,7 +183,7 @@
       fl.href = r.dataset.case || fl.href;
       fl.setAttribute('aria-describedby', r.id + '-t');
       ['--g1', '--g2', '--glow'].forEach(k => fl.style.setProperty(k, cs.getPropertyValue(k).trim()));
-      const off = !inView || feed.hidden || footVis;
+      const off = feed.hidden;
       fl.classList.toggle('off', off);
       if (off) fl.setAttribute('tabindex', '-1'); else fl.removeAttribute('tabindex');
     }
