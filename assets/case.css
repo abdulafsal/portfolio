@@ -4,22 +4,22 @@
 VOICE: senior portfolio page — confident, crisp, evidence-led.
 IDEA: a store audit dossier: before/after evidence, then the system that fixed it.
 PICTURE: real screenshots of the live site and the working prototype.
-COLOUR and TYPE: Abdul's portfolio — #191919 ground, lime #CDEB5A accent; Poppins ExtraLight headings, Work Sans body. Unineed copper appears only inside its own design-system samples.
+COLOUR and TYPE: Abdul's portfolio — #191919 ground, lime #CDEB5A accent; "Hanken Grotesk" ExtraLight headings, Work Sans body. Unineed copper appears only inside its own design-system samples.
 LAYOUT: 980px Wix embed column, impact first, stacks to one column under 640px.
 */
 :root{--bg:#191919;--card:#222;--card2:#2a2a2a;--line:#333;--ink:#ededed;--mut:#a3a3a3;--lime:#CDEB5A;--red:#ff7a6b;--copper:#cc8a49;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:300 16px/1.7 "Work Sans",Arial,sans-serif;overflow-x:hidden}
+body{font:400 16px/1.7 "Hanken Grotesk",Arial,sans-serif;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--lime)}
 .w{max-width:980px;margin:0 auto;padding:0 28px}
 section{padding:56px 0}
-.lab{display:inline-block;font:500 12px "Work Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
-h1,h2,h3{font-family:Poppins,sans-serif;margin:0;color:#fff}
-h1{font-weight:500;font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em}
-h1 b,h2 b{font-weight:500;color:var(--lime)}
-h2{font-weight:200;font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.015em;margin-bottom:18px}
+.lab{display:inline-block;font:500 12px "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+h1,h2,h3{font-family:"Hanken Grotesk",sans-serif;margin:0;color:#fff}
+h1{font-weight:700;font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em}
+h1 b,h2 b{font-weight:700;color:var(--lime)}
+h2{font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.015em;margin-bottom:18px}
 h3{font-weight:500;font-size:18px;line-height:1.35;margin-bottom:8px}
 p{margin:0 0 14px}
 .lede{font-size:18px;color:#d6d6d6;max-width:760px}
@@ -34,36 +34,36 @@ p{margin:0 0 14px}
 .tags span{border:1px solid #444;border-radius:30px;padding:5px 14px;font-size:12px;color:#cfcfcf}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:30px 0 0}
 .meta div{background:var(--card);padding:16px 18px}
-.meta b{display:block;font:500 11px "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.meta b{display:block;font:500 11px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .meta span{display:inline-block;vertical-align:top;max-width:100%;font-size:14px;line-height:1.35;border:1px solid #444;border-radius:30px;padding:5px 14px;margin:0 6px 8px 0}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--lime);color:#111;text-decoration:none;font:500 15px "Work Sans",sans-serif;padding:14px 24px;border-radius:40px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--lime);color:#111;text-decoration:none;font:500 15px "Hanken Grotesk",sans-serif;padding:14px 24px;border-radius:40px}
 .cta:hover{background:#dff28a}
 /* impact */
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .num{background:var(--card);padding:24px 22px 22px}
-.num big{display:block;font:200 44px/1 Poppins,sans-serif;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.num big{display:block;font:700 44px/1 "Hanken Grotesk",sans-serif;color:#fff;letter-spacing:-.02em;white-space:nowrap}
 .num big s{color:#6f6f6f;text-decoration-thickness:2px;margin-right:6px}
 .num big i{font-style:normal;color:var(--lime)}
 .num big u{text-decoration:none;color:#6f6f6f;font-size:.55em;margin:0 10px 0 4px;vertical-align:.18em}
 .num span{display:block;margin-top:10px;font-size:14px;line-height:1.5;color:#cfcfcf}
 .num small{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
 .proj{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:18px;border:1px dashed #6a7a2c;border-radius:16px;padding:20px 24px;background:rgba(205,235,90,.05)}
-.proj big{font:200 44px/1 Poppins,sans-serif;color:var(--lime);white-space:nowrap}
+.proj big{font:700 44px/1 "Hanken Grotesk",sans-serif;color:var(--lime);white-space:nowrap}
 .proj p{margin:0;font-size:14px;color:#d6d6d6}
-.pill{display:inline-block;font:600 10px "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--lime);color:#111;border-radius:20px;padding:3px 10px;margin-bottom:6px}
+.pill{display:inline-block;font:600 10px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--lime);color:#111;border-radius:20px;padding:3px 10px;margin-bottom:6px}
 .pill.o{background:transparent;color:var(--lime);border:1px solid var(--lime)}
 /* audit */
 .find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:center;padding:30px 0;border-top:1px solid var(--line)}
 .find:first-of-type{border-top:0}
-.find .no{font:200 15px Poppins,sans-serif;color:var(--lime);margin-bottom:6px;letter-spacing:.06em}
+.find .no{font:700 15px "Hanken Grotesk",sans-serif;color:var(--lime);margin-bottom:6px;letter-spacing:.06em}
 .find .fig{margin:0}
 .stat{display:inline-flex;gap:8px;align-items:baseline;margin-top:6px;font-size:13px;color:var(--mut)}
-.stat b{font:500 18px Poppins,sans-serif;color:var(--red)}
+.stat b{font:500 18px "Hanken Grotesk",sans-serif;color:var(--red)}
 .flow{display:grid;gap:10px;padding:22px}
 .flow div{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;font-size:14px;color:#d6d6d6}
-.flow i{width:28px;height:28px;border-radius:50%;border:1px solid var(--red);color:var(--red);display:grid;place-items:center;font:500 12px Poppins,Arial,sans-serif;font-style:normal}
+.flow i{width:28px;height:28px;border-radius:50%;border:1px solid var(--red);color:var(--red);display:grid;place-items:center;font:500 12px "Hanken Grotesk",Arial,sans-serif;font-style:normal}
 .chips3{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0}
-.chips3 span{font:500 13px "Work Sans",Arial,sans-serif;padding:8px 14px;border-radius:8px;background:#2b2b2b;border:1px solid #3a3a3a}
+.chips3 span{font:500 13px "Hanken Grotesk",Arial,sans-serif;padding:8px 14px;border-radius:8px;background:#2b2b2b;border:1px solid #3a3a3a}
 .chips3 span s{color:var(--red);text-decoration:none}
 /* goals */
 .goal{border-left:2px solid var(--lime);padding:4px 0 4px 16px}
@@ -73,13 +73,13 @@ p{margin:0 0 14px}
 .sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .sw div{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .sw i{display:block;height:84px}
-.sw b{display:block;padding:10px 12px 0;font:500 13px "Work Sans",Arial,sans-serif}
+.sw b{display:block;padding:10px 12px 0;font:500 13px "Hanken Grotesk",Arial,sans-serif}
 .sw span{display:block;padding:0 12px 12px;font-size:12px;color:var(--mut)}
 .type{background:#fff;color:#111;border-radius:16px;padding:30px 30px 26px;font-family:"Lexend Giga",sans-serif}
-.type .big{font-size:clamp(20px,3vw,30px);line-height:1.35;font-weight:200;letter-spacing:-.045em;text-transform:uppercase;margin-bottom:22px}
+.type .big{font-size:clamp(20px,3vw,30px);line-height:1.35;font-weight:700;letter-spacing:-.045em;text-transform:uppercase;margin-bottom:22px}
 .type .big b{font-weight:600}
 .trow{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid #e6e6e6}
-.trow em{font:500 11px "Work Sans",Arial,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#888}
+.trow em{font:500 11px "Hanken Grotesk",Arial,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#888}
 .trow div{font-size:15px;letter-spacing:-.01em}
 .comp{background:#fff;color:#111;border-radius:16px;padding:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:"Lexend Giga",sans-serif}
 .b1,.b2,.b3{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;font:500 11px "Lexend Giga",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid #000}
@@ -88,13 +88,13 @@ p{margin:0 0 14px}
 .qty{display:inline-flex;align-items:center;border:1px solid #000;height:36px;font:400 14px "Lexend Giga",Arial,sans-serif}
 .qty span{width:34px;text-align:center}
 .sav{background:#3c3636;color:#fff;font:600 11px "Lexend Giga",Arial,sans-serif;padding:3px 9px;border-radius:20px}
-.pr{font:500 15px "Lexend Giga",Arial,sans-serif;letter-spacing:-.02em}.pr s{font-weight:300;font-size:11.5px;color:#777;margin-left:8px}
+.pr{font:500 15px "Lexend Giga",Arial,sans-serif;letter-spacing:-.02em}.pr s{font-weight:400;font-size:11.5px;color:#777;margin-left:8px}
 .soldt{background:#6d6767;color:#fff;font:600 10px "Lexend Giga",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px}
 .chp{border:1px solid #000;padding:7px 14px;font:500 10px "Lexend Giga",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 .chp.on{background:#000;color:#fff}
 .ba{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:18px;align-items:start}
 .ba .fig{margin:0}
-.ba h3{font:500 12px "Work Sans",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:var(--mut)}
+.ba h3{font:500 12px "Hanken Grotesk",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:var(--mut)}
 .ba .af h3{color:var(--lime)}
 /* UX */
 .ux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
@@ -105,11 +105,11 @@ p{margin:0 0 14px}
 .ux li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid var(--lime);border-bottom:2px solid var(--lime);transform:rotate(-45deg)}
 .paths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
 .paths div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px}
-.paths b{display:block;font:500 14px Poppins,Arial,sans-serif;color:#fff;margin-bottom:6px}
+.paths b{display:block;font:500 14px "Hanken Grotesk",Arial,sans-serif;color:#fff;margin-bottom:6px}
 .paths span{font-size:13px;color:var(--mut);line-height:1.5;display:block}
 /* table */
 .tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-.tbl th{text-align:left;font:500 11px "Work Sans",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:12px 14px;border-bottom:1px solid #444}
+.tbl th{text-align:left;font:500 11px "Hanken Grotesk",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:12px 14px;border-bottom:1px solid #444}
 .tbl td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
 .tbl td:first-child{font-weight:500;color:#fff;width:20%}
 .tbl td:nth-child(2){color:#c9b0ab}
@@ -123,17 +123,17 @@ p{margin:0 0 14px}
 .bar .tr{height:14px;background:#2a2a2a;border-radius:8px;overflow:hidden}
 .bar .tr i{display:block;height:100%;border-radius:8px;background:#555}
 .bar.on .tr i{background:var(--lime)}
-.bar .v{text-align:right;font:500 14px Poppins,Arial,sans-serif;white-space:nowrap}
+.bar .v{text-align:right;font:500 14px "Hanken Grotesk",Arial,sans-serif;white-space:nowrap}
 .legend{display:flex;gap:18px;font-size:12px;color:var(--mut);margin-top:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .calc div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.calc big{display:block;font:200 34px/1 Poppins,Arial,sans-serif;color:#fff;margin:6px 0 8px}
+.calc big{display:block;font:700 34px/1 "Hanken Grotesk",Arial,sans-serif;color:#fff;margin:6px 0 8px}
 .calc .hi big{color:var(--lime)}
 .calc span{font-size:13px;color:var(--mut);display:block;line-height:1.5}
 .calc span.pill{display:inline-block;color:#111}.calc span.pill.o{color:var(--lime)}
 .plan{counter-reset:s;display:grid;gap:10px;margin-top:10px}
 .plan div{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15px;color:#d6d6d6}
-.plan div::before{content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--lime);color:var(--lime);display:grid;place-items:center;font:500 13px Poppins,Arial,sans-serif}
+.plan div::before{content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--lime);color:var(--lime);display:grid;place-items:center;font:500 13px "Hanken Grotesk",Arial,sans-serif}
 .learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .learn .card h3{color:var(--lime);font-size:16px}
 .learn .card p{font-size:14px;color:#d6d6d6;margin:0}
@@ -162,7 +162,7 @@ p{margin:0 0 14px}
 /* layers */
 .layers{margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .lhead,.layer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.25fr);gap:0}
-.lhead div{padding:12px 20px;font:500 11px "Work Sans",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);background:#1e1e1e;border-bottom:1px solid var(--line)}
+.lhead div{padding:12px 20px;font:500 11px "Hanken Grotesk",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);background:#1e1e1e;border-bottom:1px solid var(--line)}
 .layer>div{padding:20px;border-top:1px solid var(--line)}
 .layer:nth-child(2)>div{border-top:0}
 .layer>div+div{border-left:1px solid var(--line)}
@@ -170,7 +170,7 @@ p{margin:0 0 14px}
 .layer .nm span{display:block;font-size:13px;color:var(--mut);line-height:1.5}
 .sym{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:flex-start}
 .sym span{display:inline-block;font-size:13px;line-height:1.35;color:#e6c3bd;border:1px solid #5a3a35;border-radius:30px;padding:5px 12px}
-.sym span b{font:500 12px Poppins,Arial,sans-serif;color:var(--red);margin-right:6px}
+.sym span b{font:500 12px "Hanken Grotesk",Arial,sans-serif;color:var(--red);margin-right:6px}
 .fix{font-size:14px;color:#d6d6d6;line-height:1.55}
 .fix b{font-weight:500;color:var(--lime)}
 
@@ -206,14 +206,14 @@ p{margin:0 0 14px}
 .mb.on i{background:var(--lime)}
 .mb.launch i{background:#888}
 .mb.cut i{background:repeating-linear-gradient(180deg,var(--lime) 0 18px,transparent 18px 22px)}
-.mb em{position:absolute;bottom:calc(var(--h,0) + 4px);font:500 10px "Work Sans",Arial,sans-serif;font-style:normal;color:var(--mut);display:none}
+.mb em{position:absolute;bottom:calc(var(--h,0) + 4px);font:500 10px "Hanken Grotesk",Arial,sans-serif;font-style:normal;color:var(--mut);display:none}
 .mb span{position:absolute;bottom:-20px;font-size:11px;color:var(--mut)}
-.mb b{position:absolute;top:-22px;font:600 9px "Work Sans",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#111;background:var(--lime);border-radius:10px;padding:2px 7px;white-space:nowrap}
+.mb b{position:absolute;top:-22px;font:600 9px "Hanken Grotesk",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#111;background:var(--lime);border-radius:10px;padding:2px 7px;white-space:nowrap}
 .mb.launch::before{content:"";position:absolute;top:0;bottom:0;right:-4px;border-right:1px dashed #6a7a2c}
 .yrs{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:6px;margin-top:26px;font-size:12px;color:#cfcfcf}
 .yrs span{border-top:1px solid #444;padding-top:6px}
 .honest p{position:relative;font-size:14px;color:#d6d6d6;margin:0 0 10px;padding-left:22px;line-height:1.55}
-.honest p::before{position:absolute;left:0;top:0;font:600 14px Poppins,Arial,sans-serif}
+.honest p::before{position:absolute;left:0;top:0;font:600 14px "Hanken Grotesk",Arial,sans-serif}
 .honest h3.ok{color:var(--lime)}.honest h3.no{color:var(--red)}
 .honest:first-child p::before{content:"✓";color:var(--lime)}
 .honest:last-child p::before{content:"!";color:var(--red);left:4px}
@@ -223,15 +223,15 @@ p{margin:0 0 14px}
 .owned span{font-size:13px;color:#ededed;background:#262626;border:1px solid #3a3a3a;border-radius:30px;padding:6px 13px}
 .owned span.k{border-color:var(--lime);color:var(--lime)}
 .owned i{font-style:normal;color:#6f6f6f;font-size:13px}
-.owned b{font:500 11px "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:6px}
+.owned b{font:500 11px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:6px}
 .placeholder{border:1px dashed #444;border-radius:16px;padding:30px;text-align:center;color:var(--mut);font-size:14px}
 @media (max-width:640px){.nums.n4{grid-template-columns:1fr}.mbars{gap:3px;height:160px}.yrs{gap:3px}.mb b{font-size:8px;padding:2px 5px}}
 
 .tests .card{position:relative}
 .tests p{font-size:14px;color:#cfcfcf;margin:0}
-.no2{display:block;font:200 15px Poppins,sans-serif;color:var(--lime);letter-spacing:.06em;margin-bottom:6px}
+.no2{display:block;font:700 15px "Hanken Grotesk",sans-serif;color:var(--lime);letter-spacing:.06em;margin-bottom:6px}
 .addr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--card)}
-.addr-h{font-size:clamp(20px,2.4vw,24px);font-weight:300;margin:10px 0 10px}
+.addr-h{font-size:clamp(20px,2.4vw,24px);font-weight:400;margin:10px 0 10px}
 .addr-h b{font-weight:500;color:var(--lime)}
 .addr .mut{font-size:14px}
 .kt td,.kt th{padding:9px 10px}
@@ -243,29 +243,29 @@ p{margin:0 0 14px}
 /* shipments additions */
 :root{--blue:#9DC1FF}
 .lime{color:var(--lime)}.blue{color:var(--blue)}
-.mini{display:block;font:500 11px "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.mini{display:block;font:500 11px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .mini.lime{color:var(--lime)}.mini.blue{color:var(--blue)}
 .fig video{display:block;width:100%;height:auto;background:#111}
 .nums.n4i{grid-template-columns:repeat(4,minmax(0,1fr))}
 .nums.n4i .num big{font-size:clamp(30px,3.6vw,42px)}
 .nums.n4i .num big u{font-size:.5em}
 .users{display:flex;gap:28px;margin-top:10px;font-size:15px;color:#d6d6d6;flex-wrap:wrap}
-.users big{display:block;font:200 34px/1.1 Poppins,sans-serif;color:#fff}
+.users big{display:block;font:700 34px/1.1 "Hanken Grotesk",sans-serif;color:#fff}
 .users big.lime{color:var(--lime)}.users big.blue{color:var(--blue)}
 ul.dash{list-style:none;margin:8px 0 0;padding:0}
 ul.dash li{position:relative;padding:5px 0 5px 18px;font-size:15px;line-height:1.5;color:#d6d6d6}
 ul.dash li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:1px;background:#cfcfcf}
 ul.dash.sm li{font-size:14px;padding:4px 0 4px 16px}ul.dash.sm li::before{top:14px}
 ul.dash b{font-weight:500;color:#fff}
-.pull{margin:30px 0 10px;border-left:2px solid var(--lime);padding:4px 0 4px 22px;font:200 clamp(24px,3vw,32px)/1.25 Poppins,sans-serif;color:#fff}
+.pull{margin:30px 0 10px;border-left:2px solid var(--lime);padding:4px 0 4px 22px;font:700 clamp(24px,3vw,32px)/1.25 "Hanken Grotesk",sans-serif;color:#fff}
 .pull b{font-weight:500;color:var(--lime)}
 .ba2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
 .ba2 figure{margin:0}.ba2 .fig{margin:0;background:#fff}
 .stackfig{display:grid;gap:14px}
 .steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
-.steps5 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;font:300 16px Poppins,sans-serif;color:#fff}
+.steps5 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;font:400 16px "Hanken Grotesk",sans-serif;color:#fff}
 .steps5 div.k{border-color:var(--lime)}
-.steps5 i{display:block;font:500 11px "Work Sans",sans-serif;font-style:normal;letter-spacing:.12em;color:var(--lime);margin-bottom:4px}
+.steps5 i{display:block;font:500 11px "Hanken Grotesk",sans-serif;font-style:normal;letter-spacing:.12em;color:var(--lime);margin-bottom:4px}
 .qs{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:#1e1e1e}
 .qs summary{cursor:pointer;font-size:15px;color:var(--lime);list-style:none}
 .qs summary::-webkit-details-marker{display:none}
@@ -275,21 +275,21 @@ ul.dash b{font-weight:500;color:#fff}
 .personas .ph{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
 .personas .ph span{display:block;font-size:13px;color:var(--mut);line-height:1.5}
 .personas .pm{border-top:3px solid var(--lime)}.personas .pw{border-top:3px solid var(--blue)}
-.pl{margin:12px 0 0;font:500 11px "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ff9d7a}
+.pl{margin:12px 0 0;font:500 11px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ff9d7a}
 .personas .pl:nth-of-type(2){color:var(--lime)}.personas .pl:nth-of-type(3){color:var(--blue)}
 .mot{font-size:14px;color:#d6d6d6;margin:6px 0 0;line-height:1.55}
 .mm{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);gap:10px;align-items:center;margin-top:24px}
-.neq{text-align:center;font:200 44px Poppins,sans-serif;color:var(--mut)}
+.neq{text-align:center;font:700 44px "Hanken Grotesk",sans-serif;color:var(--mut)}
 .chipsx{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chipsx span{font:500 12px "Work Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:30px;padding:5px 12px;color:#191919}
+.chipsx span{font:500 12px "Hanken Grotesk",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:30px;padding:5px 12px;color:#191919}
 .chipsx .cl{background:var(--lime)}.chipsx .cb{background:var(--blue)}
 .stages{display:grid;grid-template-columns:minmax(0,2fr) 26px minmax(0,1fr) 26px minmax(0,2fr);gap:8px;margin-top:26px;align-items:stretch}
 .sg{display:flex;flex-direction:column;gap:8px}
-.own{font:500 11px "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.own{font:500 11px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center}
 .sg .row{display:flex;gap:8px;flex:1}
 .st{flex:1;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--lime);border-radius:12px;padding:14px}
 .st.b{border-top-color:var(--blue)}
-.st b{display:block;font:400 16px Poppins,sans-serif;color:#fff}
+.st b{display:block;font:400 16px "Hanken Grotesk",sans-serif;color:#fff}
 .st span{display:block;font-size:13px;color:var(--mut);line-height:1.5;margin-top:6px}
 .arr{display:flex;align-items:center;justify-content:center;color:#6f6f6f;padding-top:20px}
 .vids{margin-top:22px;align-items:start}
@@ -310,7 +310,7 @@ ul.dash b{font-weight:500;color:#fff}
 .dec .cost b{color:#ff9d7a;font-weight:500}
 .fails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:8px}
 .fails div{background:var(--card);padding:16px 20px}
-.fails .f{display:block;font:500 15px Poppins,sans-serif;color:#ff9d7a;margin-bottom:4px}
+.fails .f{display:block;font:500 15px "Hanken Grotesk",sans-serif;color:#ff9d7a;margin-bottom:4px}
 .fails .h{display:block;font-size:14px;color:#d6d6d6;line-height:1.5}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;align-items:start}
 .grid4 .fig{margin:0;background:#fff}

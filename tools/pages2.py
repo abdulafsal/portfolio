@@ -8,8 +8,8 @@ def write(path, html):
 
 p1 = open(UP + '9c3ea092-unineed-part1-overview.html').read()
 CSS = p1[p1.find('<style>') + 7:p1.find('</style>')]
-CSS = CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Work Sans",Helvetica,Arial,sans-serif}', 'main{font-family:"Work Sans",Helvetica,Arial,sans-serif;color:#fff}')
-CSS += '\n.pend{border:1px dashed #444;border-radius:14px;padding:22px;text-align:center;color:#cfcfcf;font-weight:300}\n.frame{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#111}\n.dl{display:inline-block;margin:8px 12px 0 0;border:1px solid var(--lime);color:var(--lime);border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:500}\n'
+CSS = CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif}', 'main{font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif;color:#fff}')
+CSS += '\n.pend{border:1px dashed #444;border-radius:14px;padding:22px;text-align:center;color:#cfcfcf;font-weight:400}\n.frame{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#111}\n.dl{display:inline-block;margin:8px 12px 0 0;border:1px solid var(--lime);color:var(--lime);border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:500}\n'
 
 def inner(fn):
     t = open(UP + fn).read()
@@ -81,10 +81,10 @@ agent = '<div class="page">' + f'''
 <p class="p" style="max-width:820px;color:#d6d6d6">I built a test store and sent an AI shopping agent through it 350 times to see whether agents fall for the same nudges we do. They do, and sometimes more.</p>
 <div class="grid c4"><div class="box hl"><div class="big lime">0→62%</div><div class="statl">picks for one product after an unverified "Perfumer's Pick" badge</div></div><div class="box"><div class="big">0%</div><div class="statl">shift from a real £1.50 discount</div></div><div class="box"><div class="big">350</div><div class="statl">agent shopping trips across 7 store versions</div></div><div class="box"><div class="big">+2</div><div class="statl">points from "Only 3 left in stock"</div></div></div></section>
 <section class="v tight"><div class="grid" style="gap:12px">
-<div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Who it's for</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">People who will let AI agents shop for them, and the stores those agents shop at</div></div>
-<div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Team</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Me (designer and researcher)</div></div>
-<div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Timeline</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Dec 2026 – ongoing</div></div>
-<div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Tools</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Python · Google Gemini API (3.5 Flash-Lite) · HTML/CSS</div></div>
+<div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Who it's for</div><div style="flex:1 1 300px;font-weight:400;font-size:16px;line-height:1.55">People who will let AI agents shop for them, and the stores those agents shop at</div></div>
+<div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Team</div><div style="flex:1 1 300px;font-weight:400;font-size:16px;line-height:1.55">Me (designer and researcher)</div></div>
+<div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Timeline</div><div style="flex:1 1 300px;font-weight:400;font-size:16px;line-height:1.55">Dec 2026 – ongoing</div></div>
+<div class="box row" style="gap:12px 32px"><div class="mini lime" style="flex:0 0 120px">Tools</div><div style="flex:1 1 300px;font-weight:400;font-size:16px;line-height:1.55">Python · Google Gemini API (3.5 Flash-Lite) · HTML/CSS</div></div>
 </div></section>
 <section class="v"><div class="lab">The story</div><h2 class="sec">Nudges now land on a new kind of shopper</h2>
 <p class="p">More and more shopping is being handed to AI agents. You tell the agent what you want, and it browses, compares and buys for you.</p>
@@ -133,7 +133,7 @@ bc = '<div class="page">' + '''
 <div class="box"><div class="mini lime">What it does</div><ul class="l"><li>Save your open tabs as a camp that stays until you delete it, even if you clear your history</li><li>Open a camp as real tabs, or on a canvas where pages become cards you can arrange and connect into flows</li><li>A trail map shows how you got from one page to the next</li><li>A "welcome back" view picks up where you left off</li><li>One suggested camp per session, based on what you've been working on</li></ul></div>
 <div class="box"><div class="mini blue">How I designed it</div><ul class="l"><li>Saves nothing until you do. You decide what gets kept</li><li>One suggestion, not an assistant that takes over</li><li>Built around how researchers and people with ADHD actually use tabs: lots open, lots unfinished</li></ul></div>
 </div>
-<div class="box row" style="gap:12px 32px;margin-top:18px"><div class="mini lime" style="flex:0 0 120px">My role</div><div style="flex:1 1 300px;font-weight:300;font-size:16px;line-height:1.55">Solo: concept, UX, UI and the working extension, built with Claude Code. Coming to the Chrome Web Store.</div></div></section></div>'''
+<div class="box row" style="gap:12px 32px;margin-top:18px"><div class="mini lime" style="flex:0 0 120px">My role</div><div style="flex:1 1 300px;font-weight:400;font-size:16px;line-height:1.55">Solo: concept, UX, UI and the working extension, built with Claude Code. Coming to the Chrome Web Store.</div></div></section></div>'''
 write('browsecamp/index.html', page('Browsecamp: a Chrome extension for saving tabs as camps | Abdul Afsal',
   'A side project by product designer Abdul Afsal: a Chrome extension that saves groups of tabs as camps you can reopen as tabs or on a canvas. Designed for researchers and people with ADHD.',
   bc, css=CSS, head_extra=ld('Browsecamp', '/browsecamp/', 'A Chrome extension that saves groups of tabs as camps, reopened as tabs or on a canvas, designed and built solo with Claude Code.'), canonical='/browsecamp/'))

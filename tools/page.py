@@ -1,7 +1,7 @@
 """Shared page template for abdulafsal.com (static, GitHub Pages)."""
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">')
 
 # Applies saved accessibility settings before first paint (no flash).
 PRE = ("<script>try{var s=JSON.parse(localStorage.getItem('aa-a11y')||'{}'),c=document.documentElement.classList;"
@@ -47,7 +47,7 @@ def page(title, description, body, css='', head_extra='', extra_tools='', script
 {canon}
 {PRE}
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 <style>
 {css}
 </style>
@@ -59,7 +59,7 @@ def page(title, description, body, css='', head_extra='', extra_tools='', script
 {body}
 </main>
 {FOOTER}
-<script src="/assets/a11y.js" defer></script>
+<script src="/assets/a11y.js?v=7" defer></script>
 {scripts}
 </body>
 </html>

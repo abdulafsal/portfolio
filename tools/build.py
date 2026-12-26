@@ -29,7 +29,7 @@ write('shipments-module/index.html', page(
     'XTOPUS Shipments module: replacing Trello for 3 teams | Abdul Afsal, Product Designer',
     'End-to-end design of an ERP shipments module used by marketing, warehouse and buying teams. 900+ shipments and £80k+ of stock shipped; creating a shipment went from 3+ minutes to under 1.',
     body,
-    head_extra='<link rel="stylesheet" href="/assets/case.css">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>',
+    head_extra='<link rel="stylesheet" href="/assets/case.css?v=7">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>',
     canonical='/shipments-module'))
 
 # ---- Accessibility statement ----
@@ -68,7 +68,7 @@ stmt = '''<section><div class="w" style="max-width:820px">
  <p class="small">Last reviewed: December 2026.</p>
 </div></section>'''
 write('accessibility/index.html', page('Accessibility statement | Abdul Afsal', 'How abdulafsal.com supports keyboard, screen reader, low-vision and reduced-motion users, and how to report a problem.', stmt,
-      head_extra='<link rel="stylesheet" href="/assets/case.css">', canonical='/accessibility/'))
+      head_extra='<link rel="stylesheet" href="/assets/case.css?v=7">', canonical='/accessibility/'))
 
 # ---- Homepage ----
 HOME_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">'
@@ -81,9 +81,9 @@ write('index.html', page(
     'Abdul Afsal | Product Designer for AI, enterprise and e-commerce products',
     'Portfolio of Abdul Afsal, a Glasgow-based Product Designer specialising in AI, enterprise and e-commerce products, from early ambiguity to shipped products.',
     open(SITE + 'tools/home_body.html').read(),
-    head_extra=HOME_FONTS + '\n<link rel="stylesheet" href="/assets/home.css">\n<script type="application/ld+json">' + json.dumps(home_ld) + '</script>',
+    head_extra=HOME_FONTS + '\n<link rel="stylesheet" href="/assets/home.css?v=7">\n<script type="application/ld+json">' + json.dumps(home_ld) + '</script>',
     extra_tools=view_btn,
-    scripts='<script src="/assets/projects.js" defer></script>\n<script src="/assets/home.js" defer></script>',
+    scripts='<script src="/assets/projects.js?v=7" defer></script>\n<script src="/assets/home.js?v=7" defer></script>',
     canonical='/'))
 
 # ---- Unineed hub ----
@@ -93,7 +93,7 @@ parts = ['9c3ea092-unineed-part1-overview.html', '2223f0a9-unineed-part2-shipmen
          'fe7d4f40-unineed-part3-pricing-orders-returns.html', 'ce0a80c1-unineed-part4-websites-and-devices.html']
 p1 = open(UP + parts[0]).read()
 HUB_CSS = p1[p1.find('<style>') + 7:p1.find('</style>')]
-HUB_CSS = HUB_CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Work Sans",Helvetica,Arial,sans-serif}', 'main{font-family:"Work Sans",Helvetica,Arial,sans-serif;color:#fff}')
+HUB_CSS = HUB_CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif}', 'main{font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif;color:#fff}')
 HUB_CSS += '''
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .fc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:#fff;text-decoration:none}
@@ -146,5 +146,5 @@ web_ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": "Un
 write('unineed/website/index.html', page(
     "Unineed checkout redesign: 3.3x website revenue | Abdul Afsal, Product Designer",
     "End-to-end checkout and visual redesign for a UK luxury marketplace. Launched June 2024; Jan–Jun 2025 website revenue was 3.3x the same months of 2024 on 9% less traffic (Google Analytics).",
-    web, head_extra='<link rel="stylesheet" href="/assets/case.css">\n<script type="application/ld+json">' + json.dumps(web_ld, ensure_ascii=False) + '</script>',
+    web, head_extra='<link rel="stylesheet" href="/assets/case.css?v=7">\n<script type="application/ld+json">' + json.dumps(web_ld, ensure_ascii=False) + '</script>',
     canonical='/unineed/website/'))
