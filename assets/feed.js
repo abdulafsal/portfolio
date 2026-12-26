@@ -81,7 +81,10 @@
     idx = i; current = reels[idx];
     if (instant) { track.classList.add('drag'); place(); track.offsetHeight; track.classList.remove('drag'); } else place();
     lockUntil = performance.now() + (reduced() ? 250 : 560);
-    reels.forEach((r, j) => { r.inert = j !== idx; r.setAttribute('aria-hidden', String(j !== idx)); if (j !== idx) state.get(r).v.pause(); });
+    reels.forEach((r, j) => { if (j !== idx) state.get(r).v.pause(); });
+    clearTimeout(go.a);
+    const settle = () => reels.forEach((r, j) => { const off = j !== idx; if (r.inert !== off) { r.inert = off; r.setAttribute('aria-hidden', String(off)); } });
+    if (instant) settle(); else go.a = setTimeout(settle, 460);
     const nx = reels[idx + 1]; if (nx) nx.querySelector('video').preload = 'auto';
     prevB.disabled = idx === 0; nextB.disabled = idx === n - 1;
     clearTimeout(go.t);
