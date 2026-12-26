@@ -2,6 +2,7 @@
 :root{--bg:#000;--ink:#ededed;--mut:#a9a9b2;--lime:#c7c2ff;--line:#2e2e33;--card:#141417;--focus:#c7c2ff;
   --g1:#7bd23a;--g2:#b9b4ff;--glow:rgba(185,180,255,.5);--grad:linear-gradient(90deg,var(--g1),var(--g2));--edge:url(/assets/reels/bg-shipments.jpg)}
 html[data-theme="browsecamp"]{--lime:#ffd36e;--focus:#ffd36e;--g1:#ffd36e;--g2:#2fbf86;--glow:rgba(47,191,134,.5);--edge:url(/assets/reels/bg-browsecamp.jpg)}
+html[data-theme="nhs"]{--lime:#8fd3ff;--focus:#8fd3ff;--g1:#8fd3ff;--g2:#3d8bff;--glow:rgba(61,139,255,.5);--edge:url(/assets/reels/bg-nhs.jpg)}
 html[data-theme="unineed"]{--lime:#ffc6a6;--focus:#ffc6a6;--g1:#ffc6a6;--g2:#e0794f;--glow:rgba(214,90,154,.45);--edge:url(/assets/reels/bg-unineed.jpg)}
 html{background:var(--bg)}
 body{margin:0;background:transparent;color:var(--ink)}

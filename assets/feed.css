@@ -185,3 +185,4 @@ html.a11y-motion .ty *,html.a11y-motion .ty{animation:none!important}
 html.a11y-motion .ty-t span[aria-hidden] span span,html.a11y-motion .ty-hand,html.a11y-motion .ty-links,html.a11y-motion .ty-c{opacity:1;transform:none}
 html.a11y-motion .ty-bits{display:none}
 @media (prefers-reduced-motion:reduce){.ty *{animation:none!important}.ty-t span[aria-hidden] span span,.ty-hand,.ty-links,.ty-c{opacity:1!important;transform:none!important}.ty-bits{display:none}}
+#reel-nhs{--g1:#8fd3ff;--g2:#3d8bff;--glow:rgba(61,139,255,.5)}
