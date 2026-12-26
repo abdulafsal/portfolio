@@ -80,11 +80,13 @@
     if (i === idx && !instant) return;
     idx = i; current = reels[idx];
     if (instant) { track.classList.add('drag'); place(); track.offsetHeight; track.classList.remove('drag'); } else place();
-    lockUntil = performance.now() + (reduced() ? 250 : 700);
+    lockUntil = performance.now() + (reduced() ? 250 : 560);
     reels.forEach((r, j) => { r.inert = j !== idx; r.setAttribute('aria-hidden', String(j !== idx)); if (j !== idx) state.get(r).v.pause(); });
     const nx = reels[idx + 1]; if (nx) nx.querySelector('video').preload = 'auto';
     prevB.disabled = idx === 0; nextB.disabled = idx === n - 1;
-    if (inView && !feed.hidden) play(current, false);
+    clearTimeout(go.t);
+    const target = current;
+    if (inView && !feed.hidden) go.t = setTimeout(() => { if (current === target) play(target, false); }, instant || reduced() ? 0 : 440);
   }
   const atTop = () => window.scrollY <= 2;
 
