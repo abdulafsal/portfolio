@@ -120,8 +120,8 @@ html.a11y-motion .bg-l{animation:none}
 #reel-unineed{--g1:#ffc6a6;--g2:#e0794f;--glow:rgba(214,90,154,.5)}
 
 /* video only, centred, with the button floating over its bottom edge */
-.reel{display:flex;align-items:flex-start;justify-content:center;padding:7px 28px 26px;gap:0}
-.r-media{height:calc(100vh - var(--hh,66px) - 33px);height:calc(100svh - var(--hh,66px) - 33px);max-width:none;max-height:1000px;border-radius:26px;border:1px solid rgba(255,255,255,.18);background:#0d0d0d;box-shadow:0 0 0 7px rgba(255,255,255,.05),0 30px 90px rgba(0,0,0,.55)}
+.reel{display:flex;align-items:flex-start;justify-content:center;padding:7px 28px 50px;gap:0}
+.r-media{height:calc(100vh - var(--hh,66px) - 57px);height:calc(100svh - var(--hh,66px) - 57px);max-width:none;max-height:1000px;border-radius:26px;border:1px solid rgba(255,255,255,.18);background:#0d0d0d;box-shadow:0 0 0 7px rgba(255,255,255,.05),0 30px 90px rgba(0,0,0,.55)}
 .reel .r-cta{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;min-height:52px;padding:0 24px;border-radius:26px;white-space:nowrap;
   background:linear-gradient(90deg,var(--g1),var(--g2));color:#0b0b0f;font:700 16px "Manrope",sans-serif;border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 34px var(--glow),inset 0 1px 0 rgba(255,255,255,.6)}
 .reel .r-cta:hover{background:linear-gradient(90deg,var(--g1),var(--g2));filter:brightness(1.07)}
@@ -143,3 +143,17 @@ html.a11y-motion .bg-l{animation:none}
   .reel .r-cta{bottom:14px;min-height:48px;font-size:15px}
   .r-seekwrap{top:52px}
 }
+
+/* one floating "See case study" button above the feed; it stays put while the videos slide underneath */
+@property --g1{syntax:"<color>";inherits:true;initial-value:#7bd23a}
+@property --g2{syntax:"<color>";inherits:true;initial-value:#b9b4ff}
+.r-float{position:fixed;left:50%;bottom:18px;z-index:60;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;white-space:nowrap;text-decoration:none;
+  background:linear-gradient(90deg,var(--g1),var(--g2));color:#0b0b0f;font:700 16px "Manrope",sans-serif;border:1px solid rgba(255,255,255,.6);
+  box-shadow:0 18px 40px rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.45),0 10px 36px var(--glow),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:--g1 .6s ease,--g2 .6s ease,box-shadow .6s ease,opacity .25s ease,visibility 0s linear 0s}
+.r-float .r-arr{width:18px;height:18px;color:#0b0b0f}
+.r-float:hover{filter:brightness(1.07);color:#0b0b0f}
+.r-float:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.r-float.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s}
+@media (max-width:899px){.r-float{bottom:14px;min-height:50px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.r-float{transition:none}}
