@@ -167,12 +167,12 @@
   }, { threshold: [0, 0.5, 1] }).observe(feed);
   document.addEventListener('visibilitychange', () => { if (document.hidden) reels.forEach(r => state.get(r).v.pause()); else if (inView && !feed.hidden) play(current, false); });
   document.addEventListener('a11ychange', () => { if (reduced()) reels.forEach(r => state.get(r).v.pause()); });
-  document.addEventListener('feedview', e => { if (bgfx) bgfx.hidden = e.detail.list; if (e.detail.list) reels.forEach(r => state.get(r).v.pause()); else requestAnimationFrame(() => go(idx, true)); });
+  document.addEventListener('feedview', e => { if (bgfx) bgfx.classList.toggle('list', e.detail.list); if (e.detail.list) reels.forEach(r => state.get(r).v.pause()); else requestAnimationFrame(() => go(idx, true)); });
 
   /* per-reel edge gradient behind the feed */
   const bgfx = document.getElementById('bgfx');
   const bgL = bgfx ? [...bgfx.querySelectorAll('.bg-l')] : [];
-  const setBg = () => { bgL.forEach((l, j) => l.classList.toggle('on', j === idx)); if (bgfx) { bgfx.hidden = feed.hidden; bgfx.classList.toggle('idle', !inView); } };
+  const setBg = () => { bgL.forEach((l, j) => l.classList.toggle('on', j === idx)); if (bgfx) { bgfx.classList.toggle('list', feed.hidden); bgfx.classList.toggle('idle', !inView); } };
 
   const start = location.hash ? reels.findIndex(r => '#' + r.id === location.hash) : -1;
   current = reels[0]; go(start > 0 ? start : 0, true);

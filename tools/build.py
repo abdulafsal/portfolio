@@ -64,7 +64,7 @@ stmt = '''<section><div class="w" style="max-width:820px">
   <li>Some older screenshots contain small text that I'm replacing with clearer images</li>
  </ul>
  <h2 style="margin-top:34px">Tell me if something doesn't work</h2>
- <p>If you find a barrier, email <a href="mailto:abdulaflal10@gmail.com?subject=Accessibility%20on%20your%20portfolio" style="color:#CDEB5A">abdulaflal10@gmail.com</a> and I'll fix it.</p>
+ <p>If you find a barrier, email <a href="mailto:abdulaflal10@gmail.com?subject=Accessibility%20on%20your%20portfolio" style="color:var(--lime)">abdulaflal10@gmail.com</a> and I'll fix it.</p>
  <p class="small">Last reviewed: December 2026.</p>
 </div></section>'''
 write('accessibility/index.html', page('Accessibility statement | Abdul Afsal', 'How abdulafsal.com supports keyboard, screen reader, low-vision and reduced-motion users, and how to report a problem.', stmt,
@@ -93,7 +93,7 @@ parts = ['9c3ea092-unineed-part1-overview.html', '2223f0a9-unineed-part2-shipmen
          'fe7d4f40-unineed-part3-pricing-orders-returns.html', 'ce0a80c1-unineed-part4-websites-and-devices.html']
 p1 = open(UP + parts[0]).read()
 HUB_CSS = p1[p1.find('<style>') + 7:p1.find('</style>')]
-HUB_CSS = HUB_CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Manrope",Helvetica,Arial,sans-serif}', 'main{font-family:"Manrope",Helvetica,Arial,sans-serif;color:#fff}')
+HUB_CSS = HUB_CSS.replace('html,body{margin:0;background:#000;color:#fff;font-family:"Manrope",Helvetica,Arial,sans-serif}', 'main{font-family:"Manrope",Helvetica,Arial,sans-serif;color:#fff}')
 HUB_CSS += '''
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .fc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:#fff;text-decoration:none}

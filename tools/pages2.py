@@ -8,7 +8,7 @@ def write(path, html):
 
 p1 = open(UP + '9c3ea092-unineed-part1-overview.html').read()
 CSS = p1[p1.find('<style>') + 7:p1.find('</style>')]
-CSS = CSS.replace('html,body{margin:0;background:#191919;color:#fff;font-family:"Manrope",Helvetica,Arial,sans-serif}', 'main{font-family:"Manrope",Helvetica,Arial,sans-serif;color:#fff}')
+CSS = CSS.replace('html,body{margin:0;background:#000;color:#fff;font-family:"Manrope",Helvetica,Arial,sans-serif}', 'main{font-family:"Manrope",Helvetica,Arial,sans-serif;color:#fff}')
 CSS += '\n.pend{border:1px dashed #444;border-radius:14px;padding:22px;text-align:center;color:#cfcfcf;font-weight:400}\n.frame{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#111}\n.dl{display:inline-block;margin:8px 12px 0 0;border:1px solid var(--lime);color:var(--lime);border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:500}\n'
 
 def inner(fn):
@@ -50,7 +50,7 @@ write('handhelds/index.html', page('XTOPUS handheld scanner app: from paper tick
   body, css=CSS, head_extra=ld('3,000 orders a day was the ceiling: XTOPUS handhelds', '/handhelds/', 'XTOPUS\'s first handheld scanner app for warehouse picking, packing and stock management, designed for small screens, gloves, noise and interruptions.'), canonical='/handhelds/'))
 
 # ---- Sidebar ----
-body = back() + inner('c019fe68-sidebar-part1-intro.html') + inner('affeb920-sidebar-part2-research-and-design.html').replace(';color:#fff">', ';color:#191919">') + inner('b59efce7-sidebar-part3-results.html')
+body = back() + inner('c019fe68-sidebar-part1-intro.html') + inner('affeb920-sidebar-part2-research-and-design.html').replace(';color:#fff">', ';color:#000">') + inner('b59efce7-sidebar-part3-results.html')
 write('sidebar/index.html', page('Making 50+ pages effortless to navigate: XTOPUS sidebar redesign | Abdul Afsal',
   'Redesigning the XTOPUS sidebar around how people actually work: ordered by use, favourites, search and a time viewer. Familiar pages in under 1.2s (from under 2s); unfamiliar-page task completion from 90% to 100%.',
   body, css=CSS, head_extra=ld('Making 50+ pages feel effortless to navigate', '/sidebar/', 'XTOPUS navigation redesign in 2 weeks: favourites, search, use-ordered pages and a multi-time-zone viewer.'), canonical='/sidebar/'))
