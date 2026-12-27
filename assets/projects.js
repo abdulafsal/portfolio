@@ -24,7 +24,7 @@ window.PROJECTS = [
   },
   {
     title: "A national NHS service health professionals use every day, improved end to end",
-    meta: "NHS · 5 months",
+    meta: "NHS · Healthcare",
     href: "/nhs/", img: "/assets/reels/thumb-04-nhs.jpg?v=21", art: "form", hue: ["#0b2547", "#2f7fd8"],
     summary: "Turning the paper-based NHS Maternity Exemption service into a digital service, through GDS assessments at alpha, beta and live."
   },

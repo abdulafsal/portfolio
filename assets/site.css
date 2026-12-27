@@ -27,8 +27,8 @@ body::before{content:"";position:absolute;left:0;right:0;top:0;height:100vh;z-in
 .site-h{position:sticky;top:0;z-index:50;padding:12px 16px}
 .site-h .in{max-width:none;margin:0 auto;padding:10px 12px 10px 24px;display:flex;align-items:center;gap:20px;border-radius:32px;background:rgba(18,18,22,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
 @media (max-width:899px){.site-h{padding:8px 10px}.site-h .in{padding:8px 8px 8px 18px}}
-.brand{font:400 17px "DM Sans",Arial,sans-serif;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
-.brand b{font-weight:400;color:var(--lime)}
+.brand{font:500 17px "DM Sans",Arial,sans-serif;letter-spacing:-.005em;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand b{font-weight:600;color:var(--lime)}
 .site-nav{display:flex;align-items:center;gap:4px;font:600 15px "DM Sans",Arial,sans-serif}
 .site-nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid transparent}
 .site-nav a:hover{background:rgba(255,255,255,.08)}
