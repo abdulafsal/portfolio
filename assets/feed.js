@@ -31,13 +31,14 @@
   reels.forEach((reel, i) => {
     const v = reel.querySelector('video');
     const pp = reel.querySelector('.r-pp'), snd = reel.querySelector('.r-snd'), big = reel.querySelector('.r-big');
-    const st = { v, userPaused: false };
+    const st = { v, userPaused: false, gate: i === 0 };   // the first video waits for a click
     state.set(reel, st);
     const sync = () => {
       const playing = !v.paused;
       pp.innerHTML = playing ? ICON.pause : ICON.play;
       pp.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
       big.hidden = playing;
+      reel.classList.toggle('gated', !!st.gate && !playing);
       snd.innerHTML = soundOn ? ICON.on : ICON.off;
       snd.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
       snd.setAttribute('aria-pressed', String(soundOn));
@@ -64,8 +65,15 @@
     seek.addEventListener('pointercancel', endScrub);
     seek.addEventListener('keyup', endScrub);
     const toggle = () => {
+      if (st.gate) {   // first play of the opening video: start with the voiceover on
+        st.gate = false; soundOn = true;
+        reels.forEach(r => { const s2 = state.get(r); s2.v.muted = false; s2.sync(); });
+      }
       if (v.paused) { st.userPaused = false; play(reel, true); } else { st.userPaused = true; v.pause(); }
     };
+    /* touch: tapping the video shows the timeline for a few seconds */
+    const media = reel.querySelector('.r-media');
+    media.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; media.classList.add('ctl'); clearTimeout(st.ctlT); st.ctlT = setTimeout(() => { if (!wrap.classList.contains('drag')) media.classList.remove('ctl'); }, 3500); });
     pp.addEventListener('click', toggle);
     big.addEventListener('click', toggle);
     v.addEventListener('click', toggle);
@@ -79,7 +87,7 @@
 
   function play(reel, byUser) {
     const st = state.get(reel);
-    if (!byUser && (st.userPaused || reduced())) return;
+    if (!byUser && (st.userPaused || st.gate || reduced())) return;
     reels.forEach(r => { if (r !== reel) state.get(r).v.pause(); });
     st.v.muted = !soundOn;
     const p = st.v.play();
@@ -91,7 +99,7 @@
   const prevB = document.getElementById('r-prev'), nextB = document.getElementById('r-next');
   const slides = [...track.children];   // the video reels, then the thank-you screen
   const n = slides.length;
-  let idx = 0, lockUntil = 0, lastWheel = 0, inView = true;
+  let idx = 0, lockUntil = 0, inView = true;
   const H = () => feed.clientHeight;
   const place = () => { track.style.transform = `translate3d(0, ${-idx * H()}px, 0)`; };
   function go(i, instant) {
@@ -114,15 +122,34 @@
   }
   const atTop = () => window.scrollY <= 2;
 
+  /* Wheel and trackpad: one swipe = one reel. A swipe starts once enough distance builds up;
+     after a move, the trackpad's momentum tail is ignored until the wheel goes quiet (160ms),
+     unless a clearly new swipe starts on top of it once the slide has finished. */
+  let wAcc = 0, wLocked = false, wLast = 0, wQuiet = 0, wAnimEnd = 0;
   feed.addEventListener('wheel', e => {
     if (!atTop() || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-    const dir = Math.sign(e.deltaY); if (!dir) return;
-    if ((dir > 0 && idx === n - 1) || (dir < 0 && idx === 0)) return;   // let the page scroll on past the feed
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H() : 1;
+    const d = e.deltaY * unit, dir = Math.sign(d);
+    if (!dir) return;
+    if (!wLocked && ((dir > 0 && idx === n - 1) || (dir < 0 && idx === 0))) return;   // let the page scroll on past the feed
     e.preventDefault();
-    const now = performance.now(), gap = now - lastWheel; lastWheel = now;
-    if (now < lockUntil) { if (gap < 90) lockUntil = Math.max(lockUntil, now + 140); return; }  // swallow trackpad momentum
-    if (Math.abs(e.deltaY) < 3) return;
-    go(idx + dir);
+    const now = performance.now(), mag = Math.abs(d);
+    clearTimeout(wQuiet);
+    wQuiet = setTimeout(() => { wLocked = false; wAcc = 0; wLast = 0; }, 160);
+    if (wLocked) {
+      const fresh = now > wAnimEnd && mag > Math.max(14, wLast * 1.8);
+      wLast = mag;
+      if (!fresh) return;
+      wLocked = false; wAcc = 0;
+    }
+    wLast = mag;
+    if (wAcc && Math.sign(wAcc) !== dir) wAcc = 0;
+    wAcc += d;
+    if (Math.abs(wAcc) >= 34) {
+      wAcc = 0; wLocked = true; wAnimEnd = now + (reduced() ? 200 : 480);
+      const to = idx + dir;
+      if (to >= 0 && to <= n - 1) go(to);
+    }
   }, { passive: false });
 
   let ty0 = null, tt0 = 0, dragging = false;
@@ -174,7 +201,7 @@
   /* per-reel edge gradient behind the feed */
   const bgfx = document.getElementById('bgfx');
   const bgL = bgfx ? [...bgfx.querySelectorAll('.bg-l')] : [];
-  const fl = document.getElementById('r-float');
+  const fl = document.getElementById('r-float'), fls = document.getElementById('r-floats'), tryB = document.getElementById('r-try');
   const setBg = () => {
     bgL.forEach((l, j) => l.classList.toggle('on', j === Math.min(idx, bgL.length - 1)));
     if (bgfx) { bgfx.classList.toggle('list', feed.hidden); bgfx.classList.toggle('idle', !inView); }
@@ -182,9 +209,11 @@
       const r = reels[Math.min(idx, reels.length - 1)], cs = getComputedStyle(r);
       fl.href = r.dataset.case || fl.href;
       fl.setAttribute('aria-describedby', r.id + '-t');
-      ['--g1', '--g2', '--glow'].forEach(k => fl.style.setProperty(k, cs.getPropertyValue(k).trim()));
+      ['--g1', '--g2', '--glow'].forEach(k => fls.style.setProperty(k, cs.getPropertyValue(k).trim()));
+      const tryU = idx < reels.length ? reels[idx].dataset.try : null;
+      if (tryB) { tryB.hidden = !tryU; if (tryU) tryB.href = tryU; }
       const off = feed.hidden || idx >= reels.length;
-      fl.classList.toggle('off', off);
+      fls.classList.toggle('off', off);
       if (off) fl.setAttribute('tabindex', '-1'); else fl.removeAttribute('tabindex');
     }
   };

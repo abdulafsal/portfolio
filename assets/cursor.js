@@ -4,8 +4,8 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const osReduce = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
-  const MAG = '.gbtn,.cta,.cta-b,.r-float,.tbtn,.site-nav a,.r-navb,.ty-links a,.pl-sub a,.r-btn';
-  const NO_LEAN = '.r-float,.r-btn';
+  const MAG = '.gbtn,.cta,.cta-b,.r-float,.r-float2,.r-big-first,.tbtn,.site-nav a,.r-navb,.ty-links a,.pl-sub a,.r-btn';
+  const NO_LEAN = '.r-float,.r-float2,.r-btn,.r-big-first';
   let glow, dot, ring, on = false, mx = -300, my = -300, gx = -300, gy = -300;
   const ring$ = { x: -300, y: -300, w: 34, h: 34, r: 17 };
   let leaned = null, seen = false;
