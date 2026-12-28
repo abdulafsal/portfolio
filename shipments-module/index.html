@@ -37,8 +37,7 @@
  <p class="lede" style="margin-top:22px">Marketing, warehouse and buying teams ran every e-commerce shipment on Trello boards. Nobody was sure who owned a shipment, statuses hid in chats, and the business couldn't grow on it. I researched both teams on the office and warehouse floor and designed the Shipments module in XTOPUS to replace Trello. <b style="color:#fff;font-weight:500">Since launch, 4,000+ shipments have moved through it, with £165k+ of stock shipped a year, and creating a shipment takes under a minute instead of 3+.</b></p>
  <div class="meta"><div><b>Role</b><span>Product Designer</span><span>UX Researcher</span></div><div><b>Team</b><span>Me (designer)</span><span>Product Manager</span><span>Engineering team (remote)</span></div><div><b>Timeline</b><span>Sept 2024 – Jul 2025</span><span>Shipped Jul 2025</span></div><div><b>Tools</b><span>Figma</span><span>FigJam</span><span>Jira</span><span>Microsoft Clarity</span><span>Lyssna</span></div></div>
  <div class="owned"><b>I owned</b><span>Contextual research</span><i>→</i><span>Journey mapping</span><i>→</i><span>Ownership framework</span><i>→</i><span>Interaction design</span><i>→</i><span>Testing</span><i>→</i><span>Handoff</span><i>→</i><span class="k">Post-launch iteration</span></div>
- <div class="ptabs" role="group" aria-label="Choose a prototype" style="margin-top:34px"><button type="button" aria-pressed="true" data-src="/shipments-module/prototype/detailed/" data-cap="Pixel-perfect click-through of the final Figma designs, from an empty list to a closed shipment. Each stage has its own Actions menu. Click the highlighted parts, or use Jump to.">Pixel-perfect · final designs</button><button type="button" aria-pressed="false" data-src="/shipments-module/prototype/" data-cap="Working prototype of the whole module with sample data. Take a shipment from Draft to Delivery.">Full flow · Draft to Delivery</button></div>
- <figure class="fig proto" id="proto" style="margin-top:12px"><iframe src="/shipments-module/prototype/detailed/" title="Prototype of the XTOPUS Shipments module" loading="lazy"></iframe></figure>
+ <figure class="fig proto" id="proto" style="margin-top:34px"><iframe src="/shipments-module/prototype/detailed/" title="Prototype of the XTOPUS Shipments module" loading="lazy"></iframe></figure>
  <p class="cap"><span id="proto-cap">Pixel-perfect click-through of the final Figma designs, from an empty list to a closed shipment. Each stage has its own Actions menu. Click the highlighted parts, or use Jump to.</span> <a id="proto-open" href="/shipments-module/prototype/detailed/" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span></a></p>
  <details class="qs" style="margin-top:14px"><summary>Watch the walkthrough of the live module</summary><figure class="fig" style="margin-top:14px"><video controls muted playsinline preload="none" poster="/assets/media/d62c3e_9afa408b9b78429bbb74906fc2fde2a2f000.jpg" aria-label="Walkthrough of the XTOPUS Shipments module today"><source src="/assets/media/d62c3e_9afa408b9b78429bbb74906fc2fde2a2.mp4" type="video/mp4"></video></figure></details>
 </div></section>
@@ -292,10 +291,6 @@
 <script>
 (function(){function openQ(){if(location.hash==='#questions'){var d=document.getElementById('questions');if(d)d.open=true;}}
 addEventListener('hashchange',openQ);openQ();})();
-</script>
-<script>
-(function(){var t=document.querySelectorAll('.ptabs button'),f=document.querySelector('#proto iframe'),c=document.getElementById('proto-cap'),o=document.getElementById('proto-open');
-t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){x.setAttribute('aria-pressed',x===b)});f.src=b.dataset.src;o.href=b.dataset.src;c.textContent=b.dataset.cap;document.getElementById('proto').classList.toggle('full',b.dataset.src.indexOf('detailed')<0);});});})();
 </script>
 </body>
 </html>
