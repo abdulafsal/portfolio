@@ -348,3 +348,5 @@ ul.dash b{font-weight:500;color:#fff}
 .ptabs button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .cap a{color:var(--lime)}
 @media (max-width:720px){.fig.proto.full iframe{height:640px}}
+
+.proto-h{font:600 16px "DM Sans",sans-serif;color:#fff;margin:34px 0 0;letter-spacing:.01em}
