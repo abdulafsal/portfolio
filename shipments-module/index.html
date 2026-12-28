@@ -15,7 +15,7 @@
 <style>
 
 </style>
-<link rel="stylesheet" href="/assets/case.css?v=30">
+<link rel="stylesheet" href="/assets/case.css?v=31">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "XTOPUS Shipments: one system for two teams that think differently", "url": "https://www.abdulafsal.com/shipments-module", "author": {"@type": "Person", "name": "Abdul Afsal", "jobTitle": "Product Designer", "url": "https://www.abdulafsal.com/", "sameAs": ["https://www.linkedin.com/in/abdulafsal/"]}, "abstract": "End-to-end design of the Shipments module in XTOPUS, replacing the Trello boards used by marketing, warehouse and buying teams. 4,000+ shipments and £165k+ of stock shipped a year; shipment creation from 3+ minutes to under 1."}</script>
 </head>
 <body>
@@ -189,8 +189,12 @@
 <section style="padding-top:10px"><div class="w">
  <span class="lab">The big call</span>
  <h2>Cards that feel like boxes, <b>not another table</b></h2>
- <div class="call">
-  <div class="opt no"><span class="mini">Considered</span><h3>A table view</h3><p>The standard choice for an ERP: dense, sortable and quick to build.</p><p class="why">But the warehouse team works standing up, often in gloves, in a noisy space. Rows of fields are records, and records are how marketing thinks, not the floor.</p></div>
+ <div class="cons">
+  <div class="opt no"><span class="mini">Considered</span><a class="shot" href="/assets/media/considered-stage-bar.png" target="_blank" rel="noopener"><img src="/assets/media/considered-stage-bar.png" alt="Early design: a list of shipments where each row has a coloured stage bar, Planned, Printed, Picked and Shipped, with a date for each step" loading="lazy" width="720" height="517"><span class="sr">Open full size (opens in a new tab)</span></a><h3>A stage bar on every row</h3><p>Each shipment in the list carried its own progress bar, with a date for every step.</p><p class="why"><b>Dropped:</b> not feasible to build.</p></div>
+  <div class="opt no"><span class="mini">Considered</span><a class="shot" href="/assets/media/considered-track-expand.png" target="_blank" rel="noopener"><img src="/assets/media/considered-track-expand.png" alt="Early design: a list of shipments where a Track button opens one row to show a timeline from Requested to Delivered" loading="lazy" width="885" height="647"><span class="sr">Open full size (opens in a new tab)</span></a><h3>A Track button that opens a timeline</h3><p>Each row opened to show where that shipment was, from Requested to Delivered.</p><p class="why"><b>Dropped:</b> you could only follow one shipment at a time, not the status of many at once.</p></div>
+  <div class="opt no"><span class="mini">Considered</span><a class="shot" href="/assets/media/considered-single-page.png" target="_blank" rel="noopener"><img src="/assets/media/considered-single-page.png" alt="Early design: one page for a shipment with origin, destination and carrier fields, a product list, and Save and Submit Request buttons" loading="lazy" width="759" height="554"><span class="sr">Open full size (opens in a new tab)</span></a><h3>One page for the whole shipment</h3><p>Origin, destination, carrier and products on a single form, saved or sent as a request.</p><p class="why"><b>Dropped:</b> it didn't match how people already thought about a shipment.</p></div>
+ </div>
+ <div class="call one">
   <div class="opt yes"><span class="mini lime">Chosen</span><h3>A card modelled on a real shipping box</h3><p>Each shipment is a card you open to see what's inside, close to the physical object the warehouse handles every day.</p><p class="why"><b>Trade-off:</b> cards show less at once than a table. So finding stays in a list of all shipments with stage and status, and working on a shipment happens in the card.</p></div>
  </div>
  <div class="g2 vids" style="align-items:center">

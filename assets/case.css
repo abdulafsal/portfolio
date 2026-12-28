@@ -350,3 +350,12 @@ ul.dash b{font-weight:500;color:#fff}
 @media (max-width:720px){.fig.proto.full iframe{height:640px}}
 
 .proto-h{font:600 16px "DM Sans",sans-serif;color:#fff;margin:34px 0 0;letter-spacing:.01em}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.cons .opt{display:flex;flex-direction:column}
+.cons .shot{display:block;margin:10px 0 4px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.cons .shot img{display:block;width:100%;height:auto;opacity:.72;filter:grayscale(.35)}
+.cons .why b{color:#ff8a7a}
+.cons .shot:hover img,.cons .shot:focus-visible img{opacity:1;filter:none}
+.cons .shot:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.call.one{grid-template-columns:1fr;margin-top:18px}
+@media (max-width:900px){.cons{grid-template-columns:1fr}}
