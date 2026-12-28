@@ -105,3 +105,8 @@ html.a11y-contrast .acc summary .q,html.a11y-contrast .exp .q{color:#fff}
 /* About page */
 .about{padding-top:24px}
 .about h1.big-q{margin:0 auto}
+
+.whylist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.1)}
+.whylist li{display:flex;gap:22px;align-items:baseline;padding:24px 6px;border-bottom:1px solid rgba(255,255,255,.1)}
+.whylist .n{font:700 14px "DM Sans",sans-serif;color:var(--lime);flex:none;min-width:2.2em}
+.whylist .q{font:700 clamp(19px,2.2vw,26px)/1.25 "DM Sans",sans-serif;letter-spacing:-.02em;color:#fff}
