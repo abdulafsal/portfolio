@@ -1,0 +1,1837 @@
+{
+ "screens": {
+  "0": "Shipments-Empty",
+  "1": "Shipments-Dropdown",
+  "2": "Create-Shipment",
+  "3": "Enter-Shipment-Name",
+  "4": "Select-Origin",
+  "5": "After-Selecting-Origin",
+  "6": "Select-Destination",
+  "7": "Show-Amazon-Workflow-ID",
+  "8": "After-Entering-Amazon-Workflow-ID",
+  "9": "Adding-a-product",
+  "10": "Increaing-the-quantity",
+  "11": "Added-UI",
+  "12": "After-the-popup",
+  "13": "Selevt-FBASKU",
+  "14": "Adding-new-FBASKU-1",
+  "15": "Adding-new-FBASKU-2",
+  "16": "Added-FBASKU",
+  "17": "Added-FBASKUS",
+  "18": "Unineed-Request-Stage",
+  "19": "CTA-becomes-active",
+  "20": "Unineed-Draft-Stage-Import-Invoice-UI",
+  "21": "Draft-Stage-Actions",
+  "22": "About-to-Request",
+  "23": "Loading-1",
+  "24": "Loading-2",
+  "25": "Loading-3",
+  "26": "Success-Message",
+  "27": "Request-stage-with-actions",
+  "28": "Limited-stock-error-1",
+  "29": "Limited-stock-error-2",
+  "30": "Limited-stock-error-3",
+  "31": "Prompt-To-Change-Quantity",
+  "32": "Limited-stock-error-4",
+  "33": "Limited-stock-error-5",
+  "34": "Moving-To-Build",
+  "35": "Build-Phase",
+  "36": "Transfer-to-handset",
+  "37": "Build-Phase-Tooltip-1",
+  "38": "Build-Phase-Tooltip-2",
+  "39": "Build-Phase-Tooltip-3",
+  "40": "Build-Phase-Tooltip-4",
+  "41": "Build-Phase-with-actions",
+  "42": "Reshelf-Prompt",
+  "43": "Build-Phase-Multiple-Source-Location",
+  "44": "Build-Phase-Less-Stock-on-shelf-prompt",
+  "45": "Tracking-Details-Filled",
+  "46": "Tracking-Details-for-Northern-Ireland",
+  "47": "Tracking-Details-With-2-Tracking-Numbers",
+  "48": "Moving-to-Transit",
+  "49": "In-Transit",
+  "50": "Live-Tracker",
+  "51": "Tracker-UI-Northern-Ireland",
+  "52": "In-Transit-with-Actions",
+  "53": "Lost-shipment",
+  "54": "Lost-shipment-with-actions",
+  "55": "Lost-shipment-2",
+  "56": "Close-Shipment-Popup",
+  "57": "Close-Shipment-No",
+  "58": "Close-Shipment-No-1.0",
+  "59": "Check-In-empty",
+  "60": "Check-In-filled",
+  "61": "Shipment-note-saved",
+  "62": "Shipment-closed-with-error",
+  "63": "Resolve-shipment-error",
+  "64": "Error-Resolved-1",
+  "65": "Error-Resolved-2",
+  "66": "error-history",
+  "67": "Close-Shipment-Yes-1.0",
+  "68": "Close-Shipment-Yes-1.1",
+  "69": "Close-Shipment-Success-Message",
+  "70": "Marked-as-closed",
+  "71": "Closing-details",
+  "72": "Delivery-stage-with-actions",
+  "73": "Different-stages",
+  "74": "Different-stages-errors-column-changes"
+ },
+ "hotspots": {
+  "0": [
+   [
+    979,
+    725,
+    243,
+    36,
+    "Create a new B2B shipment",
+    2
+   ],
+   [
+    560,
+    100,
+    50,
+    46,
+    "Switch shipment type",
+    1
+   ]
+  ],
+  "1": [
+   [
+    555,
+    100,
+    50,
+    46,
+    "Close menu",
+    0
+   ],
+   [
+    427,
+    161,
+    232,
+    52,
+    "Supplier Shipments",
+    0
+   ],
+   [
+    427,
+    213,
+    232,
+    52,
+    "B2B Shipments",
+    0
+   ],
+   [
+    427,
+    265,
+    232,
+    52,
+    "Inbound Shipments",
+    0
+   ]
+  ],
+  "2": [
+   [
+    496,
+    137,
+    244,
+    54,
+    "Shipment name",
+    3
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "3": [
+   [
+    752,
+    137,
+    244,
+    54,
+    "Origin",
+    4
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "4": [
+   [
+    756,
+    205,
+    236,
+    42,
+    "XT Platform UK Warehouse",
+    5
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "5": [
+   [
+    1008,
+    137,
+    244,
+    54,
+    "Destination",
+    6
+   ],
+   [
+    752,
+    137,
+    244,
+    54,
+    "Origin",
+    4
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "6": [
+   [
+    1012,
+    605,
+    286,
+    50,
+    "Amazon United States",
+    7
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "7": [
+   [
+    1264,
+    137,
+    217,
+    54,
+    "Amazon Workflow ID",
+    8
+   ],
+   [
+    430,
+    501,
+    1364,
+    75,
+    "Search products",
+    8
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "8": [
+   [
+    430,
+    501,
+    1364,
+    75,
+    "Search products",
+    9
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "9": [
+   [
+    1376,
+    676,
+    123,
+    52,
+    "Increase quantity",
+    10
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "10": [
+   [
+    1616,
+    666,
+    333,
+    72,
+    "Add product",
+    11
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "11": [
+   [
+    1376,
+    676,
+    123,
+    52,
+    "Change quantity",
+    10
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "12": [
+   [
+    836,
+    905,
+    192,
+    50,
+    "Select FBA SKU",
+    13
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "13": [
+   [
+    851,
+    1071,
+    411,
+    43,
+    "Add a new FBA SKU",
+    14
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "14": [
+   [
+    862,
+    1071,
+    363,
+    36,
+    "Enter the FBA SKU",
+    15
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "15": [
+   [
+    850,
+    1128,
+    411,
+    43,
+    "Save FBA SKU",
+    16
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "18": [
+   [
+    836,
+    1036,
+    192,
+    50,
+    "Select FBA SKU",
+    19
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "19": [
+   [
+    432,
+    485,
+    655,
+    122,
+    "Upload invoice",
+    20
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "20": [
+   [
+    1823,
+    918,
+    24,
+    24,
+    "Row options",
+    22
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "22": [
+   [
+    1823,
+    918,
+    24,
+    24,
+    "Close row options",
+    20
+   ],
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "16": [
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "17": [
+   [
+    1615,
+    137,
+    181,
+    54,
+    "Request Shipment",
+    "load"
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    0
+   ],
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "27": [
+   [
+    1637,
+    137,
+    159,
+    54,
+    "Build Shipment",
+    34
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1521,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "28": [
+   [
+    1093,
+    793,
+    104,
+    50,
+    "Change quantity",
+    29
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1521,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "29": [
+   [
+    1699,
+    804,
+    88,
+    30,
+    "Save quantity",
+    30
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1521,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "30": [
+   [
+    1699,
+    804,
+    88,
+    30,
+    "Confirm",
+    32
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1521,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "32": [
+   [
+    404,
+    753,
+    1416,
+    131,
+    "Product row",
+    33
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1521,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "33": [
+   [
+    1637,
+    137,
+    159,
+    54,
+    "Build Shipment",
+    34
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1521,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "35": [
+   [
+    1049,
+    344,
+    144,
+    33,
+    "Transfer to Handset",
+    36
+   ],
+   [
+    1468.2,
+    783,
+    200,
+    46,
+    "Select source location",
+    43
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1475,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "36": [
+   [
+    0,
+    0,
+    1920,
+    1499,
+    "Close",
+    35
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "43": [
+   [
+    1591,
+    137,
+    205,
+    54,
+    "Add Tracking Details",
+    45
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1475,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "44": [
+   [
+    1591,
+    137,
+    205,
+    54,
+    "Add Tracking Details",
+    45
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1475,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "45": [
+   [
+    863,
+    606,
+    42,
+    42,
+    "Northern Ireland route",
+    46
+   ],
+   [
+    875,
+    556,
+    198,
+    26,
+    "Add a tracking number",
+    47
+   ],
+   [
+    1611,
+    137,
+    185,
+    54,
+    "Dispatch Shipment",
+    48
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "46": [
+   [
+    762,
+    644,
+    198,
+    26,
+    "Add a tracking number",
+    47
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "47": [
+   [
+    863,
+    675,
+    42,
+    42,
+    "Northern Ireland route",
+    46
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "49": [
+   [
+    1384,
+    342,
+    97,
+    37,
+    "Live Tracker",
+    50
+   ],
+   [
+    1633,
+    137,
+    163,
+    54,
+    "Close Shipment",
+    56
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1517,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "50": [
+   [
+    0,
+    0,
+    1180,
+    1499,
+    "Close live tracker",
+    49
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1517,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "53": [
+   [
+    1630,
+    138,
+    163,
+    54,
+    "Close Shipment",
+    55
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1514,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "56": [
+   [
+    880,
+    400,
+    70,
+    42,
+    "Yes",
+    67
+   ],
+   [
+    880,
+    448,
+    42,
+    42,
+    "No",
+    57
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "57": [
+   [
+    1017,
+    533,
+    113,
+    54,
+    "Continue",
+    58
+   ],
+   [
+    880,
+    400,
+    70,
+    42,
+    "Yes",
+    67
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "58": [
+   [
+    996,
+    431,
+    100,
+    40,
+    "Proceed",
+    59
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "59": [
+   [
+    1423,
+    795,
+    89,
+    50,
+    "Enter received quantity",
+    60
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1454,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "60": [
+   [
+    1570,
+    137,
+    233,
+    54,
+    "Close Shipment with error",
+    61
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1454,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "61": [
+   [
+    907,
+    355,
+    384,
+    122,
+    "Continue",
+    62
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "62": [
+   [
+    1581,
+    137,
+    215,
+    54,
+    "Resolve Shipment Error",
+    63
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1465,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "63": [
+   [
+    824,
+    443,
+    209,
+    40,
+    "Clear error",
+    64
+   ],
+   [
+    1043,
+    443,
+    152,
+    40,
+    "Resolved",
+    65
+   ],
+   [
+    795,
+    295,
+    20,
+    20,
+    "Close",
+    62
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "64": [
+   [
+    1642,
+    350,
+    135,
+    21,
+    "View Closing Details",
+    66
+   ],
+   [
+    1625,
+    137,
+    171,
+    54,
+    "Mark as closed",
+    69
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1505,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "65": [
+   [
+    1642,
+    350,
+    135,
+    21,
+    "View Closing Details",
+    66
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1572,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "66": [
+   [
+    1271,
+    275,
+    24,
+    24,
+    "Close",
+    64
+   ],
+   [
+    1582,
+    138,
+    214,
+    54,
+    "Resolve Shipment Error",
+    63
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "67": [
+   [
+    922,
+    491,
+    116,
+    34,
+    "Delivery date",
+    68
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "68": [
+   [
+    979,
+    659,
+    188,
+    54,
+    "Close Shipment",
+    69
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "69": [
+   [
+    907,
+    355,
+    384,
+    122,
+    "Continue",
+    70
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "70": [
+   [
+    1642,
+    350,
+    135,
+    21,
+    "View Closing Details",
+    71
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1520,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "71": [
+   [
+    1271,
+    275,
+    24,
+    24,
+    "Close",
+    70
+   ],
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "73": [
+   [
+    1603,
+    104,
+    243,
+    36,
+    "Create a new B2B shipment",
+    2
+   ],
+   [
+    375,
+    253,
+    1435,
+    70,
+    "Shipment US, Request",
+    27
+   ],
+   [
+    375,
+    333,
+    1435,
+    70,
+    "Shipment London, In transit",
+    49
+   ],
+   [
+    375,
+    413,
+    1435,
+    70,
+    "Shipment SG, Delivered",
+    70
+   ],
+   [
+    375,
+    573,
+    1435,
+    70,
+    "Shipment CN, Delivered",
+    65
+   ]
+  ],
+  "23": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "24": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "25": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "26": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "31": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "34": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "37": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "38": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "39": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "40": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "42": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "48": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "51": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ]
+  ],
+  "55": [
+   [
+    400,
+    48,
+    200,
+    30,
+    "Back to B2B Shipments",
+    73
+   ],
+   [
+    1576,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ],
+  "21": [
+   [
+    1499,
+    137,
+    108,
+    54,
+    "Actions",
+    "menu"
+   ]
+  ]
+ },
+ "auto": {
+  "11": [
+   800,
+   12
+  ],
+  "16": [
+   1500,
+   17
+  ],
+  "17": [
+   1800,
+   18
+  ],
+  "34": [
+   1500,
+   35
+  ],
+  "48": [
+   1500,
+   49
+  ],
+  "61": [
+   1800,
+   62
+  ],
+  "69": [
+   1800,
+   70
+  ]
+ },
+ "menus": {
+  "2": "draft-1539",
+  "3": "draft-1539",
+  "4": "draft-1539",
+  "5": "draft-1539",
+  "6": "draft-1539",
+  "7": "draft-1539",
+  "8": "draft-1539",
+  "9": "draft-1539",
+  "10": "draft-1539",
+  "11": "draft-1539",
+  "12": "draft-1539",
+  "13": "draft-1539",
+  "14": "draft-1539",
+  "15": "draft-1539",
+  "16": "draft-1539",
+  "17": "draft-1539",
+  "18": "draft-1539",
+  "19": "draft-1539",
+  "20": "draft-1539",
+  "21": "draft-1539",
+  "22": "draft-1539",
+  "27": "request-1561",
+  "28": "request-1561",
+  "29": "request-1561",
+  "30": "request-1561",
+  "32": "request-1561",
+  "33": "request-1561",
+  "35": "build-1515",
+  "43": "build-1515",
+  "44": "build-1515",
+  "49": "transit-1557",
+  "50": "transit-1557",
+  "53": "lost-1554",
+  "55": "delivery-1616",
+  "59": "delivery-1494",
+  "60": "delivery-1494",
+  "62": "delivery-1505",
+  "64": "delivery-1545",
+  "65": "delivery-1612",
+  "70": "delivery-1560"
+ }
+}
