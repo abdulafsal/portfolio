@@ -340,6 +340,11 @@ ul.dash b{font-weight:500;color:#fff}
 }
 
 .fig.proto{padding:0;overflow:hidden;border-radius:18px;background:#f6f7fb}
-.fig.proto iframe{display:block;width:100%;height:min(760px,82vh);border:0}
+.fig.proto iframe{display:block;width:100%;aspect-ratio:1920/1545;height:auto;border:0}
+.fig.proto.full iframe{aspect-ratio:auto;height:min(760px,82vh)}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap}
+.ptabs button{font:500 14px "DM Sans",sans-serif;color:#fff;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.ptabs button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#0b0b0b}
+.ptabs button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .cap a{color:var(--lime)}
-@media (max-width:720px){.fig.proto iframe{height:640px}}
+@media (max-width:720px){.fig.proto.full iframe{height:640px}}
