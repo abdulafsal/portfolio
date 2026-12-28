@@ -27,6 +27,26 @@
       ${p.sub ? `<div class="pl-sub"><span class="pl-sub-l" id="sub${i}">Case studies inside</span><ul aria-labelledby="sub${i}">${p.sub.map(s => `<li><a href="${esc(s.href)}">${esc(s.title)}</a></li>`).join('')}</ul></div>` : ''}
     </li>`).join('');
 
+  /* ---------- list view: first five, then Show more / Show less ---------- */
+  const LIMIT = 5, extra = [...list.children].slice(LIMIT);
+  if (extra.length) {
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'pl-more';
+    more.setAttribute('aria-controls', 'plist');
+    const setMore = open => {
+      extra.forEach(li => { li.hidden = !open; });
+      more.setAttribute('aria-expanded', String(open));
+      more.innerHTML = open ? 'Show less' : `Show more <span>(${extra.length})</span>`;
+    };
+    setMore(false);
+    more.addEventListener('click', () => {
+      const open = more.getAttribute('aria-expanded') !== 'true';
+      setMore(open);
+      if (open) { const a = extra[0].querySelector('a'); if (a) a.focus(); }
+    });
+    list.after(more);
+  }
+
   /* ---------- reels feed mode (no carousel on the page) ---------- */
   if (!document.getElementById('stage')) {
     const btn = document.getElementById('view-btn'), lbl = btn.querySelector('.lbl'), listWrap = document.getElementById('listview'), feed = document.getElementById('feed');

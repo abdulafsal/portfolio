@@ -11,6 +11,18 @@ window.PROJECTS = [
     summary: "Five stages, one owner at a time, for the marketing and warehouse teams. 4,000+ shipments and £165k+ of stock shipped a year."
   },
   {
+    title: "3,000 orders a day was the ceiling: XTOPUS's first handheld scanner app",
+    meta: "XTOPUS · Android handhelds",
+    href: "/handhelds/", img: "/assets/reels/thumb-05-handhelds.jpg?v=24", art: "", hue: ["#2a1a0c", "#ffa24d"],
+    summary: "Picking, packing and stock on scanners instead of paper tickets. 4,500 orders a day, under 4 minutes an order, errors below 1%."
+  },
+  {
+    title: "A national NHS service health professionals use every day, improved end to end",
+    meta: "NHS · Healthcare",
+    href: "/nhs/", img: "/assets/reels/thumb-04-nhs.jpg?v=24", art: "form", hue: ["#0b2547", "#2f7fd8"],
+    summary: "Turning the paper-based NHS Maternity Exemption service into a digital service, through GDS assessments at alpha, beta and live."
+  },
+  {
     title: "Close your tabs without losing your train of thought",
     meta: "Side project · Chrome extension",
     href: "/browsecamp/", img: "/assets/reels/thumb-02-browsecamp.jpg?v=24", art: "camp", hue: ["#13261f", "#3fae86"],
@@ -23,16 +35,10 @@ window.PROJECTS = [
     summary: "Unineed's new design system and one-page checkout for a 450+ brand beauty store. Same six months, a year on."
   },
   {
-    title: "A national NHS service health professionals use every day, improved end to end",
-    meta: "NHS · Healthcare",
-    href: "/nhs/", img: "/assets/reels/thumb-04-nhs.jpg?v=24", art: "form", hue: ["#0b2547", "#2f7fd8"],
-    summary: "Turning the paper-based NHS Maternity Exemption service into a digital service, through GDS assessments at alpha, beta and live."
-  },
-  {
-    title: "3,000 orders a day was the ceiling: XTOPUS's first handheld scanner app",
-    meta: "XTOPUS · Android handhelds",
-    href: "/handhelds/", img: "/assets/reels/thumb-05-handhelds.jpg?v=24", art: "", hue: ["#2a1a0c", "#ffa24d"],
-    summary: "Picking, packing and stock on scanners instead of paper tickets. 4,500 orders a day, under 4 minutes an order, errors below 1%."
+    title: "HighPo: replacing the resume with a Talent Card, from concept to 5,000+ cards",
+    meta: "Qrata · 0 to 1 · AI startup",
+    href: "/qrata/", img: "/assets/reels/thumb-07-qrata.jpg?v=24", art: "talent", hue: ["#2e1a0c", "#e0773a"],
+    summary: "End-to-end design of a talent intelligence platform used by a 25,000+ member tech community. Clients report 30%+ less time spent hiring."
   },
   {
     title: "Making 50+ pages feel effortless to navigate",
@@ -41,21 +47,15 @@ window.PROJECTS = [
     summary: "Pages ordered by use, favourites, a collapsible sidebar, search and a time viewer. Familiar pages in under 1.2s."
   },
   {
-    title: "HighPo: replacing the resume with a Talent Card, from concept to 5,000+ cards",
-    meta: "Qrata · 0 to 1 · AI startup",
-    href: "/qrata/", img: "/assets/reels/thumb-07-qrata.jpg?v=24", art: "talent", hue: ["#2e1a0c", "#e0773a"],
-    summary: "End-to-end design of a talent intelligence platform used by a 25,000+ member tech community. Clients report 30%+ less time spent hiring."
+    title: "Redesigning the Orders filters for five different teams",
+    meta: "XTOPUS · Data tables",
+    href: "/filters/", img: "/assets/reels/thumb-09-filters.jpg?v=24", art: "", hue: ["#2a0f1e", "#ff7ab6"],
+    summary: "A familiar grid, cleaner and collapsible, with custom views. Misclicks down from 38% to under 10%."
   },
   {
     title: "One sticker moved an AI shopper from 0% to 62%",
     meta: "Side project · AI agents",
     href: "/agent-nudge-lab/", img: "/assets/reels/thumb-08-agent-nudge-lab.jpg?v=24", art: "agent", hue: ["#2b1f5c", "#6b4cff"],
     summary: "Experiments on how people and AI agents decide together: when they trust, check, redirect or override."
-  },
-  {
-    title: "Redesigning the Orders filters for five different teams",
-    meta: "XTOPUS · Data tables",
-    href: "/filters/", img: "/assets/reels/thumb-09-filters.jpg?v=24", art: "", hue: ["#2a0f1e", "#ff7ab6"],
-    summary: "A familiar grid, cleaner and collapsible, with custom views. Misclicks down from 38% to under 10%."
   }
 ];
