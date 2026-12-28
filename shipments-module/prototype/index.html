@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTOPUS Shipments · working prototype | Abdul Afsal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121826;--mut:#667085;--line:#e6e8ef;--bg:#f6f7fb;--card:#fff;--pri:#5b4cf0;--pri2:#4a3ce0;--nav:#0f1b2d;--ok:#12a150;--warn:#f79009;--warnbg:#fff4e5;--err:#e5484d;--blue:#2e7dff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:220px 1fr;height:100vh}
+.side{background:var(--nav);color:#c9d2e3;padding:16px 12px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:18px;padding:6px 10px 18px}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#cdeb5a,#7bd23a);display:block}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:inherit;padding:8px 10px;border-radius:8px}
+.side button:hover{background:rgba(255,255,255,.06);color:#fff}
+.side button.on{background:rgba(255,255,255,.1);color:#fff}
+.side .sub{padding-left:32px;font-size:13px}
+.side .dot{width:16px;height:16px;border-radius:5px;border:1.5px solid currentColor;opacity:.7;flex:none}
+.main{display:flex;flex-direction:column;min-width:0;overflow:auto}
+.top{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}
+.top .who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.av{width:30px;height:30px;border-radius:50%;background:#dfe3ff;color:var(--pri);display:grid;place-items:center;font-weight:700}
+.page{padding:22px 24px 40px;max-width:1240px;width:100%}
+h1{font-size:22px;margin:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-weight:600}
+.btn:hover{border-color:#c6cad6}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--pri2)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.err{background:var(--err);border-color:var(--err);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.side button:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible,tr[tabindex]:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tabs{display:flex;gap:6px;margin:16px 0 12px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.inp{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:12px;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr[tabindex]{cursor:pointer}
+tbody tr[tabindex]:hover{background:#fafbff}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-Draft{background:#fff4e5;color:#b54708}.s-Request{background:#eef0ff;color:#4a3ce0}.s-Inbuild{background:#e8f1ff;color:#1d5fd1}
+.s-Intransit{background:#e6f6ff;color:#0b7bb5}.s-Delivered{background:#e7f8ee;color:#0d7a3c}.s-Closedwitherror{background:#fdecec;color:#c22f34}
+.mut{color:var(--mut)}
+.small{font-size:12px}
+.back{background:none;border:0;color:var(--pri);padding:0;margin-bottom:12px;font-weight:600}
+.head{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:12px;align-items:end}
+.head label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.head .inp{color:var(--ink)}
+.owner{margin:14px 0 0;padding:10px 12px;border-radius:10px;font-size:13px;display:flex;gap:8px;align-items:center}
+.owner.mk{background:#f3fbe4;color:#3b5d0a}.owner.wh{background:#e8f1ff;color:#1d4fa8}.owner.done{background:#e7f8ee;color:#0d6b35}.owner.bad{background:#fdecec;color:#a32025}
+.owner b{font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 4px 4px;position:relative}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:8px;height:2px;background:var(--line)}
+.stp{position:relative;text-align:center;font-size:12px;color:var(--mut)}
+.stp i{display:block;width:18px;height:18px;margin:0 auto 6px;border-radius:50%;background:#fff;border:2px solid var(--line);position:relative;z-index:1}
+.stp.done i{background:var(--pri);border-color:var(--pri)}
+.stp.cur i{border-color:var(--pri);box-shadow:0 0 0 4px #e6e3ff}
+.stp.cur b{color:var(--ink)}
+.stp b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.upl{display:flex;align-items:center;gap:12px;border:1.5px dashed #cfd4e2;border-radius:12px;padding:14px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}
+.kv b{text-align:right}
+.srch{position:relative;margin:10px 0 6px}
+.srch .inp{width:100%;padding-left:34px}
+.srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mut)}
+.drop{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(16,24,40,.12);z-index:5;max-height:300px;overflow:auto}
+.drop div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.drop div:last-child{border-bottom:0}
+.pimg{width:34px;height:34px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.qty button{border:0;background:#f4f5f9;width:26px;height:28px}
+.qty input{width:44px;border:0;text-align:center;height:28px}
+tr.lim{background:var(--warnbg)}
+.tag{display:inline-block;background:var(--warn);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:6px}
+.tag.err{background:var(--err)}
+.x{border:0;background:none;color:var(--mut);font-size:18px;line-height:1;padding:2px 6px;border-radius:6px}
+.x:hover{background:#f1f2f6;color:var(--ink)}
+.empty{text-align:center;padding:30px;color:var(--mut)}
+.err-t{color:var(--err);font-size:12px;margin-top:4px;min-height:1em}
+.scrim{position:fixed;inset:0;background:rgba(16,24,40,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:16px;width:min(440px,100%);padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:90vh;overflow:auto}
+.modal h2{margin:0 0 4px;font-size:18px}
+.modal label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);margin-top:10px}
+.modal .inp{width:100%;color:var(--ink)}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.radio{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin-top:8px}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid #e6e3ff;border-top-color:var(--pri);animation:sp 0.8s linear infinite;margin:6px auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+.toast[hidden]{display:none}
+.modal label.radio{flex-direction:row;font-size:14px;color:var(--ink);margin-top:10px}
+.toast::before{content:"✓";color:#7ef0a8;font-weight:700}
+.menu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(16,24,40,.12);z-index:6;min-width:170px;padding:4px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:7px}
+.menu button:hover{background:#f4f5f9}
+.loop{margin-top:10px;font-size:13px;padding:10px 12px;border-radius:10px;background:#f4f5ff;color:#3b2fc0}
+.hint{position:fixed;right:16px;bottom:16px;background:#121826;color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;max-width:260px;z-index:40;opacity:.92}
+.hint b{color:#cdeb5a}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){.app{grid-template-columns:1fr}.side{display:none}.head{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.page{padding:16px}.hide-s{display:none}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <nav class="side" aria-label="XTOPUS">
+  <div class="logo"><i aria-hidden="true"></i>Xtopus</div>
+  <button type="button" data-nav><span class="dot"></span>Overview</button>
+  <button type="button" data-nav><span class="dot"></span>Products</button>
+  <button type="button" data-nav><span class="dot"></span>Orders</button>
+  <button type="button" data-nav class="on"><span class="dot"></span>Shipments</button>
+  <button type="button" class="sub on" id="nav-b2b">B2B Shipments</button>
+  <button type="button" class="sub" data-nav>Supplier Shipments</button>
+  <button type="button" class="sub" data-nav>Inbound Shipments</button>
+  <button type="button" data-nav><span class="dot"></span>Warehouse</button>
+  <button type="button" data-nav><span class="dot"></span>Reports</button>
+ </nav>
+ <div class="main">
+  <header class="top"><span class="mut small">Working prototype · sample data only</span><div class="who"><span id="who-role">Marketing</span><span class="av" aria-hidden="true">JM</span></div></header>
+  <main class="page" id="page" tabindex="-1"></main>
+ </div>
+</div>
+<div id="layer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="hint" id="hint" aria-hidden="true"><b>Try it:</b> open a shipment or create one, then move it from Draft to Delivery. Ownership switches between marketing and the warehouse.</div>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const STAGES=['Draft','Request','In build','In transit','Delivery'];
+const OWNER={Draft:'Marketing',Request:'Warehouse','In build':'Warehouse','In transit':'Marketing',Delivery:'Marketing'};
+const CAT=[
+ {id:1,name:'Pour Homme Dylan Blue EDT 100ml',brand:'Versace',sku:'UN-VER-DB100',fnskus:['X001DB100A','X001DB100B'],stock:14,cost:45,col:'#2e5aa8'},
+ {id:2,name:'Bright Crystal EDT 90ml',brand:'Versace',sku:'UN-VER-BC090',fnskus:['X002BC090A'],stock:6,cost:52,col:'#d9668c'},
+ {id:3,name:'Luna Rossa Carbon EDT 100ml',brand:'Prada',sku:'UN-PRA-LRC100',fnskus:['X003LR100A','X003LR100B'],stock:22,cost:58,col:'#333a46'},
+ {id:4,name:'Light Blue EDT 50ml',brand:'Dolce & Gabbana',sku:'UN-DG-LB050',fnskus:['X004LB050A'],stock:3,cost:39,col:'#6ab0e0'},
+ {id:5,name:'Silk Scarf 90x90 Logo Print',brand:'Burberry',sku:'UN-BUR-SC90',fnskus:['X005SC090A'],stock:9,cost:110,col:'#b08150'},
+ {id:6,name:'Wonderstruck EDP 100ml',brand:'Taylor Swift',sku:'UN-TS-WS100',fnskus:['X006WS100A'],stock:30,cost:21,col:'#8a5bc4'}];
+const byId=id=>CAT.find(p=>p.id===id);
+let seq=7;
+const mk=(id,name,dest,stage,extra)=>Object.assign({id,ref:'SH-'+(24100+id),name,origin:'XT Platform UK Warehouse',dest,amazon:'FBA'+(15900000+id*37),stage,closed:null,items:[],invoice:null,shipCost:0,courier:'',tracking:'',history:{Draft:{by:'Jo Mincy',on:'12 Jun 2025'}}},extra||{});
+let ships=[
+ mk(1,'Shipment US','Amazon US','Draft',{items:[{pid:1,qty:18,fn:'X001DB100A'},{pid:2,qty:4,fn:''}]}),
+ mk(2,'Shipment London','Amazon UK','Request',{items:[{pid:4,qty:8,fn:'X004LB050A'},{pid:3,qty:12,fn:'X003LR100A'}],history:{Draft:{by:'Jo Mincy',on:'10 Jun 2025'},Request:{by:'Jo Mincy',on:'11 Jun 2025'}}}),
+ mk(3,'Shipment DE','Amazon DE','In build',{items:[{pid:3,qty:10,fn:'X003LR100B'}],history:{Draft:{by:'Sam Patel',on:'6 Jun 2025'},Request:{by:'Sam Patel',on:'7 Jun 2025'},'In build':{by:'Ali R.',on:'8 Jun 2025'}}}),
+ mk(4,'TikTok Shop UK','TikTok UK','In transit',{items:[{pid:6,qty:24,fn:'X006WS100A'}],courier:'UPS',tracking:'1Z999AA10123456784',shipCost:38,history:{Draft:{by:'Jo Mincy',on:'2 Jun 2025'},Request:{by:'Jo Mincy',on:'2 Jun 2025'},'In build':{by:'Ali R.',on:'3 Jun 2025'},'In transit':{by:'Ali R.',on:'4 Jun 2025'}}}),
+ mk(5,'Shipment FR','Amazon FR','Delivery',{closed:'ok',items:[{pid:5,qty:5,fn:'X005SC090A',rec:5}],courier:'DPD',tracking:'15501234567',shipCost:22,history:{Draft:{by:'Sam Patel',on:'20 May 2025'},Request:{by:'Sam Patel',on:'20 May 2025'},'In build':{by:'Ali R.',on:'21 May 2025'},'In transit':{by:'Ali R.',on:'22 May 2025'},Delivery:{by:'Sam Patel',on:'27 May 2025'}}}),
+ mk(6,'Shipment IT','Amazon IT','Delivery',{closed:'err',items:[{pid:1,qty:12,fn:'X001DB100B',rec:10}],courier:'DHL',tracking:'JD014600006281',shipCost:31,history:{Draft:{by:'Jo Mincy',on:'14 May 2025'},Request:{by:'Jo Mincy',on:'14 May 2025'},'In build':{by:'Ali R.',on:'15 May 2025'},'In transit':{by:'Ali R.',on:'16 May 2025'},Delivery:{by:'Jo Mincy',on:'21 May 2025'}}})];
+const statusOf=s=>s.stage==='Delivery'?(s.closed==='err'?'Closed with error':'Delivered'):s.stage;
+const chip=t=>`<span class="chip s-${t.replace(/\s/g,'')}">${esc(t)}</span>`;
+let view={screen:'list',filter:'All',q:'',id:null};
+const page=$('#page'), layer=$('#layer');
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600);}
+function role(r){$('#who-role').textContent='Viewing as '+r;}
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>toast('That area isn\'t part of this prototype')));
+$('#nav-b2b').addEventListener('click',()=>{view.screen='list';render();});
+
+/* ---------- list ---------- */
+function list(){
+ role('Marketing');
+ const F=['All','Draft','Request','In build','In transit','Delivered','Closed with error'];
+ const rows=ships.filter(s=>(view.filter==='All'||statusOf(s)===view.filter)&&(!view.q||(s.name+s.ref+s.dest).toLowerCase().includes(view.q.toLowerCase())));
+ page.innerHTML=`<div class="row" style="justify-content:space-between"><h1>B2B Shipments</h1><button class="btn pri" id="new">+ Create a new B2B shipment</button></div>
+ <div class="tabs" role="group" aria-label="Filter by status">${F.map(f=>`<button class="tab" aria-pressed="${view.filter===f}" data-f="${f}">${f} <span class="mut">${f==='All'?ships.length:ships.filter(s=>statusOf(s)===f).length}</span></button>`).join('')}</div>
+ <div class="card" style="padding:0;overflow:auto">
+  <div style="padding:12px"><label class="sr" for="q">Search shipments</label><input class="inp" id="q" placeholder="Search by name, ID or destination" value="${esc(view.q)}" style="width:min(360px,100%)"></div>
+  <table><thead><tr><th>Shipment name &amp; ID</th><th class="hide-s">Origin</th><th>Destination</th><th class="hide-s">Courier</th><th class="hide-s">Units</th><th>Status</th><th class="hide-s">Whose move</th></tr></thead>
+  <tbody>${rows.map(s=>`<tr tabindex="0" data-id="${s.id}"><td><b>${esc(s.name)}</b><div class="mut small">${s.ref}</div></td><td class="hide-s">${esc(s.origin)}</td><td>${esc(s.dest)}</td><td class="hide-s">${esc(s.courier||'–')}</td><td class="hide-s">${s.items.reduce((a,i)=>a+i.qty,0)}</td><td>${chip(statusOf(s))}</td><td class="hide-s">${s.stage==='Delivery'?'<span class="mut">Closed</span>':OWNER[s.stage]}</td></tr>`).join('')||`<tr><td colspan="7" class="empty">No shipments match.</td></tr>`}</tbody></table>
+ </div>`;
+ $('#new').onclick=()=>{const s=mk(seq++,'New shipment','Amazon US','Draft',{history:{Draft:{by:'You',on:today()}}});s.amazon='';ships.unshift(s);open(s.id);toast('Draft created');};
+ page.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{view.filter=b.dataset.f;render();});
+ const q=$('#q');q.oninput=()=>{view.q=q.value;const pos=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos);};
+ page.querySelectorAll('tr[data-id]').forEach(r=>{r.onclick=()=>open(+r.dataset.id);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(+r.dataset.id);}};});
+}
+function open(id){view.screen='detail';view.id=id;render();page.focus();}
+
+/* ---------- detail ---------- */
+function detail(){
+ const s=ships.find(x=>x.id===view.id); if(!s){view.screen='list';return list();}
+ const si=STAGES.indexOf(s.stage), draft=s.stage==='Draft', req=s.stage==='Request';
+ role(s.stage==='Delivery'?'Marketing':OWNER[s.stage]);
+ const items=s.items.map(i=>({...i,p:byId(i.pid)}));
+ const itemCost=items.reduce((a,i)=>a+i.qty*i.p.cost,0);
+ const limited=items.filter(i=>i.qty>i.p.stock);
+ let action='',ownerMsg='',cls='mk';
+ if(draft){action=`<button class="btn pri" id="act">Request shipment</button>`;ownerMsg='<b>Marketing\'s move.</b> Pick the route, add products by SKU and choose an FNSKU for each, then request the shipment.';}
+ if(req){action=`<button class="btn pri" id="act" ${limited.length?'disabled aria-describedby="limhelp"':''}>Build shipment</button>`;cls='wh';ownerMsg=limited.length?`<b>Warehouse's move.</b> <span id="limhelp">${limited.length} product${limited.length>1?'s are':' is'} above real stock. Change the quantity to build.</span>`:'<b>Warehouse\'s move.</b> Quantities match real stock. Build the shipment.';}
+ if(s.stage==='In build'){action=`<button class="btn pri" id="act">Add tracking &amp; dispatch</button>`;cls='wh';ownerMsg='<b>Warehouse\'s move.</b> Pick and pack, then add the courier and tracking details to dispatch.';}
+ if(s.stage==='In transit'){action=`<button class="btn pri" id="act">Close shipment</button>`;ownerMsg='<b>Back to marketing.</b> Track it, then close it when it arrives and record what was received.';}
+ if(s.stage==='Delivery'){action=s.closed==='err'?`<span class="chip s-Closedwitherror">Closed with error</span>`:`<span class="chip s-Delivered">Shipment closed</span>`;cls=s.closed==='err'?'bad':'done';ownerMsg=s.closed==='err'?'<b>Closed with error.</b> The discrepancy is recorded, and stock and buying now see the real numbers.':'<b>Delivered as expected.</b> Nothing left to do.';}
+ const ro=!draft;
+ const opt=(arr,v)=>arr.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('');
+ page.innerHTML=`<button class="back" id="back">← Back to B2B Shipments</button>
+ <div class="card">
+  <div class="head">
+   <label>Shipment name<input class="inp" id="f-name" value="${esc(s.name)}" ${ro?'disabled':''}></label>
+   <label>Origin<select class="inp" id="f-origin" ${ro?'disabled':''}>${opt(['XT Platform UK Warehouse','XT Platform US Warehouse'],s.origin)}</select></label>
+   <label>Destination<select class="inp" id="f-dest" ${ro?'disabled':''}>${opt(['Amazon US','Amazon UK','Amazon DE','Amazon FR','Amazon IT','TikTok UK'],s.dest)}</select></label>
+   <label>Amazon shipment ID<input class="inp" id="f-amz" value="${esc(s.amazon)}" placeholder="e.g. FBA15H7K2M" ${ro?'disabled':''}></label>
+   <div class="row" style="position:relative"><button class="btn" id="actions" aria-haspopup="true" aria-expanded="false">Actions</button>${action}</div>
+  </div>
+  <div class="err-t" id="head-err" aria-live="polite"></div>
+  <div class="steps" aria-label="Shipment stages">${STAGES.map((st,k)=>{const h=s.history[st];return `<div class="stp ${k<si||(k===si&&s.stage==='Delivery')?'done':''} ${k===si&&s.stage!=='Delivery'?'cur':''}"><i aria-hidden="true"></i><b>${st}</b>${h?`<span>By ${esc(h.by)}<br>${esc(h.on)}</span>`:`<span>${OWNER[st]}</span>`}</div>`;}).join('')}</div>
+  <p class="owner ${cls}" role="status">${ownerMsg}</p>
+ </div>
+ <div class="grid2">
+  <div class="card"><b>Import invoice</b><div class="upl" style="margin-top:10px">${s.invoice?`<span class="pimg" style="background:#12a150">XLS</span><div><b>${esc(s.invoice)}</b><div class="mut small">Uploaded</div></div>`:`<span class="mut">No invoice yet.</span>`}<button class="btn" id="upl" style="margin-left:auto" ${s.stage==='Delivery'?'disabled':''}>${s.invoice?'Replace':'Upload invoice'}</button></div></div>
+  <div class="card"><b>Shipment details</b><div class="kv" style="margin-top:10px"><span class="mut">Courier</span><b>${esc(s.courier||'–')}</b><span class="mut">Tracking number</span><b>${esc(s.tracking||'–')}</b><span class="mut">Item cost</span><b>£${itemCost.toFixed(2)}</b><span class="mut">Shipment cost</span><b>${s.shipCost?'£'+s.shipCost.toFixed(2):'–'}</b><span class="mut">Grand total</span><b>£${(itemCost+(s.shipCost||0)).toFixed(2)}</b></div></div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <div class="row" style="justify-content:space-between"><b>${draft?'Add products':'Products'}</b><span class="mut small">${items.length} product${items.length===1?'':'s'} · ${items.reduce((a,i)=>a+i.qty,0)} units</span></div>
+  ${draft?`<div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr" for="psearch">Search products</label><input class="inp" id="psearch" placeholder="Enter a product name, brand, SKU or FNSKU" autocomplete="off" aria-controls="pdrop"><div class="drop" id="pdrop" hidden></div></div>`:''}
+  <div style="overflow:auto"><table><thead><tr><th>Product</th><th class="hide-s">SKU</th><th>FNSKU</th><th>Quantity</th>${!draft?'<th class="hide-s">Available</th>':''}${s.stage==='Delivery'?'<th>Received</th>':''}<th class="hide-s">Cost</th><th></th></tr></thead><tbody>
+  ${items.length?items.map((i,k)=>{const lim=req&&i.qty>i.p.stock;return `<tr class="${lim?'lim':''}"><td><div class="row" style="flex-wrap:nowrap"><span class="pimg" style="background:${i.p.col}">${esc(i.p.brand.slice(0,2).toUpperCase())}</span><div><b>${esc(i.p.name)}</b><div class="mut small">${esc(i.p.brand)}</div></div></div></td>
+   <td class="hide-s">${i.p.sku}</td>
+   <td>${draft?`<label class="sr" for="fn${k}">FNSKU for ${esc(i.p.name)}</label><select class="inp" id="fn${k}" data-fn="${k}"><option value="">Select an FNSKU</option>${i.p.fnskus.map(f=>`<option${f===i.fn?' selected':''}>${f}</option>`).join('')}</select>`:esc(i.fn)}</td>
+   <td>${draft?`<div class="qty"><button type="button" data-dq="${k}" aria-label="Decrease quantity">−</button><input data-q="${k}" value="${i.qty}" inputmode="numeric" aria-label="Quantity for ${esc(i.p.name)}"><button type="button" data-iq="${k}" aria-label="Increase quantity">+</button></div>`:`${i.qty}${lim?'<span class="tag">Limited stock</span>':''}`}</td>
+   ${!draft?`<td class="hide-s">${i.p.stock}</td>`:''}
+   ${s.stage==='Delivery'?`<td>${i.rec}${i.rec<i.qty?`<span class="tag err">${i.qty-i.rec} missing</span>`:''}</td>`:''}
+   <td class="hide-s">£${(i.qty*i.p.cost).toFixed(2)}</td>
+   <td>${draft?`<button class="x" data-rm="${k}" aria-label="Remove ${esc(i.p.name)}">×</button>`:lim?`<button class="btn" data-cq="${k}">Change quantity</button>`:''}</td></tr>`;}).join(''):`<tr><td colspan="8" class="empty">No products yet. Search above to add them.</td></tr>`}
+  </tbody></table></div>
+  ${s.stage==='Delivery'&&s.closed==='err'?`<p class="loop">Discrepancy recorded: ${items.reduce((a,i)=>a+Math.max(0,i.qty-i.rec),0)} units short. Stock and buying now see the real numbers, so the next request starts from reality.</p>`:''}
+ </div>`;
+ $('#back').onclick=()=>{view.screen='list';render();};
+ const save=()=>{s.name=$('#f-name').value.trim()||'Untitled shipment';s.origin=$('#f-origin').value;s.dest=$('#f-dest').value;s.amazon=$('#f-amz').value.trim();};
+ if(draft){['f-name','f-origin','f-dest','f-amz'].forEach(id=>$('#'+id).addEventListener('change',save));
+  const ps=$('#psearch'),pd=$('#pdrop');
+  const show=()=>{const t=ps.value.trim().toLowerCase();if(!t){pd.hidden=true;return;}
+   const res=CAT.filter(p=>(p.name+p.brand+p.sku+p.fnskus.join(' ')).toLowerCase().includes(t));
+   pd.innerHTML=res.length?res.map(p=>{const added=s.items.some(i=>i.pid===p.id);return `<div><span class="pimg" style="background:${p.col}">${esc(p.brand.slice(0,2).toUpperCase())}</span><div style="flex:1"><b>${esc(p.name)}</b><div class="mut small">${esc(p.brand)} · ${p.sku} · ${p.stock} in stock</div></div><button class="btn ${added?'':'pri'}" data-add="${p.id}" ${added?'disabled':''}>${added?'Added':'+ Add'}</button></div>`;}).join(''):'<div class="mut">No products found</div>';
+   pd.hidden=false;
+   pd.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const p=byId(+b.dataset.add);s.items.push({pid:p.id,qty:1,fn:p.fnskus.length===1?p.fnskus[0]:''});save();render();const n=$('#psearch');n.value=t;n.focus();n.dispatchEvent(new Event('input'));});};
+  ps.addEventListener('input',show);ps.addEventListener('keydown',e=>{if(e.key==='Escape'){pd.hidden=true;}});
+  page.querySelectorAll('[data-fn]').forEach(el=>el.onchange=()=>{s.items[+el.dataset.fn].fn=el.value;});
+  page.querySelectorAll('[data-q]').forEach(el=>el.onchange=()=>{const v=Math.max(1,parseInt(el.value,10)||1);s.items[+el.dataset.q].qty=v;render();});
+  page.querySelectorAll('[data-iq]').forEach(b=>b.onclick=()=>{s.items[+b.dataset.iq].qty++;render();});
+  page.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{const it=s.items[+b.dataset.dq];it.qty=Math.max(1,it.qty-1);render();});
+  page.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{s.items.splice(+b.dataset.rm,1);render();});
+ }
+ page.querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>changeQty(s,+b.dataset.cq));
+ $('#upl').onclick=()=>{s.invoice='invoice-'+s.ref.toLowerCase()+'.xlsx';render();toast('Invoice uploaded');};
+ const am=$('#actions');am.onclick=e=>{e.stopPropagation();const ex=am.parentNode.querySelector('.menu');if(ex){ex.remove();am.setAttribute('aria-expanded','false');return;}
+  const m=document.createElement('div');m.className='menu';m.innerHTML=`<button data-m="dup">Duplicate shipment</button>${draft?'<button data-m="del">Delete draft</button>':''}`;am.parentNode.appendChild(m);am.setAttribute('aria-expanded','true');
+  m.querySelector('[data-m=dup]').onclick=()=>{const c=JSON.parse(JSON.stringify(s));c.id=seq++;c.ref='SH-'+(24100+c.id);c.name=s.name+' (copy)';c.stage='Draft';c.closed=null;c.courier='';c.tracking='';c.shipCost=0;c.history={Draft:{by:'You',on:today()}};c.items.forEach(i=>delete i.rec);ships.unshift(c);open(c.id);toast('Shipment duplicated as a draft');};
+  const d=m.querySelector('[data-m=del]');if(d)d.onclick=()=>{ships=ships.filter(x=>x!==s);view.screen='list';render();toast('Draft deleted');};};
+ const act=$('#act'); if(act) act.onclick=()=>{
+  if(draft){save();const e=[];if(!s.items.length)e.push('add at least one product');if(s.items.some(i=>!i.fn))e.push('choose an FNSKU for every product');if(!s.amazon)e.push('add the Amazon shipment ID');
+   if(e.length){$('#head-err').textContent='To request this shipment, '+e.join(', ')+'.';return;}
+   busy('Creating a shipment plan…',()=>{advance(s,'Request','You');toast(s.name+' requested. It\'s now the warehouse\'s move.');});}
+  else if(req){advance(s,'In build','Warehouse');toast('Shipment is being built');}
+  else if(s.stage==='In build'){tracking(s);}
+  else if(s.stage==='In transit'){closeShip(s);}
+ };
+}
+function advance(s,to,by){s.stage=to;s.history[to]={by:by==='You'?'You':by,on:today()};render();}
+document.addEventListener('click',e=>{const d=document.getElementById('pdrop');if(d&&!e.target.closest('.srch'))d.hidden=true;const m=document.querySelector('.menu');if(m){m.remove();const a=$('#actions');if(a)a.setAttribute('aria-expanded','false');}});
+
+/* ---------- modals ---------- */
+let lastFocus=null;
+function modal(html,onMount){lastFocus=document.activeElement;layer.innerHTML=`<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">${html}</div></div>`;
+ const m=layer.querySelector('.modal');const f=m.querySelectorAll('button,input,select');if(f.length)f[0].focus();
+ m.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.dataset.busy)closeModal();if(e.key==='Tab'){const ff=[...m.querySelectorAll('button:not(:disabled),input,select')];if(!ff.length)return;const a=ff[0],z=ff[ff.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+ layer.querySelector('.scrim').addEventListener('click',e=>{if(e.target.classList.contains('scrim')&&!m.dataset.busy)closeModal();});
+ onMount&&onMount(m);}
+function closeModal(){layer.innerHTML='';if(lastFocus&&document.body.contains(lastFocus))lastFocus.focus();}
+function busy(msg,done){modal(`<div style="text-align:center;padding:10px 0" aria-live="polite"><div class="spin" aria-hidden="true"></div><h2 id="mt">${esc(msg)}</h2></div>`,m=>m.dataset.busy=1);setTimeout(()=>{closeModal();done();},1300);}
+function changeQty(s,k){const it=s.items[k],p=byId(it.pid);
+ modal(`<h2 id="mt">Change quantity</h2><p class="mut">${esc(p.name)}: ${it.qty} requested, ${p.stock} in stock. Marketing will see the change.</p><label>New quantity<input class="inp" id="cq" type="number" min="1" max="${p.stock}" value="${p.stock}" aria-describedby="cqe"></label><div class="err-t" id="cqe" aria-live="polite"></div><div class="foot"><button class="btn" id="cx">Cancel</button><button class="btn pri" id="ok">Save quantity</button></div>`,m=>{
+  m.querySelector('#cx').onclick=closeModal;m.querySelector('#cq').oninput=()=>m.querySelector('#cqe').textContent='';
+  m.querySelector('#ok').onclick=()=>{const v=parseInt(m.querySelector('#cq').value,10);if(!(v>=1&&v<=p.stock)){m.querySelector('#cqe').textContent='Enter a number from 1 to '+p.stock+'.';return;}it.qty=v;closeModal();render();toast('Quantity changed to '+v);};});}
+function tracking(s){
+ modal(`<h2 id="mt">Tracking details</h2><p class="mut small">Required to dispatch the shipment.</p>
+ <label>Courier<select class="inp" id="t-c"><option value="">Select a courier</option><option>UPS</option><option>DPD</option><option>DHL</option><option>Royal Mail</option></select></label>
+ <label>Tracking number<input class="inp" id="t-n" placeholder="Enter a tracking number"></label>
+ <label>Shipment cost (£)<input class="inp" id="t-p" inputmode="decimal" placeholder="0.00"></label>
+ <label>Expected delivery<input class="inp" id="t-d" type="date"></label>
+ <div class="err-t" id="t-e" aria-live="polite"></div>
+ <div class="foot"><button class="btn" id="cx">Cancel</button><button class="btn pri" id="ok">Dispatch shipment</button></div>`,m=>{
+  m.querySelector('#cx').onclick=closeModal;m.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',()=>m.querySelector('#t-e').textContent=''));
+  m.querySelector('#ok').onclick=()=>{const c=m.querySelector('#t-c').value,n=m.querySelector('#t-n').value.trim(),pr=parseFloat(m.querySelector('#t-p').value);
+   const e=[];if(!c)e.push('choose a courier');if(!n)e.push('enter a tracking number');if(!(pr>=0))e.push('enter the shipment cost');
+   if(e.length){m.querySelector('#t-e').textContent='Please '+e.join(', ')+'.';return;}
+   s.courier=c;s.tracking=n;s.shipCost=pr;closeModal();advance(s,'In transit','Warehouse');toast('Shipment successfully dispatched');};});}
+function closeShip(s){
+ const items=s.items.map(i=>({...i,p:byId(i.pid)}));
+ modal(`<h2 id="mt">Close the shipment</h2><p class="mut">Was the shipment received as expected?</p>
+ <div role="radiogroup" aria-label="Received as expected"><label class="radio"><input type="radio" name="rx" value="yes"> Yes, everything arrived</label><label class="radio"><input type="radio" name="rx" value="no"> No, something didn't match</label></div>
+ <div id="recv" hidden>${items.map((i,k)=>`<label>${esc(i.p.name)} · ${i.qty} sent<input class="inp" type="number" min="0" max="${i.qty}" value="${i.qty}" data-r="${k}"></label>`).join('')}<label>What happened?<input class="inp" id="note" placeholder="e.g. two units damaged in transit"></label></div>
+ <div class="err-t" id="c-e" aria-live="polite"></div>
+ <div class="foot"><button class="btn" id="cx">Cancel</button><button class="btn pri" id="ok" disabled>Mark as closed</button></div>`,m=>{
+  const ok=m.querySelector('#ok');m.querySelector('#cx').onclick=closeModal;
+  m.querySelectorAll('[name=rx]').forEach(r=>r.onchange=()=>{const no=r.value==='no'&&r.checked;m.querySelector('#recv').hidden=!no;ok.disabled=false;ok.className='btn '+(no?'err':'ok');ok.textContent=no?'Close with error':'Mark as closed';});
+  ok.onclick=()=>{const no=m.querySelector('[name=rx][value=no]').checked;
+   if(no){const vals=[...m.querySelectorAll('[data-r]')].map(x=>parseInt(x.value,10));
+    if(vals.some((v,k)=>!(v>=0&&v<=items[k].qty))){m.querySelector('#c-e').textContent='Received quantities must be between 0 and the amount sent.';return;}
+    if(vals.every((v,k)=>v===items[k].qty)){m.querySelector('#c-e').textContent='All quantities match. Choose "Yes" if everything arrived.';return;}
+    s.items.forEach((it,k)=>it.rec=vals[k]);s.closed='err';closeModal();advance(s,'Delivery','You');toast('Closed with error. Discrepancy recorded.');}
+   else{s.items.forEach(it=>it.rec=it.qty);s.closed='ok';closeModal();advance(s,'Delivery','You');toast('Shipment closed');}};});}
+
+function render(){view.screen==='list'?list():detail();}
+render();
+setTimeout(()=>{const h=$('#hint');if(h)h.remove();},12000);
+})();
+</script>
+</body>
+</html>

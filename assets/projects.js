@@ -8,7 +8,7 @@ window.PROJECTS = [
     title: "Replacing Trello for three teams: the XTOPUS Shipments module",
     meta: "XTOPUS · Internal operations tool",
     href: "/shipments-module/", img: "/assets/reels/thumb-01-shipments.jpg?v=27", art: "", hue: ["#13200f", "#7bd23a"],
-    summary: "Five stages, one owner at a time, for the marketing, warehouse and buying teams. 4,000+ shipments and £134k+ of stock shipped in 2026."
+    summary: "Five stages, one owner at a time, for the marketing, warehouse and buying teams. 4,000+ shipments and £165k+ of stock shipped a year."
   },
   {
     title: "Close your tabs without losing your train of thought",
