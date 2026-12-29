@@ -106,3 +106,8 @@ html.fancy-cursor input:not([type=range]),html.fancy-cursor textarea,html.fancy-
 /* Headline type: DM Serif Display for big headings, DM Sans for everything else */
 h1,h2,.big-q,.ty-t,.pl-t,.acc .q,.acc-h,.listview h2{font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;letter-spacing:-.005em!important}
 h1 b,h2 b,.big-q b,.acc .q b,.pl-t b{font-weight:400!important}
+
+.cta{margin:22px 0 4px}
+.cta-b{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--grad);color:#0b0b0f;font:600 15px "DM Sans",sans-serif;text-decoration:none;box-shadow:0 8px 24px var(--glow,rgba(0,0,0,.3))}
+.cta-b:hover{filter:brightness(1.05)}
+.cta-b:focus-visible{outline:3px solid #fff;outline-offset:3px}
