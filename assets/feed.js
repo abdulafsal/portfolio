@@ -216,7 +216,7 @@
         if (tryU) {
           tryB.href = tryU;
           tryB.querySelector('.r-try-l').textContent = rd.tryLabel || 'Try it';
-          const ext = rd.tryExt === '1';
+          const ext = rd.tryExt !== '0';   // second buttons open in a new tab
           if (ext) { tryB.target = '_blank'; tryB.rel = 'noopener'; } else { tryB.removeAttribute('target'); tryB.removeAttribute('rel'); }
           tryB.querySelector('.r-try-x').textContent = ext ? ' (opens in a new tab)' : '';
           tryB.setAttribute('aria-describedby', reels[idx].id + '-t');
