@@ -27,8 +27,8 @@
       ${p.sub ? `<div class="pl-sub"><span class="pl-sub-l" id="sub${i}">Case studies inside</span><ul aria-labelledby="sub${i}">${p.sub.map(s => `<li><a href="${esc(s.href)}">${esc(s.title)}</a></li>`).join('')}</ul></div>` : ''}
     </li>`).join('');
 
-  /* ---------- list view: first five, then Show more / Show less ---------- */
-  const LIMIT = 5, extra = [...list.children].slice(LIMIT);
+  /* ---------- list view: first four, then Show more / Show less ---------- */
+  const LIMIT = 4, extra = [...list.children].slice(LIMIT);
   if (extra.length) {
     const more = document.createElement('button');
     more.type = 'button'; more.className = 'pl-more';

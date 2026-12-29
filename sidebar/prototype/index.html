@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTOPUS sidebar · working prototype | Abdul Afsal</title>
+<meta name="description" content="A working recreation of the XTOPUS sidebar: search, favourites, collapsible groups and an icon-only mode.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c2536;--band:#243350;--txt:#9da4ae;--on:#fff;--lime:#cdeb5a;--hover:rgba(255,255,255,.04);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#f8f9fa;color:#111927}
+button{font:inherit;color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:#111927;padding:8px 12px;border-radius:6px}
+.skip:focus{left:8px}
+.app{display:flex;height:100vh}
+/* ---------- sidebar ---------- */
+.sb{position:relative;flex:none;width:260px;height:100vh;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;transition:width .2s ease}
+.sb-top{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 14px;height:66px}
+.logo{display:flex;align-items:center;gap:6px;color:var(--lime);font:800 17px/1 Inter,sans-serif;letter-spacing:.02em;text-decoration:none}
+.logo svg{width:24px;height:26px;flex:none}
+.tog{width:40px;height:40px;display:grid;place-items:center;background:transparent;border:1px solid #6c7380;border-radius:4px;color:#d2d6db;cursor:pointer}
+.tog:hover{border-color:#d2d6db;color:#fff}
+.tog svg{width:18px;height:18px}
+.search{display:flex;align-items:center;background:var(--band);margin:0;padding:0 14px 0 14px;height:52px}
+.search input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:500 14px Inter,sans-serif;padding:8px 0}
+.search input::placeholder{color:#9da4ae}
+.search input:focus{outline:none}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search:focus-within{box-shadow:inset 0 0 0 2px var(--lime)}
+.search .ico{width:18px;height:18px;color:#9da4ae;flex:none}
+.search .clr{display:none;background:none;border:0;color:#9da4ae;cursor:pointer;padding:4px;line-height:0}
+.search.has .clr{display:block}.search.has .ico{display:none}
+.scroll{flex:1;overflow:auto;padding:6px 8px 10px;scrollbar-width:thin;scrollbar-color:#4b5563 transparent}
+.sec{font:500 12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9da4ae;margin:14px 6px 8px}
+ul{list-style:none;margin:0;padding:0}
+.row{position:relative;display:flex;align-items:center;width:100%;min-height:36px;gap:14px;padding:6px 8px;border:0;border-radius:8px;background:transparent;color:var(--txt);text-align:left;cursor:pointer;font:600 14px Inter,sans-serif}
+.row:hover{background:var(--hover);color:#fff}
+.row:focus-visible,.sub:focus-visible,.pin:focus-visible,.tog:focus-visible,.fly a:focus-visible,.rail-b:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.row .i{width:17px;height:17px;flex:none;display:grid;place-items:center}
+.row .i svg{width:17px;height:17px}
+.row .l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .chev{width:14px;height:14px;flex:none;color:#6c7380;transition:transform .15s}
+.row[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.grp.cur>.row{background:var(--hover);color:#fff}
+.grp.cur>.row .i{color:var(--lime)}
+.subs{padding:2px 0 6px}
+.subs[hidden]{display:none}
+.subi{position:relative;display:flex;align-items:center}
+.sub{flex:1;display:block;padding:9px 40px 9px 39px;border-radius:8px;color:var(--txt);font:500 13px Inter,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub:hover{background:var(--hover);color:#fff}
+.sub[aria-current="page"]{color:#fff;background:var(--hover)}
+.sub[aria-current="page"]::before{content:"";position:absolute;left:20px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--lime)}
+.sub mark{background:none;color:var(--lime);font-weight:600}
+.pin{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border:0;background:transparent;border-radius:6px;color:#9da4ae;cursor:pointer;opacity:0}
+.pin svg{width:16px;height:16px}
+.subi:hover .pin,.pin:focus-visible{opacity:1}
+.pin[aria-pressed="true"]{color:var(--lime)}
+.fav .sub{padding-left:39px}
+.fav .star{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#9da4ae;pointer-events:none}
+.empty{font:400 13px/1.5 Inter,sans-serif;color:#9da4ae;padding:6px 10px}
+.none{font:400 13px/1.5 Inter,sans-serif;color:#9da4ae;padding:10px}
+.foot{padding:12px 16px 14px;border-top:0}
+.foot .q{display:flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;color:#9da4ae;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.foot .q svg{width:16px;height:16px}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:10px 0}
+.clk{display:flex;align-items:center;gap:8px;font:500 13px Inter,sans-serif;color:#d2d6db;white-space:nowrap}
+.clk .fl{font-size:16px;line-height:1}
+.copy{font:400 11px Inter,sans-serif;color:#9da4ae}
+/* ---------- collapsed rail ---------- */
+.rail{display:none;flex:1;flex-direction:column;align-items:center;gap:4px;padding:8px 0;overflow-y:auto;overflow-x:visible}
+.rail-b{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#d2d6db;cursor:pointer}
+.rail-b svg{width:20px;height:20px}
+.rail-b:hover,.rail-b[aria-expanded="true"]{background:var(--hover);color:#fff}
+.rail-b.cur{background:rgba(205,235,90,.14);color:var(--lime)}
+.sb.mini{width:72px}
+.sb.mini .logo span,.sb.mini .search,.sb.mini .scroll,.sb.mini .foot{display:none}
+.sb.mini .rail{display:flex}
+.sb.mini .sb-top{flex-direction:column;height:auto;gap:12px;padding:14px 0 6px;align-items:center}
+.fly{position:fixed;z-index:40;min-width:240px;max-height:70vh;overflow:auto;background:var(--bg);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:8px}
+.fly[hidden]{display:none}
+.fly h2{margin:4px 10px 6px;font:600 12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9da4ae}
+.fly a{display:block;padding:9px 12px;border-radius:6px;color:#d2d6db;font:500 14px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.fly a:hover{background:var(--hover);color:#fff}
+.fly a[aria-current="page"]{color:var(--lime)}
+/* ---------- main area ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;height:100vh;overflow:auto}
+.top{height:66px;flex:none;background:#fff;display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:0 24px;border-bottom:1px solid #eef0f3;color:#6c737f;font:500 13px Inter,sans-serif}
+.top .av{width:32px;height:32px;border-radius:50%;background:#ebeefe;color:#6366f1;display:grid;place-items:center;font-weight:600}
+.page{padding:34px 40px}
+.crumb{font:500 13px Inter,sans-serif;color:#6c737f;margin:0 0 6px}
+.page h1{font:700 32px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px;color:#111927}
+.page .hint{font:400 15px/1.6 Inter,sans-serif;color:#6c737f;margin:0 0 26px;max-width:640px}
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.ph div,.ph2{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ph div{height:110px}
+.ph2{height:340px;position:relative;overflow:hidden}
+.ph div::after,.ph2::after{content:"";display:block;margin:22px;height:12px;width:40%;border-radius:6px;background:#eef0f3;box-shadow:0 26px 0 #f3f4f6,0 52px 0 #f3f4f6}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111927;color:#fff;font:500 14px Inter,sans-serif;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:760px){.page{padding:24px 20px}.ph{grid-template-columns:1fr 1fr}.top{gap:10px}}
+@media (prefers-reduced-motion:reduce){.sb,.row .chev,.toast{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to page</a>
+<div class="app">
+ <aside class="sb" id="sb" aria-label="XTOPUS navigation">
+  <div class="sb-top">
+   <a class="logo" href="#home" aria-label="XTOPUS home"><svg viewBox="0 0 22 24" aria-hidden="true"><g fill="currentColor"><path d="M6.57 15.7c-.83.83-2.18.83-3.37.83-.83 0-1.65.31-2.27.93-1.28 1.28-1.23 3.4.11 4.75 1.34 1.34 3.46 1.38 4.75.1.62-.62.93-1.44.93-2.27 0-1.19 0-2.54.83-3.37l.88-.88c.83-.83 2.18-.83 3.37-.83.83 0 1.65-.31 2.27-.93 1.28-1.28 1.23-3.4-.11-4.75-1.34-1.34-3.46-1.38-4.75-.1-.62.62-.93 1.44-.93 2.27 0 1.19 0 2.54-.83 3.37l-.88.88Z"/><path d="M6.57 7.54c-.83-.83-2.18-.83-3.37-.83-.83 0-1.65-.31-2.27-.93C-.35 4.5-.3 2.38 1.04 1.04 2.38-.3 4.5-.35 5.78.93c.62.62.93 1.44.93 2.27 0 1.19 0 2.54.83 3.37l.88.88c.83.83 2.18.83 3.37.83.83 0 1.65.31 2.27.93 1.28 1.28 1.23 3.4-.11 4.75-1.34 1.34-3.46 1.38-4.75.1-.62-.62-.93-1.44-.93-2.27 0-1.19 0-2.54-.83-3.37l-.88-.88Z"/><circle cx="18.42" cy="5.98" r="3.19"/><circle cx="18.42" cy="17.27" r="3.19"/></g></svg><span>XTOPUS</span></a>
+   <button class="tog" id="tog" type="button" aria-expanded="true" aria-controls="sb" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="tog-p" d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+  </div>
+  <div class="search" id="sbox">
+   <label class="sr" for="q">Search features</label>
+   <input id="q" type="search" placeholder="Search features..." autocomplete="off">
+   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <button class="clr" id="clr" type="button" aria-label="Clear search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="scroll" id="scroll">
+   <h2 class="sec" id="fav-h">Favorites (<span id="fav-n">0</span>)</h2>
+   <ul class="fav" id="fav" aria-labelledby="fav-h"></ul>
+   <h2 class="sec" id="pages-h">Pages</h2>
+   <ul id="nav" aria-labelledby="pages-h"></ul>
+   <p class="none" id="none" hidden>No pages match. Try another word.</p>
+  </div>
+  <nav class="rail" id="rail" aria-label="XTOPUS navigation, icons only"></nav>
+  <div class="foot">
+   <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>What time is it?</div>
+   <div class="clocks" id="clocks"></div>
+   <div class="copy">© 2011–2026 Unineed.com All Rights Reserved</div>
+  </div>
+ </aside>
+ <div class="fly" id="fly" role="region" aria-label="Pages in this section" hidden></div>
+ <main class="main" id="main" tabindex="-1">
+  <div class="top" aria-hidden="true"><span>🇬🇧</span><span class="av">A</span></div>
+  <div class="page">
+   <p class="crumb" id="crumb">Home</p>
+   <h1 id="title">Home</h1>
+   <p class="hint">A working recreation of the XTOPUS sidebar. Search for a page, open a group, pin a page with the star, or collapse the sidebar to icons. Page content is left blank on purpose.</p>
+   <div class="ph" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+   <div class="ph2" aria-hidden="true"></div>
+  </div>
+ </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="icons.js"></script>
+<script>
+(function(){
+const MENU=[
+ ['Home',['Home']],
+ ['Products',['All Products','All Bundles','Decant Configurations','Decant Operations','Market Products']],
+ ['Orders',['All Orders']],
+ ['Dispatch',['Pick & Pack','Shipment List','Manifest/AWB','Queue Management','TikTok Fulfilment Labels','Amazon Ship +','Exit Scan Log','Order Shipment Package']],
+ ['Inventory',['Stock Count','Stock Movements','Stock API Logs','Low Moving Stock','Non Moving Stock','Warehouse Inventory Records','Presale Records','Inventory Check Task','Inventory Count Record','Walmart WFS Inventory']],
+ ['Insights',['Analytics','Purchasing Dashboard','Warehouse Analytics','Market Order Statistic','Products Sales Report','Stock Value','Price Record','Top Selling Products','Product Change Log','Order Profit','Refund Statistic','Shipment Claim','Channel Sales Reports List','SMR','Xero']],
+ ['Market',['Market Store','Store List','Store Profit Rule List']],
+ ['Warehouse',['Warehouse List','Market Warehouse Product','Shelf Management','Pallet Management','Return Management','Tote Management','Printer List','Carrier Claim Management','Employee Management','Packaging Material']],
+ ['Shipments',['Outbound Shipment','Suppliers','Supplier Shipment','Inbound Shipment','Purchase Request','Purchase Order','Draft Orders','Amazon FBA Inbound','TikTok FBT Inbound','Walmart WFS Inbound','Manage Buyer Mailboxes','Cross-warehouse Shipping']],
+ ['Amazon Repricer',['Repricing','Repricing Rules'],'Repricer'],
+ ['Walmart Repricer',['Repricing Overview','Pricing & Buy Box','Repricing Rules','Events & History'],'Repricer'],
+ ['Partner',['Partner 1','Partner 2']],
+ ['Repair',['Repair Providers','Electronic Devices','RBX','Pre-repair Inspection','Bonded Repair Production','Personnel KPI','Device Repair Expenses','Repair Project Management','Personnel Progress','Staff Badges','Handset Terminals','App Releases']],
+ ['Fulfillment',['Warehouse Fee Rule','Fulfillment Inbound']],
+ ['Invoice',['Carrier Invoice','Amazon VAT Invoice']],
+ ['System',['System Settings']],
+ ['AI Tools',['Tool Management','Buying Tool Pro','UniBid Predictor','Check(it)','BM BuyBack','UniList(IT)','UniPDFClean','Uninator','UniCleaner','UniChat','UniWalmarter','UniBook','Customer Service Tool','Amazon Inbox','Back Market Inbox','TikTok Inbox']],
+ ['Permission',['All Users','User Roles']],
+ ['Billing',['Billing Overview','Fulfillment Bills','Fulfillment Payments','Plan & Subscription','Payment Methods','Billing Settings']]
+];
+const ICON=window.XT_ICONS||{}, $=id=>document.getElementById(id);
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const id=(g,p)=>(g+'--'+p).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=store.get('xt-sb-favs',[['Products','All Products'],['Products','Decant Operations']]);
+let open=new Set(['Home']), cur=['Home','Home'], q='';
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+const isFav=(g,p)=>favs.some(f=>f[0]===g&&f[1]===p);
+const hl=t=>{if(!q)return esc(t);const i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+function subLink(g,p,pin){
+ const on=cur[0]===g&&cur[1]===p, f=isFav(g,p);
+ return `<li class="subi"><a class="sub" href="#${id(g,p)}" data-g="${esc(g)}" data-p="${esc(p)}"${on?' aria-current="page"':''}>${hl(p)}</a>`+
+  (pin?`<button class="pin" type="button" data-g="${esc(g)}" data-p="${esc(p)}" aria-pressed="${f}" aria-label="${f?'Remove':'Add'} ${esc(p)} ${f?'from':'to'} favourites">${STAR}</button>`:'')+'</li>';
+}
+function render(){
+ // favourites
+ $('fav-n').textContent=favs.length;
+ $('fav').innerHTML=favs.length?favs.map(([g,p])=>{const on=cur[0]===g&&cur[1]===p;return `<li class="subi"><span class="star">${STAR}</span><a class="sub" href="#${id(g,p)}" data-g="${esc(g)}" data-p="${esc(p)}"${on?' aria-current="page"':''}>${esc(p)}</a><button class="pin" type="button" data-g="${esc(g)}" data-p="${esc(p)}" aria-pressed="true" aria-label="Remove ${esc(p)} from favourites">${STAR}</button></li>`}).join(''):'<li class="empty">Hover a page and press the star to pin it here.</li>';
+ // pages
+ let shown=0;
+ $('nav').innerHTML=MENU.map(([g,pages,ic])=>{
+  const gm=q&&g.toLowerCase().includes(q), list=q&&!gm?pages.filter(p=>p.toLowerCase().includes(q)):pages;
+  if(q&&!list.length) return '';
+  shown++;
+  const ex=q?true:open.has(g), gid='g-'+id(g,'');
+  return `<li class="grp${cur[0]===g?' cur':''}"><button class="row" type="button" aria-expanded="${ex}" aria-controls="${gid}" data-grp="${esc(g)}"><span class="i" aria-hidden="true">${ICON[ic||g]||''}</span><span class="l">${hl(g)}</span>${CHEV}</button>`+
+   `<ul class="subs" id="${gid}"${ex?'':' hidden'}>${list.map(p=>subLink(g,p,true)).join('')}</ul></li>`;
+ }).join('');
+ $('none').hidden=shown>0;
+ $('sbox').classList.toggle('has',!!q);
+ // rail
+ $('rail').innerHTML=`<button class="rail-b" type="button" data-fly="__fav" aria-expanded="false" aria-label="Favourites, ${favs.length} pages">${STAR}</button>`+
+  MENU.map(([g,,ic])=>`<button class="rail-b${cur[0]===g?' cur':''}" type="button" data-fly="${esc(g)}" aria-expanded="false" aria-label="${esc(g)}">${ICON[ic||g]||''}</button>`).join('');
+ $('crumb').textContent=cur[0]===cur[1]?cur[0]:cur[0]+' / '+cur[1];
+ $('title').textContent=cur[1];
+}
+function go(g,p,focusMain){cur=[g,p];open.add(g);closeFly();render();document.title=p+' · XTOPUS sidebar prototype | Abdul Afsal';if(focusMain)$('main').focus({preventScroll:true})}
+// events: sidebar
+$('sb').addEventListener('click',e=>{
+ const pin=e.target.closest('.pin');
+ if(pin){const g=pin.dataset.g,p=pin.dataset.p;if(isFav(g,p)){favs=favs.filter(f=>!(f[0]===g&&f[1]===p));toast(p+' removed from favourites')}else{favs.push([g,p]);toast(p+' added to favourites')}store.set('xt-sb-favs',favs);const k=g+'|'+p;render();const again=[...document.querySelectorAll('#nav .pin')].find(b=>b.dataset.g+'|'+b.dataset.p===k);if(again)again.focus();return}
+ const row=e.target.closest('.row');
+ if(row){const g=row.dataset.grp;if(q)return;open.has(g)?open.delete(g):open.add(g);render();document.querySelector(`.row[data-grp="${CSS.escape(g)}"]`).focus();return}
+ const a=e.target.closest('.sub');
+ if(a){e.preventDefault();go(a.dataset.g,a.dataset.p,true);return}
+ const rb=e.target.closest('.rail-b');
+ if(rb){e.stopPropagation();const k=rb.dataset.fly;if(!$('fly').hidden&&$('fly').dataset.k===k){closeFly(true);return}showFly(rb,k,true)}
+});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+$('clr').addEventListener('click',()=>{$('q').value='';q='';render();$('q').focus()});
+// collapse to icons
+const tog=$('tog');
+function setMini(m){$('sb').classList.toggle('mini',m);tog.setAttribute('aria-expanded',String(!m));tog.setAttribute('aria-label',m?'Expand sidebar':'Collapse sidebar');$('tog-p').setAttribute('d',m?'M13 17l5-5-5-5M6 17l5-5-5-5':'M11 17l-5-5 5-5M18 17l-5-5 5-5');store.set('xt-sb-mini',m);closeFly()}
+tog.addEventListener('click',()=>setMini(!$('sb').classList.contains('mini')));
+// flyout for the icon rail
+let flyBtn=null,hoverT=null;
+function showFly(btn,k,focus){
+ const f=$('fly');flyBtn&&flyBtn.setAttribute('aria-expanded','false');flyBtn=btn;btn.setAttribute('aria-expanded','true');
+ const isFavs=k==='__fav', items=isFavs?favs:(MENU.find(m=>m[0]===k)||[,[]])[1].map(p=>[k,p]);
+ f.dataset.k=k;f.setAttribute('aria-label',(isFavs?'Favourites':k)+' pages');
+ f.innerHTML=`<h2>${isFavs?'Favourites':esc(k)}</h2>`+(items.length?items.map(([g,p])=>`<a href="#${id(g,p)}" data-g="${esc(g)}" data-p="${esc(p)}"${cur[0]===g&&cur[1]===p?' aria-current="page"':''}>${esc(p)}</a>`).join(''):'<p class="empty">No favourites yet.</p>');
+ const r=btn.getBoundingClientRect();f.hidden=false;const h=f.offsetHeight;f.style.left=(r.right+10)+'px';f.style.top=Math.max(8,Math.min(r.top-8,innerHeight-h-8))+'px';
+ if(focus){const a=f.querySelector('a');a&&a.focus()}
+}
+function closeFly(ret){const f=$('fly');if(f.hidden)return;f.hidden=true;if(flyBtn){flyBtn.setAttribute('aria-expanded','false');if(ret)flyBtn.focus()}flyBtn=null}
+$('rail').addEventListener('mouseover',e=>{const rb=e.target.closest('.rail-b');if(!rb)return;clearTimeout(hoverT);hoverT=setTimeout(()=>showFly(rb,rb.dataset.fly,false),120)});
+$('rail').addEventListener('mouseleave',()=>{clearTimeout(hoverT);hoverT=setTimeout(()=>{if(!$('fly').matches(':hover'))closeFly()},250)});
+$('fly').addEventListener('mouseleave',()=>{hoverT=setTimeout(()=>closeFly(),250)});
+$('fly').addEventListener('mouseenter',()=>clearTimeout(hoverT));
+$('fly').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.dataset.g,a.dataset.p,true)}});
+document.addEventListener('click',e=>{if(!e.target.closest('#fly')&&!e.target.closest('.rail-b'))closeFly()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('fly').hidden)closeFly(true);else if(document.activeElement===$('q')&&q){$('clr').click()}}});
+// clocks
+const CLK=[['🇬🇧','GMT','Europe/London','United Kingdom'],['🇺🇸','CST','America/Chicago','United States'],['🇨🇳','CST','Asia/Shanghai','China'],['🇪🇸','CET','Europe/Madrid','Spain']];
+function tick(){$('clocks').innerHTML=CLK.map(([fl,ab,tz,name])=>{const t=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz}).format(new Date());return `<span class="clk"><span class="fl" aria-hidden="true">${fl}</span><span><span class="sr">${name}: </span>${ab}-${t}</span></span>`}).join('')}
+tick();setInterval(tick,30000);
+render();setMini(store.get('xt-sb-mini',false));
+})();
+</script>
+</body>
+</html>

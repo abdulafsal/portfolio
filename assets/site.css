@@ -6,7 +6,6 @@ html[data-theme="handhelds"]{--lime:#ffc27a;--focus:#ffc27a;--g1:#ffd166;--g2:#f
 html[data-theme="sidebar"]{--lime:#7eebc9;--focus:#7eebc9;--g1:#8fd3ff;--g2:#5ee0b8;--glow:rgba(94,224,184,.5);--edge:url(/assets/reels/bg-sidebar.jpg)}
 html[data-theme="qrata"]{--lime:#5fdcca;--focus:#5fdcca;--g1:#3fd0bd;--g2:#ff8a4c;--glow:rgba(255,138,76,.45);--edge:url(/assets/reels/bg-qrata.jpg)}
 html[data-theme="agent"]{--lime:#d4f06b;--focus:#d4f06b;--g1:#d4f06b;--g2:#b388ff;--glow:rgba(179,136,255,.5);--edge:url(/assets/reels/bg-agent.jpg)}
-html[data-theme="filters"]{--lime:#ff9cc8;--focus:#ff9cc8;--g1:#ffb36b;--g2:#ff7ab6;--glow:rgba(255,122,182,.5);--edge:url(/assets/reels/bg-filters.jpg)}
 html[data-theme="nhs"]{--lime:#8fd3ff;--focus:#8fd3ff;--g1:#8fd3ff;--g2:#3d8bff;--glow:rgba(61,139,255,.5);--edge:url(/assets/reels/bg-nhs.jpg)}
 html[data-theme="unineed"]{--lime:#ffc6a6;--focus:#ffc6a6;--g1:#ffc6a6;--g2:#e0794f;--glow:rgba(214,90,154,.45);--edge:url(/assets/reels/bg-unineed.jpg)}
 html{background:var(--bg)}

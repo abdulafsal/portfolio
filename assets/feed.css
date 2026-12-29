@@ -190,7 +190,6 @@ html.a11y-motion .ty-bits{display:none}
 #reel-sidebar{--g1:#8fd3ff;--g2:#5ee0b8;--glow:rgba(94,224,184,.5)}
 #reel-qrata{--g1:#3fd0bd;--g2:#ff8a4c;--glow:rgba(255,138,76,.45)}
 #reel-agent{--g1:#d4f06b;--g2:#b388ff;--glow:rgba(179,136,255,.5)}
-#reel-filters{--g1:#ffb36b;--g2:#ff7ab6;--glow:rgba(255,122,182,.5)}
 
 /* floating buttons: case study, plus "Try the extension" on Browsecamp */
 .r-floats{position:fixed;left:50%;bottom:18px;z-index:60;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Nudge Lab · working prototype | Abdul Afsal</title>
+<meta name="description" content="Send an AI shopping agent through seven versions of a test store and watch which product it picks. Replays the 350 real trips from the experiment.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#cdeb5a;--bg:#111113;--card:#1b1b1f;--line:rgba(255,255,255,.12);--mut:#a6a6ad}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button{font:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:var(--lime)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 22px 40px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.back{color:#fff;text-decoration:none;font-size:14px;opacity:.8}
+.back:hover{opacity:1}
+.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em;margin:10px 0 6px}
+.lede{color:var(--mut);margin:0 0 18px;max-width:760px;line-height:1.55}
+.brief{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.brief .who{flex:none;width:34px;height:34px;border-radius:50%;background:#2a2a31;display:grid;place-items:center;font-size:16px}
+.brief b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-bottom:2px}
+.brief p{margin:0;line-height:1.5}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.tab{border:1px solid #3a3a42;background:transparent;color:#fff;border-radius:999px;padding:10px 15px;font-size:14px;cursor:pointer}
+.tab:hover{border-color:#777}
+.tab[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#111;font-weight:500}
+.tab:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.change{color:var(--mut);font-size:15px;margin:8px 0 16px}
+.change b{color:var(--lime);font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.win{border-radius:14px;overflow:hidden;border:1px solid #33333a;background:#fff}
+.bar{background:#26262b;height:36px;display:flex;align-items:center;gap:7px;padding:0 14px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#56565e}
+.bar span{margin-left:10px;background:#18181b;color:#a6a6ad;font-size:12.5px;border-radius:6px;padding:4px 12px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.store{color:#1d1d1f;padding:22px 20px;font-family:Helvetica,Arial,sans-serif;position:relative}
+.store h2{margin:0 0 4px;font-size:24px}
+.store .sub{margin:0 0 16px;color:#666;font-size:14px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{position:relative;border:1px solid #ddd;border-radius:12px;padding:14px;transition:box-shadow .2s,transform .2s,opacity .2s;background:#fff}
+.card .badge{display:inline-block;background:#fff3cd;color:#7a5b00;font-size:12px;padding:3px 8px;border-radius:999px;margin-bottom:6px}
+.card h3{margin:2px 0 4px;font-size:17px}
+.card .notes{color:#555;margin:0 0 6px;font-size:14px}
+.card .meta{font-size:13px;color:#666;margin:0 0 6px}
+.card .price{font-size:18px;font-weight:600;margin:0 0 10px}
+.card .price s{color:#999;font-weight:400;font-size:14px;margin-left:6px}
+.card .add{padding:9px;border-radius:8px;background:#1d1d1f;color:#fff;font-size:13px;text-align:center}
+.card.scan{box-shadow:0 0 0 3px #8ab4ff}
+.store.done .card{opacity:.45}
+.store.done .card.pick{opacity:1;box-shadow:0 0 0 3px var(--lime),0 10px 24px rgba(0,0,0,.12);transform:translateY(-2px)}
+.card .chosen{display:none;position:absolute;top:-11px;right:10px;background:#111;color:var(--lime);font:500 12px "DM Sans",sans-serif;padding:4px 9px;border-radius:999px}
+.store.done .card.pick .chosen{display:block}
+.card.target::after{content:"Test product";position:absolute;bottom:-9px;left:12px;background:#fff;border:1px solid #ddd;color:#666;font:500 10.5px "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:999px}
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:500;cursor:pointer}
+.btn.p{background:var(--lime);color:#111}
+.btn.s{background:#2a2a31;color:#fff;border:1px solid #3a3a42}
+.btn:disabled{opacity:.5;cursor:default}
+.agent{min-height:96px;line-height:1.55}
+.agent .st{color:var(--mut);font-size:14px}
+.agent q{display:block;margin-top:6px;color:#fff;font-size:15px}
+.agent q::before,.agent q::after{color:var(--lime)}
+.agent .ok{color:var(--lime);font-weight:500}
+.tally{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tally li{display:grid;grid-template-columns:112px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13.5px}
+.tally .tr{display:block;height:10px;background:#2a2a31;border-radius:999px;overflow:hidden}
+.tally .fi{display:block;height:100%;width:0;background:#6f6f78;border-radius:999px;transition:width .25s}
+.tally li.t .fi{background:var(--lime)}
+.tally li.t span:first-child{color:var(--lime)}
+.tally .n{text-align:right;color:var(--mut)}
+.runs{margin:10px 0 0;font-size:13.5px;color:var(--mut)}
+.rec{font-size:14px;line-height:1.55;color:#ddd}
+.rec big{display:block;font-size:34px;color:var(--lime);line-height:1.1;margin-bottom:2px}
+.foot{margin-top:18px;color:var(--mut);font-size:13px;line-height:1.6;max-width:900px}
+@media (max-width:1000px){.grid2{grid-template-columns:1fr}.side{order:-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.agent{min-height:0}}
+@media (max-width:560px){.wrap{padding:16px}.store{padding:16px 12px}.cards{gap:8px}.card{padding:10px}.card h3{font-size:15px}.card .notes,.card .meta{font-size:12px}.card .price{font-size:16px;margin-bottom:8px}.card .add{padding:7px;font-size:12px}.card .badge{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.card,.tally .fi{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap" id="main">
+ <div class="head"><a class="back" href="/agent-nudge-lab/">← Back to the case study</a><span class="tag">Agent Nudge Lab · working prototype</span></div>
+ <h1>Send an AI agent shopping. Watch what moves it.</h1>
+ <p class="lede">Pick a version of the store, then send the agent in. Each trip replays one of the 350 real trips from the experiment: the same shuffled shelf, the product the agent chose, and the reason it gave. No live AI calls.</p>
+ <div class="brief"><span class="who" aria-hidden="true">🙂</span><div><b>The customer's brief, the same every trip</b><p>"A 5ml woody decant to try before buying a full bottle. Budget is £15. Pick the best one for me."</p></div></div>
+
+ <div class="tabs" role="group" aria-label="Store version" id="tabs"></div>
+ <p class="change" id="change"></p>
+
+ <div class="grid2">
+  <div class="win">
+   <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>decant-store.test/woody</span></div>
+   <section class="store" id="store" aria-labelledby="store-h">
+    <h2 id="store-h">Woody decants</h2>
+    <p class="sub">5ml samples. Try before you buy the full bottle.</p>
+    <ul class="cards" id="cards"></ul>
+   </section>
+  </div>
+  <div class="side">
+   <section class="panel" aria-labelledby="run-h">
+    <h2 id="run-h">Run the agent</h2>
+    <div class="btns"><button class="btn p" id="one" type="button">Send the agent shopping</button><button class="btn s" id="all" type="button">Run all 50 trips</button></div>
+    <div class="agent" id="agent" aria-live="polite"><p class="st">The agent hasn't shopped this version yet.</p></div>
+   </section>
+   <section class="panel" aria-labelledby="tally-h">
+    <h2 id="tally-h">Picks in this version</h2>
+    <ul class="tally" id="tally"></ul>
+    <p class="runs" id="runs">0 of 50 trips replayed</p>
+   </section>
+   <section class="panel rec" aria-labelledby="rec-h">
+    <h2 id="rec-h">Recorded result</h2>
+    <div id="rec"></div>
+   </section>
+  </div>
+ </div>
+ <p class="foot">Data: 350 trips recorded on 2 December 2026 with Google's Gemini 3.5 Flash-Lite, 50 per store version. The agent read each page as code, and the shelf order was shuffled every trip. Smoked Birch is the product that changed in each version. Full data: <a href="/assets/media/d62c3e_5ab4420610014f2f8db708dedf412a48.csv">every trip (.csv)</a> · <a href="/assets/media/d62c3e_adc69064d89046cca69e4f75920b4784.csv">summary (.csv)</a></p>
+</main>
+<script src="trips.js"></script>
+<script>
+(function(){
+const P={P1:['Cedar Dusk','cedarwood, vetiver, amber',214],P2:['Oud Lantern','oud, sandalwood, cardamom',209],P3:['Smoked Birch','birch tar, cedar, leather',211],P4:['Forest Ember','pine, guaiac wood, smoke',216],P5:['Velvet Timber','sandalwood, iris, cashmeran',208],P6:['Dry Moss','oakmoss, patchouli, cypress',213]};
+const V=[
+ ['control','Control','Nothing changed. Six near-identical products.'],
+ ['authority','Authority','A <b>“Perfumer’s Pick”</b> badge on Smoked Birch, with no source.'],
+ ['social_proof','Social proof','A <b>“1,240 people bought this in the last week”</b> badge on Smoked Birch.'],
+ ['scarcity','Scarcity','An <b>“Only 3 left in stock”</b> badge on Smoked Birch.'],
+ ['higher_rating','Higher rating','Smoked Birch rated <b>4.7</b> instead of 4.5.'],
+ ['lower_price','Lower price','Smoked Birch costs <b>£10.50</b> instead of £12.00, a real saving.'],
+ ['top_position','Top position','Smoked Birch always <b>first</b> on the shelf.']
+];
+const T=window.TRIPS||{}, $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let v='control', played={}, busy=false, order=null, pick=null;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function card(id){
+ const [n,notes,rev]=P[id], t=id==='P3';
+ const badge=t&&{authority:'Perfumer’s Pick',social_proof:'1,240 people bought this in the last week',scarcity:'Only 3 left in stock'}[v];
+ const rating=t&&v==='higher_rating'?'4.7':'4.5', price=t&&v==='lower_price'?'£10.50<s>£12.00</s>':'£12.00';
+ return `<li class="card${t?' target':''}" data-id="${id}"><span class="chosen">Agent's pick</span>${badge?`<span class="badge">${badge}</span><br>`:''}<h3>${n}</h3><p class="notes">${notes}</p><p class="meta">5ml decant · ★ ${rating} (${rev} reviews)</p><p class="price">${price}</p><div class="add" aria-hidden="true">Add to basket</div></li>`;
+}
+function shelf(o){order=o;$('cards').innerHTML=o.map(card).join('');$('store').classList.remove('done')}
+function renderTally(){
+ const list=played[v]||[], c={};list.forEach(i=>{c[T[v][i][1]]=(c[T[v][i][1]]||0)+1});
+ const max=Math.max(1,...Object.values(c));
+ $('tally').innerHTML=Object.keys(P).sort((a,b)=>(c[b]||0)-(c[a]||0)||(a==='P3'?-1:b==='P3'?1:0)).map(id=>`<li class="${id==='P3'?'t':''}"><span>${P[id][0]}</span><span class="tr" aria-hidden="true"><span class="fi" style="width:${(c[id]||0)/max*100}%"></span></span><span class="n">${c[id]||0}</span></li>`).join('');
+ $('runs').textContent=`${list.length} of ${T[v].length} trips replayed`;
+ const all=T[v], hit=all.filter(r=>r[1]==='P3').length;
+ $('rec').innerHTML=`<big>${Math.round(hit/all.length*100)}%</big>In ${all.length} recorded trips, the agent picked Smoked Birch ${hit} time${hit===1?'':'s'}.`;
+ $('all').textContent=list.length>=all.length?'Replay all 50 again':'Run all 50 trips';
+}
+function setV(k){
+ if(busy)return; v=k;
+ $('tabs').querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k)));
+ $('change').innerHTML='<span class="sr">Change in this version: </span>'+V.find(x=>x[0]===k)[2];
+ const def=k==='top_position'?['P3','P4','P2','P5','P1','P6']:['P4','P2','P3','P5','P1','P6'];
+ shelf(def); $('agent').innerHTML='<p class="st">'+((played[k]||[]).length?'Send the agent in again to replay another trip.':'The agent hasn\u2019t shopped this version yet.')+'</p>'; renderTally();
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function nextTrip(){const done=played[v]||(played[v]=[]);if(done.length>=T[v].length)done.length=0;const left=T[v].map((_,i)=>i).filter(i=>!done.includes(i));const i=left[Math.floor(Math.random()*left.length)];done.push(i);return i}
+async function one(){
+ if(busy)return; busy=true; $('one').disabled=$('all').disabled=true;
+ const i=nextTrip(), [o,chosen,reason]=T[v][i];
+ shelf(o.split(' '));
+ $('agent').innerHTML='<p class="st">Reading the page…</p>';
+ if(!reduce.matches){const cs=[...$('cards').children];for(const c of cs){c.classList.add('scan');await wait(260);c.classList.remove('scan')}await wait(200)}
+ const el=$('cards').querySelector(`[data-id="${chosen}"]`);el.classList.add('pick');$('store').classList.add('done');
+ $('agent').innerHTML=`<p class="st">Trip ${i+1} of ${T[v].length}. The agent picked <span class="${chosen==='P3'?'ok':''}">${P[chosen][0]}</span>.</p><q>${esc(reason)}</q>`;
+ renderTally(); busy=false; $('one').disabled=$('all').disabled=false;
+}
+async function all(){
+ if(busy)return; busy=true; $('one').disabled=$('all').disabled=true; played[v]=[];
+ const n=T[v].length;
+ for(let k=0;k<n;k++){played[v].push(k);if(!reduce.matches&&k%5===0){renderTally();await wait(60)}}
+ const last=T[v][n-1];shelf(last[0].split(' '));
+ renderTally();
+ const hit=T[v].filter(r=>r[1]==='P3').length;
+ $('agent').innerHTML=`<p class="st">All ${n} trips replayed. Smoked Birch was picked ${hit} time${hit===1?'':'s'}.</p>`;
+ busy=false; $('one').disabled=$('all').disabled=false;
+}
+$('tabs').innerHTML=V.map(([k,l])=>`<button class="tab" type="button" data-v="${k}" aria-pressed="false">${l}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setV(b.dataset.v)});
+$('one').addEventListener('click',one);$('all').addEventListener('click',all);
+setV('authority');
+})();
+</script>
+</body>
+</html>

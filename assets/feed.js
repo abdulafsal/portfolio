@@ -210,8 +210,18 @@
       fl.href = r.dataset.case || fl.href;
       fl.setAttribute('aria-describedby', r.id + '-t');
       ['--g1', '--g2', '--glow'].forEach(k => fls.style.setProperty(k, cs.getPropertyValue(k).trim()));
-      const tryU = idx < reels.length ? reels[idx].dataset.try : null;
-      if (tryB) { tryB.hidden = !tryU; if (tryU) tryB.href = tryU; }
+      const rd = idx < reels.length ? reels[idx].dataset : {}, tryU = rd.try;
+      if (tryB) {
+        tryB.hidden = !tryU || feed.hidden;
+        if (tryU) {
+          tryB.href = tryU;
+          tryB.querySelector('.r-try-l').textContent = rd.tryLabel || 'Try it';
+          const ext = rd.tryExt === '1';
+          if (ext) { tryB.target = '_blank'; tryB.rel = 'noopener'; } else { tryB.removeAttribute('target'); tryB.removeAttribute('rel'); }
+          tryB.querySelector('.r-try-x').textContent = ext ? ' (opens in a new tab)' : '';
+          tryB.setAttribute('aria-describedby', reels[idx].id + '-t');
+        }
+      }
       const off = feed.hidden || idx >= reels.length;
       fls.classList.toggle('off', off);
       if (off) fl.setAttribute('tabindex', '-1'); else fl.removeAttribute('tabindex');

@@ -10,7 +10,7 @@ Already-converted pages are skipped, so it is safe to run again.
 """
 import re, html, sys
 
-PAGES = ['shipments-module', 'unineed/website', 'nhs', 'handhelds', 'sidebar', 'qrata', 'agent-nudge-lab', 'filters']
+PAGES = ['shipments-module', 'unineed/website', 'nhs', 'handhelds', 'sidebar', 'qrata', 'agent-nudge-lab']
 KEEP_OPEN = {'At a glance', 'Impact snapshot'}
 GROUPS = {  # optional chapter headings for long pages
     'shipments-module': [

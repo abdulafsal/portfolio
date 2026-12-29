@@ -11,10 +11,10 @@ window.PROJECTS = [
     summary: "Five stages, one owner at a time, for the marketing and warehouse teams. 4,000+ shipments and £165k+ of stock shipped a year."
   },
   {
-    title: "3,000 orders a day was the ceiling: XTOPUS's first handheld scanner app",
-    meta: "XTOPUS · Android handhelds",
-    href: "/handhelds/", img: "/assets/reels/thumb-05-handhelds.jpg?v=24", art: "", hue: ["#2a1a0c", "#ffa24d"],
-    summary: "Picking, packing and stock on scanners instead of paper tickets. 4,500 orders a day, under 4 minutes an order, errors below 1%."
+    title: "A checkout redesign, 3.3× website revenue",
+    meta: "E-commerce · Luxury beauty",
+    href: "/unineed/website/", img: "/assets/reels/thumb-03-unineed.jpg?v=24", art: "", hue: ["#2a2420", "#a8865a"],
+    summary: "Unineed's new design system and one-page checkout for a 450+ brand beauty store. Same six months, a year on."
   },
   {
     title: "A national NHS service health professionals use every day, improved end to end",
@@ -29,10 +29,10 @@ window.PROJECTS = [
     summary: "A Chrome extension I designed and built that saves groups of tabs as camps, reopened as tabs or on a canvas."
   },
   {
-    title: "A checkout redesign, 3.3× website revenue",
-    meta: "E-commerce · Luxury beauty",
-    href: "/unineed/website/", img: "/assets/reels/thumb-03-unineed.jpg?v=24", art: "", hue: ["#2a2420", "#a8865a"],
-    summary: "Unineed's new design system and one-page checkout for a 450+ brand beauty store. Same six months, a year on."
+    title: "3,000 orders a day was the ceiling: XTOPUS's first handheld scanner app",
+    meta: "XTOPUS · Android handhelds",
+    href: "/handhelds/", img: "/assets/reels/thumb-05-handhelds.jpg?v=24", art: "", hue: ["#2a1a0c", "#ffa24d"],
+    summary: "Picking, packing and stock on scanners instead of paper tickets. 4,500 orders a day, under 4 minutes an order, errors below 1%."
   },
   {
     title: "HighPo: replacing the resume with a Talent Card, from concept to 5,000+ cards",
@@ -45,12 +45,6 @@ window.PROJECTS = [
     meta: "XTOPUS · Navigation",
     href: "/sidebar/", img: "/assets/reels/thumb-06-sidebar.jpg?v=24", art: "", hue: ["#0b2a22", "#5ee0b8"],
     summary: "Pages ordered by use, favourites, a collapsible sidebar, search and a time viewer. Familiar pages in under 1.2s."
-  },
-  {
-    title: "Redesigning the Orders filters for five different teams",
-    meta: "XTOPUS · Data tables",
-    href: "/filters/", img: "/assets/reels/thumb-09-filters.jpg?v=24", art: "", hue: ["#2a0f1e", "#ff7ab6"],
-    summary: "A familiar grid, cleaner and collapsible, with custom views. Misclicks down from 38% to under 10%."
   },
   {
     title: "One sticker moved an AI shopper from 0% to 62%",
