@@ -107,7 +107,7 @@ html.fancy-cursor input:not([type=range]),html.fancy-cursor textarea,html.fancy-
 h1,h2,.big-q,.ty-t,.pl-t,.acc .q,.acc-h,.listview h2{font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;letter-spacing:-.005em!important}
 h1 b,h2 b,.big-q b,.acc .q b,.pl-t b{font-weight:400!important}
 
-.cta{margin:22px 0 4px}
+.cta-row{margin:22px 0 4px}
 .cta-b{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--grad);color:#0b0b0f;font:600 15px "DM Sans",sans-serif;text-decoration:none;box-shadow:0 8px 24px var(--glow,rgba(0,0,0,.3))}
 .cta-b:hover{filter:brightness(1.05)}
 .cta-b:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -145,3 +145,15 @@ h1 b,h2 b,.big-q b,.acc .q b,.pl-t b{font-weight:400!important}
 /* the dot and ring stay hidden until the mouse has moved over the page */
 .cur-dot,.cur-ring{opacity:0}
 .cur-seen .cur-dot,.cur-seen .cur-ring{opacity:1}
+
+/* Project facts: role, team, timeline... one look on every case study */
+.facts{display:grid;gap:12px;margin:26px 0 0;padding:0}
+.facts .fr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin:0;padding:22px 24px;background:#222;border:1px solid #3a3a3a;border-radius:14px}
+.facts dt{flex:0 0 120px;font:500 13px "DM Sans",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--g1,#cdeb5a)}
+.facts dd{flex:1 1 300px;margin:0;font:400 16px/1.55 "DM Sans",sans-serif;color:#fff}
+.tight .facts{margin-top:0}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.cta-l{color:#fff;font:500 15px "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;opacity:.85}
+.cta-l:hover{opacity:1}
+.cta-l:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:600px){.facts .fr{padding:18px}.facts dt{flex-basis:100%}}
