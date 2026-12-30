@@ -24,7 +24,8 @@ FACTS = {
         'What I did': 'Research and audit · Goals · Design system · Journey and checkout UX · Launch · Measurement',
         'Tools': 'Google Analytics · Microsoft Clarity · Figma · Figma Make · Claude Code · Notion · GitHub'},
     'browsecamp': {
-        'My role': 'Concept, UX, UI and the working extension',
+        'My role': 'Product Designer · Developer',
+        'What I did': 'Concept · UX · UI · The working extension, built with Claude Code',
         'Team': 'Solo project',
         'Tools': 'Claude Code'},
     'sidebar': {
@@ -32,7 +33,7 @@ FACTS = {
         'Users': 'Warehouse, marketing, buying and customer support teams',
         'Timeline': '2 weeks'},
     'agent-nudge-lab': {
-        'My role': 'Designer and researcher',
+        'My role': 'Product Designer · UX Researcher',
         'Team': 'Solo project',
     },
 }
@@ -67,21 +68,26 @@ for page, (href, label) in CTA.items():
     rows = {}
     for k, v in OLD_ROW.findall(s):
         rows[html.unescape(k).strip()] = v.strip()
-    rows.update(FACTS.get(page, {}))
+    for k, v in re.findall(r'<div class="fr"><dt>(.*?)</dt><dd>(.*?)</dd></div>', s):   # rows from an earlier run
+        rows.setdefault(html.unescape(k).strip(), v.strip())
+    for k, v in FACTS.get(page, {}).items(): rows.setdefault(k, v)
     # ---- remove the old blocks
     s = re.sub(r'<section class="v tight"><div class="grid" style="gap:12px">.*?</div></section>\n?', '', s, count=1, flags=re.S) if 'class="v tight"><div class="grid" style="gap:12px">' in s else s
     s = OLD_ROW.sub('', s)
     s = re.sub(r'<section class="v tight"><dl class="facts">.*?</dl></section>\n?', '', s, flags=re.S)
+    s = re.sub(r'\s*<dl class="facts">.*?</dl>', '', s, flags=re.S)
     s = re.sub(r'\s*<div class="meta">.*?</div></div>\s*(?=<div class="owned">)', '\n', s, count=1, flags=re.S)
     # ---- remove old buttons and links that the new button replaces
-    s = re.sub(r'<p class="cta(?:-row)?"><a class="cta-b"[^>]*>.*?</a>(?:.*?)</p>', '', s, flags=re.S)
     s = s.replace('<p class="p"><a class="link" href="https://maternity-exemption.nhsbsa.nhs.uk/apply/start" target="_blank" rel="noopener">See the live service<span aria-hidden="true"> →</span><span class="sr"> (opens in a new tab)</span></a></p>', '')
     extra = ''
+    keep = re.search(r'<a class="cta-l"[^>]*>.*?</a>', s, re.S)   # a text link kept from an earlier run
+    if keep: extra = keep.group(0)
     if page == 'unineed/website':
         m = re.search(r'<a class="cta" href="(https://claude\.ai/artifact/[^"]+)"[^>]*>Explore the redesign[^<]*(?:<span[^>]*>[^<]*</span>)*</a>', s)
         if m:
             s = s.replace(m.group(0), '')
             extra = f'<a class="cta-l" href="{m.group(1)}" target="_blank" rel="noopener">Explore the redesign prototype<span class="sr"> (opens in a new tab)</span></a>'
+    s = re.sub(r'\s*<p class="cta(?:-row)?"><a class="cta-b"[^>]*>.*?</a>(?:.*?)</p>', '', s, flags=re.S)
     button = cta(href, label, extra)
     # ---- place the button under the intro, and the facts after the hero
     if case:
