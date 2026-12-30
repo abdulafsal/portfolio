@@ -141,3 +141,7 @@ h1 b,h2 b,.big-q b,.acc .q b,.pl-t b{font-weight:400!important}
 .nx-all:hover{opacity:1}
 @media (max-width:760px){.nx-main{grid-template-columns:1fr}.nx-main .nx-tx{padding:20px}.nx-row{grid-template-columns:1fr}.nx-card{grid-template-columns:112px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.nx-im img{transition:none}.nx-main:hover img,.nx-card:hover img{transform:none}}
+
+/* the dot and ring stay hidden until the mouse has moved over the page */
+.cur-dot,.cur-ring{opacity:0}
+.cur-seen .cur-dot,.cur-seen .cur-ring{opacity:1}

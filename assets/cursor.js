@@ -27,8 +27,8 @@
   }
   const sync = () => (wanted() ? start() : stop());
 
-  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!seen) { seen = true; gx = mx; gy = my; ring$.x = mx; ring$.y = my; } }, { passive: true });
-  document.addEventListener('mouseleave', () => { seen = false; mx = my = -300; });
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!seen) { seen = true; gx = mx; gy = my; ring$.x = mx; ring$.y = my; root.classList.add('cur-seen'); } }, { passive: true });
+  document.addEventListener('mouseleave', () => { seen = false; mx = my = -300; root.classList.remove('cur-seen'); });
   [fine, osReduce].forEach(m => m.addEventListener && m.addEventListener('change', sync));
   document.addEventListener('a11ychange', sync);
 

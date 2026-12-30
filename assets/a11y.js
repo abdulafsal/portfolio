@@ -108,3 +108,17 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.aaA11y = { get: function () { return Object.assign({}, state); } };
 })();
+
+/* "Back" goes to the page the visitor came from on this site; with no such page, to the homepage */
+(() => {
+  let ref = null;
+  try { const u = new URL(document.referrer); if (u.origin === location.origin && u.pathname !== location.pathname) ref = u; } catch (e) {}
+  document.querySelectorAll('a.back-l').forEach(a => {
+    const sr = a.querySelector('.sr'); if (sr) sr.textContent = ref ? ' to the previous page' : ' to all projects';
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.back-l');
+    if (!a || !ref || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    if (history.length > 1) { e.preventDefault(); history.back(); }
+  });
+})();

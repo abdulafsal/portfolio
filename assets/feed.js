@@ -106,6 +106,7 @@
     i = Math.max(0, Math.min(n - 1, i));
     if (i === idx && !instant) return;
     idx = i; current = reels[idx] || null;
+    try { sessionStorage.setItem('aa-reel', String(idx)); } catch (e) {}   // come back to the same reel
     if (instant) { track.classList.add('drag'); place(); track.offsetHeight; track.classList.remove('drag'); } else place();
     lockUntil = performance.now() + (reduced() ? 250 : 560);
     reels.forEach((r, j) => { if (j !== idx) state.get(r).v.pause(); });
@@ -228,7 +229,8 @@
     }
   };
 
-  const start = location.hash ? slides.findIndex(r => '#' + r.id === location.hash) : -1;
+  let start = location.hash ? slides.findIndex(r => '#' + r.id === location.hash) : -1;
+  if (start < 0) { try { const s = parseInt(sessionStorage.getItem('aa-reel'), 10); if (s >= 0 && s < reels.length) start = s; } catch (e) {} }
   current = reels[0]; go(start > 0 ? start : 0, true);
 
 })();
