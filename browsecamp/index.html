@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Browsecamp: a Chrome extension for saving tabs as camps | Abdul Afsal</title>
-<meta name="description" content="A side project by product designer Abdul Afsal: a Chrome extension that saves groups of tabs as camps you can reopen as tabs or on a canvas. Designed for researchers and people with ADHD.">
-<meta property="og:title" content="Browsecamp: a Chrome extension for saving tabs as camps | Abdul Afsal">
+<title>Close your tabs without losing your train of thought | Abdul Afsal</title>
+<meta name="description" content="A side project by product designer Abdul Afsal: a Chrome extension that saves groups of tabs as camps you can reopen as tabs or on a canvas. Designed for researchers and people with ADHD."
+<meta property="og:type" content="website">
+<meta property="og:title" content="Close your tabs without losing your train of thought | Abdul Afsal">
 <meta property="og:description" content="A side project by product designer Abdul Afsal: a Chrome extension that saves groups of tabs as camps you can reopen as tabs or on a canvas. Designed for researchers and people with ADHD.">
+<meta property="og:url" content="https://www.abdulafsal.com/browsecamp/">
+<meta property="og:image" content="https://www.abdulafsal.com/assets/reels/thumb-02-browsecamp.jpg">
+<meta name="twitter:card" content="summary_large_image">>
 <link rel="canonical" href="https://www.abdulafsal.com/browsecamp/">
 <script>try{var s=JSON.parse(localStorage.getItem('aa-a11y')||'{}'),c=document.documentElement.classList;if(s.text==='lg')c.add('a11y-text-lg');if(s.text==='xl')c.add('a11y-text-xl');['contrast','motion','font','links','spacing'].forEach(function(k){if(s[k])c.add('a11y-'+k)})}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=30">
+<link rel="stylesheet" href="/assets/site.css?v=31">
 <style>
 
 *{box-sizing:border-box}
@@ -21,7 +25,7 @@ main{font-family:"DM Sans",Helvetica,Arial,sans-serif;color:#fff}
 .v{padding:44px 40px}
 .v.tight{padding-top:10px;padding-bottom:10px}
 .lab{font-weight:500;font-size:15px;letter-spacing:.6px;text-transform:uppercase;color:var(--lime)}
-.sec{font-weight:400;font-size:30px;line-height:1.2;text-transform:uppercase;margin:8px 0 0}
+.sec{font-weight:400;font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.015em;margin:8px 0 0}
 .hero-t{font-weight:700;font-size:46px;line-height:1.12;margin:10px 0 0}
 .tag{font-family:"DM Sans","DM Sans",sans-serif;font-weight:700;font-size:15px;letter-spacing:.8px;text-transform:uppercase}
 .sub{color:var(--muted);font-weight:400;font-size:17px;margin:10px 0 0;line-height:1.55}
@@ -73,7 +77,7 @@ figcaption,.cap{color:var(--muted);font-weight:400;font-size:14.5px;line-height:
 .link{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){
   .v{padding:32px 20px}.v.tight{padding-top:8px;padding-bottom:8px}
-  .sec{font-size:24px}.hero-t{font-size:34px}
+  .sec{font-size:26px}.hero-t{font-size:34px}
   .c3,.c2{grid-template-columns:minmax(0,1fr)}
   .c4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mod,.mod.flip,.mod.phone,.mod.map{grid-template-columns:minmax(0,1fr)}
@@ -111,7 +115,7 @@ figcaption,.cap{color:var(--muted);font-weight:400;font-size:14.5px;line-height:
 <main id="main" tabindex="-1">
 <div class="page"><section class="v" style="padding-bottom:0;padding-top:24px"><a class="back-l" href="/">← Back<span class="sr"> to all projects</span></a></section></div>
 <div class="page">
-<section class="v"><div class="tag lime">Side project · Chrome extension · In progress</div>
+<section class="v" style="padding-top:20px"><div class="tag lime">Side project · Chrome extension · In progress</div>
 <h1 class="hero-t">Close your tabs without losing your train of thought</h1>
 <p class="p" style="max-width:820px;color:#d6d6d6">I keep dozens of tabs open because closing them feels like losing my thinking. Browsecamp is a Chrome extension that saves a group of tabs as a "camp" you can come back to anytime, as tabs or laid out on a canvas.</p>
 <figure style="margin-top:28px"><video controls muted playsinline preload="metadata" aria-label="Browsecamp demo: saving tabs as a camp and reopening it on the canvas"><source src="/assets/media/d62c3e_5aa620ac774c4e98ad8bb75b6d9b319a.mp4" type="video/mp4"></video><figcaption>Browsecamp demo: saving tabs as a camp and reopening it on the canvas.</figcaption></figure></section>
@@ -121,6 +125,7 @@ figcaption,.cap{color:var(--muted);font-weight:400;font-size:14.5px;line-height:
 <div class="box"><div class="mini blue">How I designed it</div><ul class="l"><li>Saves nothing until you do. You decide what gets kept</li><li>One suggestion, not an assistant that takes over</li><li>Built around how researchers and people with ADHD actually use tabs: lots open, lots unfinished</li></ul></div>
 </div>
 <div class="box row" style="gap:12px 32px;margin-top:18px"><div class="mini lime" style="flex:0 0 120px">My role</div><div style="flex:1 1 300px;font-weight:400;font-size:16px;line-height:1.55">Solo: concept, UX, UI and the working extension, built with Claude Code. Coming to the Chrome Web Store.</div></div></section></div>
+
 <!-- up-next --><section class="nx" aria-labelledby="nx-h"><div class="nx-w"><h2 class="nx-h" id="nx-h">Up next</h2><a class="nx-main" href="/handhelds/"><span class="nx-im"><img src="/assets/reels/thumb-05-handhelds.jpg?v=24" alt="" loading="lazy" width="640" height="480"></span><span class="nx-tx"><span class="nx-m">XTOPUS · Android handhelds</span><span class="nx-t">3,000 orders a day was the ceiling: XTOPUS&#x27;s first handheld scanner app</span><span class="nx-s">Picking, packing and stock on scanners instead of paper tickets. 4,500 orders a day, under 4 minutes an order, errors below 1%.</span><span class="nx-go">Read the case study <span aria-hidden="true">→</span></span></span></a><h3 class="nx-sub">You might also like</h3><div class="nx-row"><a class="nx-card" href="/agent-nudge-lab/"><span class="nx-im"><img src="/assets/reels/thumb-08-agent-nudge-lab.jpg?v=24" alt="" loading="lazy" width="640" height="480"></span><span class="nx-tx"><span class="nx-m">Side project · AI agents</span><span class="nx-t">One sticker moved an AI shopper from 0% to 62%</span></span></a><a class="nx-card" href="/sidebar/"><span class="nx-im"><img src="/assets/reels/thumb-06-sidebar.jpg?v=24" alt="" loading="lazy" width="640" height="480"></span><span class="nx-tx"><span class="nx-m">XTOPUS · Navigation</span><span class="nx-t">Making 50+ pages feel effortless to navigate</span></span></a></div><a class="nx-all" href="/">See all projects</a></div></section><!-- /up-next -->
 </main>
 <footer class="site-f"><div class="in">

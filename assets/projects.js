@@ -14,7 +14,7 @@ window.PROJECTS = [
     title: "A checkout redesign, 3.3× website revenue",
     meta: "E-commerce · Luxury beauty",
     href: "/unineed/website/", img: "/assets/reels/thumb-03-unineed.jpg?v=24", art: "", hue: ["#2a2420", "#a8865a"],
-    summary: "Unineed's new design system and one-page checkout for a 450+ brand beauty store. Same six months, a year on."
+    summary: "A new design system and one-page checkout for a 450+ brand beauty store. Sessions ending in a purchase went from 0.59% to 2.86%."
   },
   {
     title: "A national NHS service health professionals use every day, improved end to end",
@@ -50,6 +50,6 @@ window.PROJECTS = [
     title: "One sticker moved an AI shopper from 0% to 62%",
     meta: "Side project · AI agents",
     href: "/agent-nudge-lab/", img: "/assets/reels/thumb-08-agent-nudge-lab.jpg?v=24", art: "agent", hue: ["#2b1f5c", "#6b4cff"],
-    summary: "Experiments on how people and AI agents decide together: when they trust, check, redirect or override."
+    summary: "I sent an AI shopping agent through a test store 350 times. An unverified badge moved its picks from 0% to 62%; a real £1.50 discount moved nothing."
   }
 ];

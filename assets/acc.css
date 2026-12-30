@@ -15,7 +15,7 @@
 .ax-n{grid-area:n;align-self:start;padding-top:2px;font:700 14px "DM Sans",sans-serif;color:var(--lime)}
 .ax-l{grid-area:l;font:500 11px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a9a9a}
 .ax-t{grid-area:t;font:700 clamp(18px,2vw,24px)/1.25 "DM Sans",sans-serif;letter-spacing:-.02em;color:#fff;text-transform:none}
-.ax-t b{font-weight:700;color:#b9b4ff}
+.ax-t b{font-weight:inherit;color:inherit}
 .ax-i{grid-area:i;justify-self:end;width:22px;height:22px;background:linear-gradient(#bbb,#bbb) center/20px 1.5px no-repeat,linear-gradient(#bbb,#bbb) center/1.5px 20px no-repeat}
 .ax-h button[aria-expanded="true"] .ax-i{background:linear-gradient(#bbb,#bbb) center/20px 1.5px no-repeat}
 .ax-p{padding:4px 8px 34px 64px}

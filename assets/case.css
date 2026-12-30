@@ -14,16 +14,16 @@ body{margin:0;background:transparent;color:var(--ink)}
 body{font:400 16px/1.7 "DM Sans",Arial,sans-serif;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--lime)}
-.w{max-width:980px;margin:0 auto;padding:0 28px}
+.w{max-width:1076px;margin:0 auto;padding:0 28px}
 section{padding:56px 0}
-.lab{display:inline-block;font:500 12px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.lab{display:inline-block;font:500 15px "DM Sans",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
 h1,h2,h3{font-family:"DM Sans",sans-serif;margin:0;color:#fff}
-h1{font-weight:700;font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em}
+h1{font-weight:700;font-size:clamp(34px,5vw,46px);line-height:1.12;letter-spacing:-.01em}
 h1 b,h2 b{font-weight:700;color:var(--lime)}
 h2{font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.015em;margin-bottom:18px}
 h3{font-weight:500;font-size:18px;line-height:1.35;margin-bottom:8px}
 p{margin:0 0 14px}
-.lede{font-size:18px;color:#d6d6d6;max-width:760px}
+.lede{font-size:17px;color:#d6d6d6;max-width:820px}
 .mut{color:var(--mut)}
 .small{font-size:13px;color:var(--mut)}
 .fig{margin:26px 0 0;border-radius:14px;overflow:hidden;background:#111;border:1px solid var(--line)}
@@ -359,3 +359,5 @@ ul.dash b{font-weight:500;color:#fff}
 .cons .shot:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .call.one{grid-template-columns:1fr;margin-top:18px}
 @media (max-width:900px){.cons{grid-template-columns:1fr}}
+
+.tag-line{font:700 15px "DM Sans",sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--lime);margin:0 0 10px}
