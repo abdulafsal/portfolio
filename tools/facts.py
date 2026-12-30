@@ -12,7 +12,7 @@ import re, html
 ORDER = ['My role', 'Team', 'Users', "Who it's for", 'Timeline', 'What I did', 'Tools']
 FACTS = {
     'shipments-module': {
-        'My role': 'Product Designer · UX Researcher',
+        'My role': 'Product Designer',
         'Team': 'Me (designer) · Product Manager · Engineering team (remote)',
         'Timeline': 'Sept 2024 – Jul 2025 · shipped July 2025',
         'What I did': 'Contextual research · Journey mapping · Ownership framework · Interaction design · Testing · Handoff · Post-launch iteration',
@@ -33,7 +33,7 @@ FACTS = {
         'Users': 'Warehouse, marketing, buying and customer support teams',
         'Timeline': '2 weeks'},
     'agent-nudge-lab': {
-        'My role': 'Product Designer · UX Researcher',
+        'My role': 'Product Designer',
         'Team': 'Solo project',
     },
 }

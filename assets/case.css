@@ -291,9 +291,9 @@ ul.dash b{font-weight:500;color:#fff}
 .chipsx .cl{background:var(--lime)}.chipsx .cb{background:var(--blue)}
 .stages{display:grid;grid-template-columns:minmax(0,2fr) 26px minmax(0,1fr) 26px minmax(0,2fr);gap:8px;margin-top:26px;align-items:stretch}
 .sg{display:flex;flex-direction:column;gap:8px}
-.own{font:500 11px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.own{color:var(--mut);font:500 11px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center}
 .sg .row{display:flex;gap:8px;flex:1}
-.st{flex:1;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--lime);border-radius:12px;padding:14px}
+.st{flex:1;background:var(--card);border:1px solid var(--line);border-top:3px solid #5a5a5a;border-radius:12px;padding:14px}
 .st.b{border-top-color:var(--blue)}
 .st b{display:block;font:400 16px "DM Sans",sans-serif;color:#fff}
 .st span{display:block;font-size:13px;color:var(--mut);line-height:1.5;margin-top:6px}
