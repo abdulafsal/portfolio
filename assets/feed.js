@@ -97,7 +97,7 @@
   /* Shorts-style paging: one gesture moves the whole screen to the next reel */
   const track = document.getElementById('track');
   const prevB = document.getElementById('r-prev'), nextB = document.getElementById('r-next');
-  const slides = [...track.children];   // the video reels, then the thank-you screen
+  const slides = [...track.children];   // the opening screen, the video reels, then the thank-you screen
   const n = slides.length;
   let idx = 0, lockUntil = 0, inView = true;
   const H = () => feed.clientHeight;
@@ -105,18 +105,19 @@
   function go(i, instant) {
     i = Math.max(0, Math.min(n - 1, i));
     if (i === idx && !instant) return;
-    idx = i; current = reels[idx] || null;
+    idx = i; current = slides[idx].classList.contains('reel') ? slides[idx] : null;
     try { sessionStorage.setItem('aa-reel', String(idx)); } catch (e) {}   // come back to the same reel
     if (instant) { track.classList.add('drag'); place(); track.offsetHeight; track.classList.remove('drag'); } else place();
     lockUntil = performance.now() + (reduced() ? 250 : 560);
-    reels.forEach((r, j) => { if (j !== idx) state.get(r).v.pause(); });
+    reels.forEach(r => { if (r !== current) state.get(r).v.pause(); });
     clearTimeout(go.a);
     const settle = () => slides.forEach((r, j) => { const off = j !== idx; if (r.inert !== off) { r.inert = off; r.setAttribute('aria-hidden', String(off)); } });
     slides.forEach((r, j) => r.classList.toggle('on', j === idx));
     if (instant) settle(); else go.a = setTimeout(settle, 460);
-    const nx = reels[idx + 1]; if (nx) nx.querySelector('video').preload = 'auto';
+    const nx = slides[idx + 1]; if (nx && nx.classList.contains('reel')) nx.querySelector('video').preload = 'auto';
     setBg();
     prevB.disabled = idx === 0; nextB.disabled = idx === n - 1;
+    feed.classList.toggle('at-intro', idx === 0 && !slides[0].classList.contains('reel'));
     clearTimeout(go.t);
     const target = current;
     if (target && inView && !feed.hidden) go.t = setTimeout(() => { if (current === target) play(target, false); }, instant || reduced() ? 0 : 440);
@@ -204,14 +205,15 @@
   const bgL = bgfx ? [...bgfx.querySelectorAll('.bg-l')] : [];
   const fl = document.getElementById('r-float'), fls = document.getElementById('r-floats'), tryB = document.getElementById('r-try');
   const setBg = () => {
-    bgL.forEach((l, j) => l.classList.toggle('on', j === Math.min(idx, bgL.length - 1)));
+    const ri = current ? reels.indexOf(current) : (idx === 0 ? 0 : bgL.length - 1);
+    bgL.forEach((l, j) => l.classList.toggle('on', j === Math.min(ri, bgL.length - 1)));
     if (bgfx) { bgfx.classList.toggle('list', feed.hidden); bgfx.classList.toggle('idle', !inView); }
     if (fl) {
-      const r = reels[Math.min(idx, reels.length - 1)], cs = getComputedStyle(r);
+      const r = current || reels[0], cs = getComputedStyle(r);
       fl.href = r.dataset.case || fl.href;
       fl.setAttribute('aria-describedby', r.id + '-t');
       ['--g1', '--g2', '--glow'].forEach(k => fls.style.setProperty(k, cs.getPropertyValue(k).trim()));
-      const rd = idx < reels.length ? reels[idx].dataset : {}, tryU = rd.try;
+      const rd = current ? current.dataset : {}, tryU = rd.try;
       if (tryB) {
         tryB.hidden = !tryU || feed.hidden;
         if (tryU) {
@@ -220,17 +222,26 @@
           const ext = rd.tryExt !== '0';   // second buttons open in a new tab
           if (ext) { tryB.target = '_blank'; tryB.rel = 'noopener'; } else { tryB.removeAttribute('target'); tryB.removeAttribute('rel'); }
           tryB.querySelector('.r-try-x').textContent = ext ? ' (opens in a new tab)' : '';
-          tryB.setAttribute('aria-describedby', reels[idx].id + '-t');
+          tryB.setAttribute('aria-describedby', current.id + '-t');
         }
       }
-      const off = feed.hidden || idx >= reels.length;
+      const off = feed.hidden || !current;
       fls.classList.toggle('off', off);
       if (off) fl.setAttribute('tabindex', '-1'); else fl.removeAttribute('tabindex');
     }
   };
 
   let start = location.hash ? slides.findIndex(r => '#' + r.id === location.hash) : -1;
-  if (start < 0) { try { const s = parseInt(sessionStorage.getItem('aa-reel'), 10); if (s >= 0 && s < reels.length) start = s; } catch (e) {} }
-  current = reels[0]; go(start > 0 ? start : 0, true);
+  if (start < 0) { try { const s = parseInt(sessionStorage.getItem('aa-reel'), 10); if (s >= 0 && s < n) start = s; } catch (e) {} }
+  go(start > 0 ? start : 0, true);
+
+  /* opening screen: "Video" jumps to that project's reel and moves focus there */
+  feed.addEventListener('click', e => {
+    const a = e.target.closest('[data-go]'); if (!a) return;
+    const t = document.getElementById(a.dataset.go), j = slides.indexOf(t);
+    if (j < 0) return;
+    e.preventDefault(); go(j);
+    setTimeout(() => { const b = t.querySelector('.r-big:not([hidden])') || t.querySelector('.r-pp'); if (b) b.focus({ preventScroll: true }); }, reduced() ? 260 : 480);
+  });
 
 })();
