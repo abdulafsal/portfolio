@@ -11,10 +11,10 @@ window.PROJECTS = [
     summary: "Five stages, one owner at a time, for the marketing and warehouse teams. 4,000+ shipments and £165k+ of stock shipped a year."
   },
   {
-    title: "A checkout redesign, 3.3× website revenue",
+    title: "One clear path to pay: Unineed's checkout redesign",
     meta: "E-commerce · Luxury beauty",
     href: "/unineed/website/", img: "/assets/reels/thumb-03-unineed.jpg?v=24", art: "", hue: ["#2a2420", "#a8865a"],
-    summary: "A new design system and one-page checkout for a 450+ brand beauty store. Sessions ending in a purchase went from 0.59% to 2.86%."
+    summary: "A new design system and one-page checkout for a 450+ brand beauty store. Three pages between the bag and payment became one."
   },
   {
     title: "A national NHS service health professionals use every day, improved end to end",
@@ -23,16 +23,10 @@ window.PROJECTS = [
     summary: "Turning the paper-based NHS Maternity Exemption service into a digital service, through GDS assessments at alpha, beta and live."
   },
   {
-    title: "Close your tabs without losing your train of thought",
-    meta: "Side project · Chrome extension",
-    href: "/browsecamp/", img: "/assets/reels/thumb-02-browsecamp.jpg?v=24", art: "camp", hue: ["#13261f", "#3fae86"],
-    summary: "A Chrome extension I designed and built that saves groups of tabs as camps, reopened as tabs or on a canvas."
-  },
-  {
     title: "3,000 orders a day was the ceiling: XTOPUS's first handheld scanner app",
     meta: "XTOPUS · Android handhelds",
     href: "/handhelds/", img: "/assets/reels/thumb-05-handhelds.jpg?v=24", art: "", hue: ["#2a1a0c", "#ffa24d"],
-    summary: "Picking, packing and stock on scanners instead of paper tickets. 4,500 orders a day, under 4 minutes an order, errors below 1%."
+    summary: "Picking, packing and stock on scanners instead of paper tickets. 4,500 B2C orders a day, under 4 minutes an order, errors below 1%."
   },
   {
     title: "HighPo: replacing the resume with a Talent Card, from concept to 5,000+ cards",
@@ -51,5 +45,11 @@ window.PROJECTS = [
     meta: "Side project · AI agents",
     href: "/agent-nudge-lab/", img: "/assets/reels/thumb-08-agent-nudge-lab.jpg?v=24", art: "agent", hue: ["#2b1f5c", "#6b4cff"],
     summary: "I sent an AI shopping agent through a test store 350 times. An unverified badge moved its picks from 0% to 62%; a real £1.50 discount moved nothing."
+  },
+  {
+    title: "Close your tabs without losing your train of thought",
+    meta: "Side project · Chrome extension",
+    href: "/browsecamp/", img: "/assets/reels/thumb-02-browsecamp.jpg?v=24", art: "camp", hue: ["#13261f", "#3fae86"],
+    summary: "A Chrome extension I designed and built that saves groups of tabs as camps, reopened as tabs or on a canvas."
   }
 ];

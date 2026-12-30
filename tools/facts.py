@@ -9,7 +9,7 @@ Run from the repo root:  python3 tools/facts.py   (safe to run again)
 """
 import re, html
 
-ORDER = ['My role', 'Team', 'Users', "Who it's for", 'Timeline', 'What I did', 'Tools']
+ORDER = ['My role', 'Team', 'Users', "Who it's for", 'Timeline', 'What I did', 'Why this method', 'Tools']
 FACTS = {
     'shipments-module': {
         'My role': 'Product Designer',
@@ -49,6 +49,19 @@ CTA = {
 }
 OLD_ROW = re.compile(r'<div class="box row" style="gap:12px 32px[^"]*"><div class="mini lime" style="flex:0 0 120px">(.*?)</div><div style="[^"]*">(.*?)</div></div>', re.S)
 
+
+WHY = {
+    'shipments-module': "The two teams saw the same shipment differently, SKUs and deadlines versus boxes, so I watched both at work before designing the handoff between them.",
+    'unineed/website': "Shoppers were already arriving and dropping out before paying, so I walked the journey to find every drop-off point, then compared the same months before and after launch in Google Analytics.",
+    'nhs': "A public service had to pass GDS assessments at alpha, beta and live, so every change needed evidence: user interviews, monthly CSAT data and usability testing.",
+    'handhelds': "A new device, used with gloves on a noisy floor by staff with no computer, so I researched on the warehouse floor and tested on real scanners.",
+    'qrata': "A new product with no users yet, so I started from a hypothesis and an opportunity solution tree, then checked it with recruiters before designing.",
+    'sidebar': "People could already find pages, just slowly, and I had 2 weeks, so I timed how long it took to reach a page and made small changes against that instead of rebuilding the navigation.",
+    'agent-nudge-lab': "There was no one to interview: the question was how an AI agent behaves. So I ran a controlled experiment, changing one thing per store version across 350 trips.",
+    'browsecamp': "It started as my own problem, so I built a working extension and put it on the Chrome Web Store to learn from real use.",
+}
+for _p, _v in WHY.items():
+    FACTS.setdefault(_p, {})['Why this method'] = _v
 
 def dl(rows):
     keys = sorted(rows, key=lambda k: ORDER.index(k) if k in ORDER else 99)
