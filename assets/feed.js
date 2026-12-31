@@ -143,13 +143,14 @@
   const drS = document.getElementById('drafts');
   const drLi = drS ? [...drS.querySelectorAll('.dr-wall li')] : [];
   let placed = 0, drIO = null, drT = 0;
+  const GROUP = 4;   // prints pinned per scroll
   const shownLi = () => drLi.filter(li => li.offsetParent !== null);
   const scrolls = el => { const o = getComputedStyle(el).overflowY; return (o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 2; };
   const stepMode = () => !!drS && !reduced() && !scrolls(drS);
   function setPlaced(k) {
     if (!drS) return;
     const v = shownLi(); placed = Math.max(0, Math.min(v.length, k));
-    v.forEach((li, j) => { const on = j < placed; li.classList.toggle('in', on); const b = li.querySelector('.dr-c'); if (b) b.tabIndex = on ? 0 : -1; });
+    v.forEach((li, j) => { const on = j < placed; li.style.setProperty('--gd', (j % GROUP) * 0.09 + 's'); li.classList.toggle('in', on); const b = li.querySelector('.dr-c'); if (b) b.tabIndex = on ? 0 : -1; });
     drS.style.setProperty('--p', v.length ? placed / v.length : 1);
   }
   function arriveDrafts(from) {
@@ -159,7 +160,7 @@
     if (slides[idx] !== drS) return;
     if (reduced()) { setPlaced(drLi.length); return; }
     if (stepMode()) {
-      if (idx > from) { setPlaced(0); drT = setTimeout(() => setPlaced(1), 450); } else setPlaced(drLi.length);
+      if (idx > from) { setPlaced(0); drT = setTimeout(() => setPlaced(GROUP), 450); } else setPlaced(drLi.length);
     } else {
       setPlaced(0);
       drIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); const b = en.target.querySelector('.dr-c'); if (b) b.tabIndex = 0; } }), { root: drS, threshold: 0.35 });
@@ -168,7 +169,7 @@
   }
   const cardsLeft = dir => slides[idx] === drS && stepMode() && (dir > 0 ? placed < shownLi().length : placed > 0);
   function step(dir) {
-    if (cardsLeft(dir)) { setPlaced(placed + dir); return 'card'; }
+    if (cardsLeft(dir)) { setPlaced(dir > 0 ? placed + GROUP : Math.ceil(placed / GROUP) * GROUP - GROUP); return 'card'; }
     const to = idx + dir; if (to >= 0 && to <= n - 1) go(to);
     return 'slide';
   }
@@ -198,7 +199,7 @@
     wAcc += d;
     if (Math.abs(wAcc) >= 34) {
       wAcc = 0; wLocked = true;
-      wAnimEnd = now + (step(dir) === 'card' ? 260 : (reduced() ? 200 : 480));
+      wAnimEnd = now + (step(dir) === 'card' ? 420 : (reduced() ? 200 : 480));
     }
   }, { passive: false });
 

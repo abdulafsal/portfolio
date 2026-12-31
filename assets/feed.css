@@ -538,3 +538,8 @@ html.fx .dr-axis i{transform:scaleX(var(--p,0));transition:transform .6s cubic-b
 html.fx .dr-axis span:last-child{opacity:calc(.25 + var(--p,0) * .75);transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){html.fx .dr-wall li:not(.in){opacity:1;transform:translateY(var(--y)) rotate(var(--r));pointer-events:auto}html.fx .dr-axis i{transform:none}}
 html.a11y-motion.fx .dr-wall li:not(.in){opacity:1;transform:translateY(var(--y)) rotate(var(--r));pointer-events:auto}
+/* four prints per scroll, a beat apart */
+html.fx .dr-wall li.in{transition-delay:var(--gd,0s)}
+html.fx .dr-wall li.in .dr-p img{transition-delay:calc(.35s + var(--gd,0s))}
+html.fx .dr-wall li.in .dr-s{transition-delay:calc(.55s + var(--gd,0s))}
+html.fx .dr-wall li.in:hover,html.fx .dr-wall li.in:focus-within{transition-delay:0s}
