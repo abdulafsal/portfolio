@@ -467,3 +467,6 @@ html.a11y-motion.fx .op:not(.on) *,html.a11y-motion.fx .dr:not(.on) *{opacity:1!
 html.a11y-motion.fx .dr:not(.on) .dr-wall li{transform:translateY(var(--y)) rotate(var(--r))}
 html.a11y-motion.fx .op:not(.on) .op-k,html.a11y-motion.fx .op:not(.on) .op-t>span,html.a11y-motion.fx .op:not(.on) .op-about,html.a11y-motion.fx .op:not(.on) .oc,html.a11y-motion.fx .dr:not(.on) .dr-k,html.a11y-motion.fx .dr:not(.on) .dr-t,html.a11y-motion.fx .dr:not(.on) .dr-side,html.a11y-motion.fx .dr:not(.on) .dr-axis i,html.a11y-motion.fx .dr:not(.on) .dr-s{transform:none}
 html.a11y-motion.fx .dr:not(.on) .dr-p img{filter:grayscale(calc((11 - var(--i)) / 11 * .9))}
+/* softer colour glow behind the project videos */
+.bg-l.on{opacity:.62}
+.bg-l{filter:saturate(.72) brightness(.9)}
