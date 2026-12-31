@@ -484,3 +484,35 @@ html.a11y-motion.fx .dr:not(.on) .dr-p img{filter:grayscale(calc((11 - var(--i))
 @keyframes sketch-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-60px,-40px,0)}}
 @media (prefers-reduced-motion:reduce){.bgfx::before{animation:none}}
 html.a11y-motion .bgfx::before{animation:none}
+
+/* "More about me" sits on the right, lined up with the end of the cards */
+.op-top{position:relative}
+.op-about{align-self:flex-end}
+@media (min-width:1200px){.op-about{position:absolute;right:0;bottom:0}}
+
+/* phones: give the intro and drafts room to breathe; they scroll inside before the page moves on */
+@media (max-width:599px){
+  .op,.dr{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:32px 20px 56px}
+  .op-in,.dr-in{max-width:none}
+  .op-top{flex-direction:column;align-items:flex-start;gap:22px;margin-bottom:36px}
+  .op-k{font-size:16px;margin-bottom:14px}
+  .op-t{font-size:30px;line-height:1.18}
+  .op-about{align-self:flex-start;min-height:50px;padding:0 22px;font-size:16px}
+  .op-g{grid-template-columns:1fr;gap:20px}
+  .oc{flex-direction:column;border-radius:18px}
+  .oc-img{flex:none;aspect-ratio:16/10}
+  .oc-b{padding:18px 18px 20px}
+  .oc-m,.oc-r{display:block}
+  .oc-m{font-size:12px;margin-bottom:8px}
+  .oc-t{font-size:20px;margin-bottom:8px}
+  .oc-r{font-size:15px;margin-bottom:18px}
+  .oc-case{min-height:44px;font-size:15px}
+  .oc-vid{min-height:42px;padding:0 15px;font-size:14px}
+  .op-more{display:flex;margin:32px auto 0}
+  .dr-hd{gap:14px;margin-bottom:34px}
+  .dr-t{font-size:34px}
+  .dr-d{display:block;font-size:15px;margin-bottom:6px}
+  .dr-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px}
+  .dr-wall li,.dr-wall li.dr-mx,.dr-wall li:nth-child(n+8),.dr-wall li:nth-child(n+9){display:block}
+  .dr-axis{margin-top:34px}
+}

@@ -7,25 +7,25 @@ window.PROJECTS = [
   {
     title: "Replacing Trello for two teams: the XTOPUS Shipments module",
     meta: "XTOPUS · Internal operations tool",
-    href: "/shipments-module/", img: "/assets/reels/thumb-01-shipments.jpg?v=27", art: "", hue: ["#13200f", "#7bd23a"],
+    href: "/shipments-module/", img: "/assets/reels/thumb-01-shipments.jpg?v=40", art: "", hue: ["#13200f", "#7bd23a"],
     summary: "Five stages, one owner at a time, for the marketing and warehouse teams. 4,000+ shipments and £165k+ of stock shipped a year."
   },
   {
     title: "One clear path to pay: Unineed's checkout redesign",
     meta: "E-commerce · Luxury beauty",
-    href: "/unineed/website/", img: "/assets/reels/thumb-03-unineed.jpg?v=24", art: "", hue: ["#2a2420", "#a8865a"],
+    href: "/unineed/website/", img: "/assets/reels/thumb-03-unineed.jpg?v=40", art: "", hue: ["#2a2420", "#a8865a"],
     summary: "A new design system and one-page checkout for a 450+ brand beauty store. Three pages between the bag and payment became one."
   },
   {
     title: "A national NHS service health professionals use every day, improved end to end",
     meta: "NHS · Healthcare",
-    href: "/nhs/", img: "/assets/reels/thumb-04-nhs.jpg?v=24", art: "form", hue: ["#0b2547", "#2f7fd8"],
+    href: "/nhs/", img: "/assets/reels/thumb-04-nhs.jpg?v=40", art: "form", hue: ["#0b2547", "#2f7fd8"],
     summary: "Turning the paper-based NHS Maternity Exemption service into a digital service, through GDS assessments at alpha, beta and live."
   },
   {
     title: "3,000 orders a day was the ceiling: XTOPUS's first handheld scanner app",
     meta: "XTOPUS · Android handhelds",
-    href: "/handhelds/", img: "/assets/reels/thumb-05-handhelds.jpg?v=24", art: "", hue: ["#2a1a0c", "#ffa24d"],
+    href: "/handhelds/", img: "/assets/reels/thumb-05-handhelds.jpg?v=40", art: "", hue: ["#2a1a0c", "#ffa24d"],
     summary: "Picking, packing and stock on scanners instead of paper tickets. 4,500 B2C orders a day, under 4 minutes an order, errors below 1%."
   },
   {

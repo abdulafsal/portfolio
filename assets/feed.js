@@ -116,7 +116,8 @@
   function go(i, instant) {
     i = Math.max(0, Math.min(n - 1, i));
     if (i === idx && !instant) return;
-    idx = i; current = slides[idx].classList.contains('reel') ? slides[idx] : null;
+    const from = idx; idx = i; current = slides[idx].classList.contains('reel') ? slides[idx] : null;
+    if (slides[idx].scrollHeight > slides[idx].clientHeight + 2) slides[idx].scrollTop = i >= from ? 0 : slides[idx].scrollHeight;
     try { sessionStorage.setItem('aa-reel', String(idx)); } catch (e) {}   // come back to the same reel
     if (instant) { track.classList.add('drag'); place(); track.offsetHeight; track.classList.remove('drag'); } else place();
     lockUntil = performance.now() + (reduced() ? 250 : 560);
@@ -166,16 +167,18 @@
     }
   }, { passive: false });
 
-  let ty0 = null, tt0 = 0, dragging = false;
+  let ty0 = null, tt0 = 0, dragging = false, inner = null;
   feed.addEventListener('touchstart', e => {
     if (!atTop() || e.touches.length > 1 || e.target.closest('.cp,.r-seek')) { ty0 = null; return; }
     ty0 = e.touches[0].clientY; tt0 = performance.now(); dragging = false;
+    const sc = slides[idx]; inner = sc && sc.scrollHeight > sc.clientHeight + 2 ? sc : null;   // screens taller than the phone scroll on their own first
   }, { passive: true });
   feed.addEventListener('touchmove', e => {
     if (ty0 === null) return;
     const dy = ty0 - e.touches[0].clientY;
     if (!dragging) {
       if (Math.abs(dy) < 6) return;
+      if (inner && ((dy > 0 && inner.scrollTop + inner.clientHeight < inner.scrollHeight - 2) || (dy < 0 && inner.scrollTop > 2))) { ty0 = null; return; }
       if ((dy > 0 && idx === n - 1) || (dy < 0 && idx === 0)) { ty0 = null; return; }
       dragging = true; track.classList.add('drag');
     }
