@@ -361,3 +361,5 @@ ul.dash b{font-weight:500;color:#fff}
 @media (max-width:900px){.cons{grid-template-columns:1fr}}
 
 .tag-line{font:700 15px "DM Sans",sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--lime);margin:0 0 10px}
+
+.h1-sub{margin:12px 0 0;font:500 clamp(19px,2.3vw,24px)/1.35 "DM Sans",sans-serif;color:#cfcfcf;max-width:820px}.nda-n{margin:16px 0 0;font-size:15px;color:#9a9a9a}
