@@ -17,6 +17,7 @@
   /* motion: no autoplay when the person asked for less motion */
   const osReduce = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => osReduce.matches || root.classList.contains('a11y-motion');
+  root.classList.add('fx');   // entrance effects on the intro and drafts screens
   /* opening-screen card loops: play only while that screen shows, never with reduced motion */
   const ocV = [...document.querySelectorAll('.oc-v')];
   const cardVids = () => ocV.forEach(v => {
@@ -216,9 +217,9 @@
   const bgL = bgfx ? [...bgfx.querySelectorAll('.bg-l')] : [];
   const fl = document.getElementById('r-float'), fls = document.getElementById('r-floats'), tryB = document.getElementById('r-try');
   const setBg = () => {
-    const ri = current ? reels.indexOf(current) : (idx === 0 ? 0 : bgL.length - 1);
-    bgL.forEach((l, j) => l.classList.toggle('on', j === Math.min(ri, bgL.length - 1)));
-    if (bgfx) { bgfx.classList.toggle('list', feed.hidden); bgfx.classList.toggle('idle', !inView); }
+    const ri = current ? reels.indexOf(current) : -1;   // intro, drafts and thank-you screens get a quiet background
+    bgL.forEach((l, j) => l.classList.toggle('on', j === ri));
+    if (bgfx) { bgfx.classList.toggle('list', feed.hidden); bgfx.classList.toggle('idle', !inView); bgfx.classList.toggle('quiet', !current); }
     if (fl) {
       const r = current || reels[0], cs = getComputedStyle(r);
       fl.href = r.dataset.case || fl.href;
