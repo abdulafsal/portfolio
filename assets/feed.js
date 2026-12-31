@@ -17,6 +17,16 @@
   /* motion: no autoplay when the person asked for less motion */
   const osReduce = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => osReduce.matches || root.classList.contains('a11y-motion');
+  /* opening-screen card loops: play only while that screen shows, never with reduced motion */
+  const ocV = [...document.querySelectorAll('.oc-v')];
+  const cardVids = () => ocV.forEach(v => {
+    if (idx === 0 && !feed.hidden && !reduced() && !document.hidden) { const pr = v.play(); if (pr) pr.catch(() => {}); }
+    else v.pause();
+  });
+  document.addEventListener('visibilitychange', () => cardVids());
+  if (osReduce.addEventListener) osReduce.addEventListener('change', () => cardVids());
+  new MutationObserver(() => cardVids()).observe(root, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => cardVids()).observe(feed, { attributes: true, attributeFilter: ['hidden'] });
 
   const ICON = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
@@ -118,6 +128,7 @@
     setBg();
     prevB.disabled = idx === 0; nextB.disabled = idx === n - 1;
     feed.classList.toggle('at-intro', idx === 0 && !slides[0].classList.contains('reel'));
+    cardVids();
     clearTimeout(go.t);
     const target = current;
     if (target && inView && !feed.hidden) go.t = setTimeout(() => { if (current === target) play(target, false); }, instant || reduced() ? 0 : 440);
