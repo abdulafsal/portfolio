@@ -474,7 +474,7 @@ html.a11y-motion.fx .dr:not(.on) .dr-p img{filter:grayscale(calc((11 - var(--i))
 /* sketchbook layer: dot grid, redlines and scribbles, faint and drifting */
 .bgfx{background:#050507 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .bgfx::before{content:"";position:absolute;inset:-60px;z-index:2;pointer-events:none;
-  background-image:url(/assets/bg-sketch.svg),radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.4px);
+  background-image:url(/assets/bg-sketch.svg?v=2),radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.4px);
   background-size:1600px 1000px,30px 30px;background-position:0 0,0 0;
   opacity:.09;transition:opacity .9s ease;
   -webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 45%,rgba(0,0,0,.35) 0%,#000 75%);mask-image:radial-gradient(ellipse 70% 65% at 50% 45%,rgba(0,0,0,.35) 0%,#000 75%);
