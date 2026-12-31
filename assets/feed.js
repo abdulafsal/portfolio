@@ -118,6 +118,7 @@
     if (i === idx && !instant) return;
     const from = idx; idx = i; current = slides[idx].classList.contains('reel') ? slides[idx] : null;
     if (slides[idx].scrollHeight > slides[idx].clientHeight + 2) slides[idx].scrollTop = i >= from ? 0 : slides[idx].scrollHeight;
+    arriveDrafts(from);
     try { sessionStorage.setItem('aa-reel', String(idx)); } catch (e) {}   // come back to the same reel
     if (instant) { track.classList.add('drag'); place(); track.offsetHeight; track.classList.remove('drag'); } else place();
     lockUntil = performance.now() + (reduced() ? 250 : 560);
@@ -136,6 +137,41 @@
     if (target && inView && !feed.hidden) go.t = setTimeout(() => { if (current === target) play(target, false); }, instant || reduced() ? 0 : 440);
   }
   const atTop = () => window.scrollY <= 2;
+
+  /* Drafts wall: where it fits on screen, each scroll pins one more print; scrolling back takes them down.
+     On phones (where the screen scrolls on its own) prints pin as they scroll into view. */
+  const drS = document.getElementById('drafts');
+  const drLi = drS ? [...drS.querySelectorAll('.dr-wall li')] : [];
+  let placed = 0, drIO = null, drT = 0;
+  const shownLi = () => drLi.filter(li => li.offsetParent !== null);
+  const scrolls = el => { const o = getComputedStyle(el).overflowY; return (o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 2; };
+  const stepMode = () => !!drS && !reduced() && !scrolls(drS);
+  function setPlaced(k) {
+    if (!drS) return;
+    const v = shownLi(); placed = Math.max(0, Math.min(v.length, k));
+    v.forEach((li, j) => { const on = j < placed; li.classList.toggle('in', on); const b = li.querySelector('.dr-c'); if (b) b.tabIndex = on ? 0 : -1; });
+    drS.style.setProperty('--p', v.length ? placed / v.length : 1);
+  }
+  function arriveDrafts(from) {
+    if (!drS) return;
+    clearTimeout(drT);
+    if (drIO) { drIO.disconnect(); drIO = null; }
+    if (slides[idx] !== drS) return;
+    if (reduced()) { setPlaced(drLi.length); return; }
+    if (stepMode()) {
+      if (idx > from) { setPlaced(0); drT = setTimeout(() => setPlaced(1), 450); } else setPlaced(drLi.length);
+    } else {
+      setPlaced(0);
+      drIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); const b = en.target.querySelector('.dr-c'); if (b) b.tabIndex = 0; } }), { root: drS, threshold: 0.35 });
+      drLi.forEach(li => drIO.observe(li)); drS.style.setProperty('--p', 1);
+    }
+  }
+  const cardsLeft = dir => slides[idx] === drS && stepMode() && (dir > 0 ? placed < shownLi().length : placed > 0);
+  function step(dir) {
+    if (cardsLeft(dir)) { setPlaced(placed + dir); return 'card'; }
+    const to = idx + dir; if (to >= 0 && to <= n - 1) go(to);
+    return 'slide';
+  }
 
   /* Wheel and trackpad: one swipe = one reel. A swipe starts once enough distance builds up;
      after a move, the trackpad's momentum tail is ignored until the wheel goes quiet (160ms),
@@ -161,17 +197,16 @@
     if (wAcc && Math.sign(wAcc) !== dir) wAcc = 0;
     wAcc += d;
     if (Math.abs(wAcc) >= 34) {
-      wAcc = 0; wLocked = true; wAnimEnd = now + (reduced() ? 200 : 480);
-      const to = idx + dir;
-      if (to >= 0 && to <= n - 1) go(to);
+      wAcc = 0; wLocked = true;
+      wAnimEnd = now + (step(dir) === 'card' ? 260 : (reduced() ? 200 : 480));
     }
   }, { passive: false });
 
-  let ty0 = null, tt0 = 0, dragging = false, inner = null;
+  let ty0 = null, tt0 = 0, dragging = false, inner = null, cardSwipe = false;
   feed.addEventListener('touchstart', e => {
     if (!atTop() || e.touches.length > 1 || e.target.closest('.cp,.r-seek')) { ty0 = null; return; }
-    ty0 = e.touches[0].clientY; tt0 = performance.now(); dragging = false;
-    const sc = slides[idx]; inner = sc && sc.scrollHeight > sc.clientHeight + 2 ? sc : null;   // screens taller than the phone scroll on their own first
+    ty0 = e.touches[0].clientY; tt0 = performance.now(); dragging = false; cardSwipe = false;
+    const sc = slides[idx]; inner = sc && scrolls(sc) ? sc : null;   // screens taller than the phone scroll on their own first
   }, { passive: true });
   feed.addEventListener('touchmove', e => {
     if (ty0 === null) return;
@@ -179,10 +214,12 @@
     if (!dragging) {
       if (Math.abs(dy) < 6) return;
       if (inner && ((dy > 0 && inner.scrollTop + inner.clientHeight < inner.scrollHeight - 2) || (dy < 0 && inner.scrollTop > 2))) { ty0 = null; return; }
-      if ((dy > 0 && idx === n - 1) || (dy < 0 && idx === 0)) { ty0 = null; return; }
-      dragging = true; track.classList.add('drag');
+      if (cardsLeft(dy > 0 ? 1 : -1)) { cardSwipe = true; }
+      else if ((dy > 0 && idx === n - 1) || (dy < 0 && idx === 0)) { ty0 = null; return; }
+      dragging = true; if (!cardSwipe) track.classList.add('drag');
     }
     e.preventDefault();
+    if (cardSwipe) return;
     track.style.transform = `translate3d(0, ${-idx * H() - dy}px, 0)`;
   }, { passive: false });
   feed.addEventListener('touchend', e => {
@@ -191,18 +228,19 @@
     track.classList.remove('drag'); ty0 = null;
     if (!dragging) return;
     dragging = false;
+    if (cardSwipe) { cardSwipe = false; if (Math.abs(dy) > 24) step(dy > 0 ? 1 : -1); return; }
     const flick = Math.abs(dy) > 30 && dt < 300;
     if (Math.abs(dy) > H() * 0.18 || flick) go(idx + (dy > 0 ? 1 : -1)); else place();
   });
 
-  prevB.addEventListener('click', () => go(idx - 1));
-  nextB.addEventListener('click', () => go(idx + 1));
+  prevB.addEventListener('click', () => step(-1));
+  nextB.addEventListener('click', () => step(1));
   document.addEventListener('keydown', e => {
     if (feed.hidden || e.altKey || e.ctrlKey || e.metaKey || !atTop() || document.querySelector('dialog[open]')) return;
     const t = e.target;
     if (t.closest && t.closest('input,textarea,select,[contenteditable],.cp,details,button,a')) { if (!(e.key === 'ArrowDown' || e.key === 'ArrowUp')) return; if (t.closest('input,textarea,.cp')) return; }
-    if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'j') && idx < n - 1) { e.preventDefault(); go(idx + 1); }
-    else if ((e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'k') && idx > 0) { e.preventDefault(); go(idx - 1); }
+    if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'j') && (idx < n - 1 || cardsLeft(1))) { e.preventDefault(); step(1); }
+    else if ((e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'k') && (idx > 0 || cardsLeft(-1))) { e.preventDefault(); step(-1); }
   });
   window.addEventListener('resize', () => { track.classList.add('drag'); place(); requestAnimationFrame(() => track.classList.remove('drag')); });
 
