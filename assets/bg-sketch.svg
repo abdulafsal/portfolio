@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#ffffff" stroke-width="1.4" opacity=".9">
+    <!-- selection box with handles -->
+    <rect x="96" y="120" width="300" height="180" rx="2"/>
+    <g fill="#0b0b0f" stroke-width="1.2">
+      <rect x="91" y="115" width="10" height="10"/><rect x="391" y="115" width="10" height="10"/>
+      <rect x="91" y="295" width="10" height="10"/><rect x="391" y="295" width="10" height="10"/>
+    </g>
+    <!-- redline measurement -->
+    <path d="M96 336 H396 M96 328 v16 M396 328 v16" stroke="#ff7a7a"/>
+    <!-- scribble -->
+    <path d="M1180 170c30-40 70 30 100-5s60 35 95 0 50 30 80-2 40 28 66 4M1190 205c40-18 80 20 120 2s70 18 110-4"/>
+    <!-- crossed-out idea -->
+    <rect x="1240" y="620" width="210" height="130" rx="10" stroke-dasharray="6 7"/>
+    <path d="M1250 630 L1440 740 M1440 630 L1250 740" stroke="#ff7a7a" stroke-width="1.6"/>
+    <!-- curved arrow to a note -->
+    <path d="M560 760c60-90 170-110 250-60"/><path d="M800 690l12 12-16 4"/>
+    <!-- registration mark -->
+    <circle cx="1480" cy="420" r="16"/><path d="M1456 420h48M1480 396v48"/>
+    <!-- cursor -->
+    <path d="M760 250l0 34 9-9 7 15 7-3-7-15 13 0z" fill="#0b0b0f"/>
+    <!-- wireframe card -->
+    <rect x="300" y="560" width="170" height="210" rx="8"/>
+    <rect x="316" y="576" width="138" height="80" rx="4"/>
+    <path d="M316 676h110M316 694h80M316 712h96"/>
+    <path d="M316 576l138 80M454 576l-138 80" opacity=".6"/>
+    <!-- spacing brackets -->
+    <path d="M1010 420v-12h40v12M1010 452v12h40v-12" stroke="#c7c2ff"/>
+    <!-- loose ticks and crosses -->
+    <path d="M640 120l10 10 18-22" stroke="#7bd23a"/>
+    <path d="M1060 860l14 14M1074 860l-14 14" stroke="#ff7a7a"/>
+    <path d="M150 860c20-12 40 12 60 0s40 12 60 0"/>
+    <!-- grid of sticky note -->
+    <path d="M880 80h120v104l-24 24H880z" stroke="#f0e8be"/><path d="M976 208v-24h24" stroke="#f0e8be"/>
+  </g>
+  <g fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="15" opacity=".9">
+    <text x="214" y="362" fill="#ff7a7a">300</text>
+    <text x="96" y="104">frame 01 · 300×180</text>
+    <text x="1186" y="250">too busy?</text>
+    <text x="1262" y="782">killed v2</text>
+    <text x="822" y="704">move up 8px</text>
+    <text x="1060" y="442" fill="#c7c2ff">24</text>
+    <text x="890" y="116" fill="#f0e8be">final_v7_</text>
+    <text x="890" y="138" fill="#f0e8be">REALLY_final</text>
+    <text x="300" y="800">wireframe</text>
+    <text x="680" y="128" fill="#7bd23a">ship it</text>
+    <text x="1490" y="470">1440</text>
+  </g>
+</svg>
