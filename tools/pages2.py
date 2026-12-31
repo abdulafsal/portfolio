@@ -61,7 +61,7 @@ body = hero('NHS Business Services Authority · Public sector · Mar – Sept 20
   + inner('db1c2432-nhs-part1-overview.html') + inner('5d648a1c-nhs-part2-process-and-learnings.html')
 write('nhs/index.html', page('NHS Digital Maternity Exemption service | Abdul Afsal, Interaction Designer',
   'Interaction design for the NHS Digital Maternity Exemption service used by health professionals across the UK: user interviews, CSAT analysis, six MVP iterations and usability testing.',
-  body, css=CSS, head_extra=ld('Improving the NHS Digital Maternity Exemption service', '/nhs/', 'Interaction design for a national NHS service: 10+ user interviews observed, six MVP iterations, eight usability testing sessions.'), canonical='/nhs/'))
+  body, css=CSS, head_extra=ld('Improving the NHS Digital Maternity Exemption service', '/nhs/', 'Interaction design for a national NHS service: 10+ user interviews facilitated, six MVP iterations, eight usability testing sessions.'), canonical='/nhs/'))
 
 # ---- Qrata ----
 body = hero('Qrata · HighPo · B2B SaaS · AI startup · May 2021 – Feb 2023', 'HighPo: replacing the resume with a Talent Card',
