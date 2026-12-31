@@ -194,7 +194,7 @@
   prevB.addEventListener('click', () => go(idx - 1));
   nextB.addEventListener('click', () => go(idx + 1));
   document.addEventListener('keydown', e => {
-    if (feed.hidden || e.altKey || e.ctrlKey || e.metaKey || !atTop()) return;
+    if (feed.hidden || e.altKey || e.ctrlKey || e.metaKey || !atTop() || document.querySelector('dialog[open]')) return;
     const t = e.target;
     if (t.closest && t.closest('input,textarea,select,[contenteditable],.cp,details,button,a')) { if (!(e.key === 'ArrowDown' || e.key === 'ArrowUp')) return; if (t.closest('input,textarea,.cp')) return; }
     if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'j') && idx < n - 1) { e.preventDefault(); go(idx + 1); }

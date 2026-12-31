@@ -13,13 +13,13 @@
 <link rel="canonical" href="https://www.abdulafsal.com/">
 <script>try{var s=JSON.parse(localStorage.getItem('aa-a11y')||'{}'),c=document.documentElement.classList;if(s.text==='lg')c.add('a11y-text-lg');if(s.text==='xl')c.add('a11y-text-xl');['contrast','motion','font','links','spacing'].forEach(function(k){if(s[k])c.add('a11y-'+k)})}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=34">
 <style>
 
 </style>
 <link rel="stylesheet" href="/assets/home.css?v=24">
-<link rel="stylesheet" href="/assets/feed.css?v=33">
+<link rel="stylesheet" href="/assets/feed.css?v=36">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdul Afsal", "jobTitle": "Product Designer", "url": "https://www.abdulafsal.com/", "email": "mailto:abdulaflal10@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Glasgow", "addressCountry": "GB"}, "sameAs": ["https://www.linkedin.com/in/abdulafsal/"], "knowsAbout": ["Product design", "Enterprise UX", "E-commerce", "AI-native design", "Design systems", "Accessibility"]}</script>
 </head>
 <body class="home-feed">
@@ -86,7 +86,7 @@
    </div>
   </li>
   </ul>
-  <button class="op-more" type="button" data-go="reel-shipments">Or watch the project videos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button class="op-more" type="button" data-go="reel-shipments" aria-label="Watch the project videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
  </div>
 </section>
 <article class="reel" data-try-ext="1" data-try="/shipments-module/prototype/detailed/" data-try-label="See working prototype" id="reel-shipments" data-case="/shipments-module/" tabindex="-1" aria-labelledby="reel-shipments-t">
@@ -146,6 +146,35 @@
   <div class="r-seekwrap"><span class="r-time" aria-hidden="true">0:00</span><input class="r-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Video position"></div>
  </div>
 </article>
+<section class="dr" id="drafts" aria-labelledby="dr-t">
+ <div class="dr-in">
+  <div class="dr-hd">
+   <div>
+    <p class="dr-k">The ugly work</p>
+    <h2 class="dr-t" id="dr-t">From messy to <b>polished</b></h2>
+   </div>
+   <div class="dr-side">
+    <p class="dr-d">A collection of my draft designs that never made it live. Most portfolios hide these. I'd rather show you how I get there.</p>
+    <button class="dr-open" type="button" data-i="0">Flip through all 16 drafts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </div>
+  </div>
+  <ol class="dr-wall" aria-label="Draft designs, from rough wireframes to unshipped high-fidelity screens">
+   <li style="--r:-4deg;--y:8px"><button class="dr-c" type="button" data-i="0" aria-label="Open draft 1 of 16: Wireframe 1, Low-fi"><span class="dr-p"><img src="/assets/drafts/01-wireframe-1-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s lo">Low-fi</em></span><span class="dr-l">Wireframe 1</span></button></li>
+   <li style="--r:3deg;--y:-6px" class="dr-mx"><button class="dr-c" type="button" data-i="1" aria-label="Open draft 2 of 16: Wireframe 4, Low-fi"><span class="dr-p"><img src="/assets/drafts/02-wireframe-4-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s lo">Low-fi</em></span><span class="dr-l">Wireframe 4</span></button></li>
+   <li style="--r:-2deg;--y:10px"><button class="dr-c" type="button" data-i="2" aria-label="Open draft 3 of 16: Interaction study 1, Low-fi"><span class="dr-p"><img src="/assets/drafts/03-interaction-1-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s lo">Low-fi</em></span><span class="dr-l">Interaction study 1</span></button></li>
+   <li style="--r:5deg;--y:-4px" class="dr-mx"><button class="dr-c" type="button" data-i="3" aria-label="Open draft 4 of 16: Interaction study 2, Low-fi"><span class="dr-p"><img src="/assets/drafts/04-interaction-2-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s lo">Low-fi</em></span><span class="dr-l">Interaction study 2</span></button></li>
+   <li style="--r:-3deg;--y:6px"><button class="dr-c" type="button" data-i="4" aria-label="Open draft 5 of 16: Conflict view, Hi-fi"><span class="dr-p"><img src="/assets/drafts/05-conflict-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s">Hi-fi</em></span><span class="dr-l">Conflict view</span></button></li>
+   <li style="--r:2deg;--y:-8px" class="dr-mx"><button class="dr-c" type="button" data-i="5" aria-label="Open draft 6 of 16: Check-in 1.0, Hi-fi"><span class="dr-p"><img src="/assets/drafts/06-check-in-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s">Hi-fi</em></span><span class="dr-l">Check-in 1.0</span></button></li>
+   <li style="--r:4deg;--y:-6px" class="dr-mx"><button class="dr-c" type="button" data-i="6" aria-label="Open draft 7 of 16: B2B shipments, card view, Hi-fi"><span class="dr-p"><img src="/assets/drafts/07-b2b-card-view-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s">Hi-fi</em></span><span class="dr-l">B2B shipments, card view</span></button></li>
+   <li style="--r:-5deg;--y:8px"><button class="dr-c" type="button" data-i="7" aria-label="Open draft 8 of 16: Shipments in dark mode, Hi-fi"><span class="dr-p"><img src="/assets/drafts/08-shipments-dark-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s">Hi-fi</em></span><span class="dr-l">Shipments in dark mode</span></button></li>
+   <li style="--r:2deg;--y:-10px" class="dr-mx"><button class="dr-c" type="button" data-i="8" aria-label="Open draft 9 of 16: Order filters, Hi-fi"><span class="dr-p"><img src="/assets/drafts/09-filters-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s">Hi-fi</em></span><span class="dr-l">Order filters</span></button></li>
+   <li style="--r:-3deg;--y:4px" class="dr-mx"><button class="dr-c" type="button" data-i="9" aria-label="Open draft 10 of 16: Market stores, Hi-fi"><span class="dr-p"><img src="/assets/drafts/10-market-store-amazon-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s">Hi-fi</em></span><span class="dr-l">Market stores</span></button></li>
+   <li style="--r:3deg;--y:-6px"><button class="dr-c" type="button" data-i="10" aria-label="Open draft 11 of 16: Buying tool, Hi-fi"><span class="dr-p"><img src="/assets/drafts/11-buying-tool-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s">Hi-fi</em></span><span class="dr-l">Buying tool</span></button></li>
+   <li style="--r:-2deg;--y:10px"><button class="dr-c" type="button" data-i="11" aria-label="Open draft 12 of 16: Publishing to marketplaces, Hi-fi"><span class="dr-p"><img src="/assets/drafts/12-products-publishing-s.webp" alt="" width="420" height="272" loading="lazy" decoding="async"><em class="dr-s">Hi-fi</em></span><span class="dr-l">Publishing to marketplaces</span></button></li>
+  </ol>
+  <div class="dr-axis" aria-hidden="true"><span>Messy</span><i></i><span>Polished</span></div>
+ </div>
+</section>
 <section class="ty" id="thanks" aria-labelledby="thanks-t" tabindex="-1">
  <div class="ty-bits" aria-hidden="true"><i style="--x:34%;--d:1.8s;--t:8.9s;--s:1.08;color:#7bd23a">♥</i><i style="--x:15%;--d:0.4s;--t:7.6s;--s:1.43;color:#b9b4ff">✦</i><i style="--x:11%;--d:1.3s;--t:8.1s;--s:0.92;color:#ffd36e">●</i><i style="--x:26%;--d:5.0s;--t:7.0s;--s:1.45;color:#2fbf86">♥</i><i style="--x:7%;--d:5.0s;--t:9.2s;--s:1.34;color:#ffc6a6">✦</i><i style="--x:28%;--d:1.0s;--t:7.2s;--s:1.39;color:#e0794f">♥</i><i style="--x:51%;--d:0.5s;--t:8.4s;--s:1.24;color:#7bd23a">♥</i><i style="--x:68%;--d:1.5s;--t:7.0s;--s:0.92;color:#b9b4ff">✦</i><i style="--x:74%;--d:5.0s;--t:6.0s;--s:0.93;color:#ffd36e">●</i><i style="--x:94%;--d:5.3s;--t:9.4s;--s:1.11;color:#2fbf86">♥</i><i style="--x:56%;--d:2.5s;--t:7.2s;--s:1.06;color:#ffc6a6">✦</i><i style="--x:33%;--d:1.8s;--t:9.3s;--s:0.73;color:#e0794f">♥</i><i style="--x:9%;--d:2.8s;--t:10.0s;--s:1.12;color:#7bd23a">♥</i><i style="--x:86%;--d:2.8s;--t:7.4s;--s:1.50;color:#b9b4ff">✦</i><i style="--x:29%;--d:0.4s;--t:9.7s;--s:1.21;color:#ffd36e">●</i><i style="--x:60%;--d:1.7s;--t:7.4s;--s:1.30;color:#2fbf86">♥</i></div>
  <div class="ty-in">
@@ -173,6 +202,13 @@
 <script src="/assets/cursor.js?v=23" defer></script>
 <script src="/assets/projects.js?v=31" defer></script>
 <script src="/assets/home.js?v=24" defer></script>
-<script src="/assets/feed.js?v=27" defer></script>
+<script src="/assets/feed.js?v=28" defer></script>
+<dialog class="dr-lb" id="dr-lb" aria-labelledby="dr-cap">
+ <figure class="dr-fig"><img id="dr-img" src="" alt=""><figcaption id="dr-cap"></figcaption></figure>
+ <button class="dr-x" type="button" aria-label="Close drafts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <button class="dr-nav dr-prev" type="button" aria-label="Previous draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+ <button class="dr-nav dr-next" type="button" aria-label="Next draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</dialog>
+<script src="/assets/drafts.js?v=1" defer></script>
 </body>
 </html>
